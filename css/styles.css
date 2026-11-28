@@ -624,10 +624,10 @@ a.lang-option:focus-visible {
    -------------------------------------------------------------------------- */
 .hero-card {
   display: grid;
-  grid-template-columns: 1.35fr 0.85fr;
-  gap: 44px;
+  grid-template-columns: 1fr 260px;
+  gap: 36px;
   align-items: center;
-  padding: 40px;
+  padding: 38px 40px;
 }
 
 .hero-greeting {
@@ -847,13 +847,13 @@ a.lang-option:focus-visible {
 
 .hero-actions--compact {
   margin-top: 20px;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hero-actions--compact .btn,
 .hero-actions--compact .linkedin-pill {
-  padding: 9px 15px;
-  font-size: 14.5px;
+  padding: 8px 13px;
+  font-size: 14px;
 }
 
 /* Filter Bar (Engineering Page) */
