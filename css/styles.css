@@ -929,11 +929,35 @@ a.lang-option:focus-visible {
   grid-template-columns: 1fr 400px;
 }
 
+.mobility-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .mobility-photo {
   width: 100%;
   height: 265px;
   object-fit: cover;
   border-radius: var(--radius-media);
+}
+
+.photo-credit {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.photo-credit a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.photo-credit a:hover {
+  color: var(--accent-blue);
 }
 
 /* --------------------------------------------------------------------------
