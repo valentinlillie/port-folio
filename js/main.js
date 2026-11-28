@@ -154,12 +154,51 @@
       { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
     );
 
+    var aboveFoldIdx = 0;
     document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
       var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.92) {
-        el.classList.add("is-visible");
+      if (rect.top < window.innerHeight * 0.94) {
+        if (!el.style.getPropertyValue("--reveal-delay")) {
+          el.style.setProperty("--reveal-delay", Math.min(aboveFoldIdx, 5) * 65 + "ms");
+        }
+        aboveFoldIdx += 1;
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            el.classList.add("is-visible");
+          });
+        });
       } else {
         observer.observe(el);
+      }
+    });
+  }
+
+  /* Smooth page-exit transition on internal navigation links */
+  if (!reducedMotion) {
+    window.addEventListener("pageshow", function () {
+      document.body.classList.remove("is-leaving");
+    });
+
+    document.addEventListener("click", function (e) {
+      var link = e.target.closest("a[href]");
+      if (!link) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (link.target && link.target !== "_self") return;
+      if (link.hasAttribute("download")) return;
+      var href = link.getAttribute("href") || "";
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
+      if (href.toLowerCase().indexOf(".pdf") !== -1) return;
+      try {
+        var dest = new URL(link.href, window.location.href);
+        if (dest.origin !== window.location.origin) return;
+        if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
+        e.preventDefault();
+        document.body.classList.add("is-leaving");
+        window.setTimeout(function () {
+          window.location.href = dest.href;
+        }, 140);
+      } catch (err) {
+        // Fallback to native navigation
       }
     });
   }
