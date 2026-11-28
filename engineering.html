@@ -4,29 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering Course &amp; Projects — Valentin LILLIÉ</title>
+  <meta name="description" content="Engineering projects by Valentin LILLIÉ (ENSEEIHT 3EA): 7Robot French Robotics Cup (2026 &amp; 2027), LAERO/CNRS custom KiCad PCB environmental station, TIPE Rubik's Cube solver, and S6 PPG heart-rate sensor chain.">
+  <link rel="canonical" href="https://valentinlillie.github.io/port-folio/engineering.html">
+  <link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/engineering.html">
+  <link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/engineering.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering Course &amp; Projects — Valentin LILLIÉ">
+  <meta property="og:description" content="Engineering projects by Valentin LILLIÉ (ENSEEIHT 3EA): 7Robot French Robotics Cup (2026 &amp; 2027), LAERO/CNRS custom KiCad PCB environmental station, TIPE Rubik's Cube solver, and S6 PPG heart-rate sensor chain.">
+  <meta property="og:url" content="https://valentinlillie.github.io/port-folio/engineering.html">
+  <meta property="og:image" content="https://valentinlillie.github.io/port-folio/assets/media/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="shortcut icon" href="assets/images/2d0b56e7e51cf11036ad8734bdb67e2d.png">
   <link rel="icon" href="assets/images/e53c4bd8da5e491d9ab09e7cf0daf874.png">
   <link rel="apple-touch-icon" href="assets/images/725b756a69a7d4c235070e51acd85560.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
+  <a class="skip-link" href="#top">Skip to main content</a>
   <header class="site-header">
     <nav class="site-nav" aria-label="Main navigation">
       <a class="nav-brand" href="index.html">Valentin <span>LILLIÉ</span></a>
-      <div class="nav-links">
+      <div class="nav-links" id="primary-nav">
         <a class="nav-link" href="index.html">Welcome</a>
         <a class="nav-link active" href="engineering.html">Engineering &amp; Projects</a>
         <a class="nav-link" href="mobility.html">International Mobility</a>
         <a class="nav-link" href="sustainability.html">Sustainability</a>
         <a class="nav-link" href="career.html">Career</a>
         <a class="nav-link" href="sport.html">Sport</a>
+      </div>
+      <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <span class="lang-option active" aria-current="true" title="Current language: English"><svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="11"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.5"/></svg><span>EN</span></span>
-          <a class="lang-option" href="fr/engineering.html" lang="fr" hreflang="fr" title="Passer en français" onclick="this.href=this.getAttribute('href').split('#')[0]+location.hash"><svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="20" height="36" fill="#002395"/><rect x="20" width="20" height="36" fill="#fff"/><rect x="40" width="20" height="36" fill="#ED2939"/></svg><span>FR</span></a>
+          <a class="lang-option" href="fr/engineering.html" lang="fr" hreflang="fr" title="Passer en français"><svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="20" height="36" fill="#002395"/><rect x="20" width="20" height="36" fill="#fff"/><rect x="40" width="20" height="36" fill="#ED2939"/></svg><span>FR</span></a>
         </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
       </div>
     </nav>
   </header>
@@ -34,7 +50,15 @@
   <main id="top" class="page-container">
     <div class="page-intro">
       <h1 class="page-title">Engineering Course &amp; Projects</h1>
-      <p class="page-subtitle">Robotics competitions, PCB &amp; sensor design, analog/DSP instrumentation, and software projects.</p>
+      <p class="page-subtitle">Robotics competitions, PCB &amp; sensor design, analog/DSP instrumentation, and software projects. Click any technical photo or plot to zoom.</p>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <div class="filter-bar" role="group" aria-label="Filter projects by category">
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (7)</button>
+      <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">7Robot Club (3)</button>
+      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Internship &amp; Personal (2)</button>
+      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (2)</button>
     </div>
 
     <!-- Quick Navigation / Table of Contents -->
@@ -68,13 +92,13 @@
       </div>
     </nav>
 
-    <div class="category-divider">
+    <div class="category-divider" data-category="7robot">
       <h2>7Robot Club (ENSEEIHT)</h2>
       <a class="back-to-top" href="#top">↑ Top</a>
     </div>
 
     <!-- 7Robot Club & French Robotics Cup (2026 & 2027) -->
-    <article id="7robot-club" class="card project-anchor">
+    <article id="7robot-club" class="card project-anchor" data-category="7robot">
       <div class="club-row">
         <div>
           <span class="section-label">7Robot Club · ENSEEIHT · 2025 – Present</span>
@@ -110,24 +134,24 @@
           rel="noopener noreferrer"
           aria-label="7Robot Club Website"
         >
-          <img src="assets/media/75c66b3ec0baae6c6052f64a9cd4f3c2.png" alt="7Robot Club logo">
+          <img src="assets/media/75c66b3ec0baae6c6052f64a9cd4f3c2.png" alt="7Robot Club logo" loading="lazy" decoding="async" width="316" height="223">
         </a>
       </div>
 
       <div class="ninja-hero-grid" style="margin-bottom: 0;">
         <figure class="media-figure">
-          <img src="assets/media/7robot/7robot-team-stand.jpg" alt="7Robot team at Stand N-07 with the main robot and PAMIs at the French Robotics Cup">
+          <img src="assets/media/7robot/7robot-team-stand.jpg" alt="7Robot team at Stand N-07 with the main robot and PAMIs at the French Robotics Cup" loading="lazy" decoding="async" width="1200" height="1072">
           <figcaption>7Robot team &amp; robots at Stand N-07 — French Robotics Cup</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/7robot/7robot-stage-match.jpg" alt="7Robot team preparing robots on the main competition stage with referee">
+          <img src="assets/media/7robot/7robot-stage-match.jpg" alt="7Robot team preparing robots on the main competition stage with referee" loading="lazy" decoding="async" width="832" height="629">
           <figcaption>Live match preparation on the French Robotics Cup main stage</figcaption>
         </figure>
       </div>
     </article>
 
     <!-- French Robotics Cup 2027 — Main Robot -->
-    <article id="robot-2027" class="card project-anchor">
+    <article id="robot-2027" class="card project-anchor" data-category="7robot">
       <span class="section-label">French Robotics Cup 2027 · 7Robot · Work in Progress</span>
       <h2 class="card-title">Main Robot 2027 — Holonomic Chassis, T8 Elevator &amp; Vacuum Gripper</h2>
       <p class="body-text">
@@ -139,11 +163,11 @@
 
       <div class="ninja-hero-grid">
         <figure class="media-figure">
-          <img class="cad-img" src="assets/media/robot2027/robot2027-cad-full.jpg" alt="Full SolidWorks 3D CAD assembly of the 2027 main robot">
+          <img class="cad-img" src="assets/media/robot2027/robot2027-cad-full.jpg" alt="Full SolidWorks 3D CAD assembly of the 2027 main robot" loading="lazy" decoding="async" width="1011" height="946">
           <figcaption>Full SolidWorks 3D CAD assembly (holonomic base, LiDAR, T8 elevator &amp; 3-level gripper)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img class="cad-img" src="assets/media/robot2027/robot2027-cad-top.jpg" alt="Top-down SolidWorks view of the triangular holonomic chassis">
+          <img class="cad-img" src="assets/media/robot2027/robot2027-cad-top.jpg" alt="Top-down SolidWorks view of the triangular holonomic chassis" loading="lazy" decoding="async" width="908" height="830">
           <figcaption>Top-down view — 3-wheel holonomic layout &amp; game-element clearance</figcaption>
         </figure>
       </div>
@@ -154,7 +178,8 @@
             class="robot2027-video"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
+            poster="assets/media/robot2027/robot2027-gripper-proto.jpg"
           >
             <source src="assets/video/robot2027/robot2027-lift-rotate.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -167,7 +192,8 @@
             class="robot2027-video"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
+            poster="assets/media/robot2027/robot2027-cad-full.jpg"
           >
             <source src="assets/video/robot2027/robot2027-elevator-rotation.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -178,15 +204,15 @@
 
       <div class="robot2027-build-gallery">
         <figure class="media-figure">
-          <img src="assets/media/robot2027/robot2027-gripper-proto.jpg" alt="Physical prototype of the 3-level suction gripper and T8 elevator">
+          <img src="assets/media/robot2027/robot2027-gripper-proto.jpg" alt="Physical prototype of the 3-level suction gripper and T8 elevator" loading="lazy" decoding="async" width="918" height="1059">
           <figcaption>Physical prototype — 3-level suction gripper &amp; T8 elevator</figcaption>
         </figure>
         <figure class="media-figure">
-          <img class="cad-img" src="assets/media/robot2027/robot2027-pneumatic-cad.jpg" alt="SolidWorks CAD of the compact pneumatic pump, solenoid valve, and pressure sensor manifold">
+          <img class="cad-img" src="assets/media/robot2027/robot2027-pneumatic-cad.jpg" alt="SolidWorks CAD of the compact pneumatic pump, solenoid valve, and pressure sensor manifold" loading="lazy" decoding="async" width="1373" height="1014">
           <figcaption>Pneumatic module CAD (pump, solenoid valve &amp; pressure sensor)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg" alt="3D-printed pneumatic module with 4.5V mini pump, solenoid valve, and pressure sensor">
+          <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg" alt="3D-printed pneumatic module with 4.5V mini pump, solenoid valve, and pressure sensor" loading="lazy" decoding="async" width="918" height="2040">
           <figcaption>Assembled 3D-printed pneumatic module (4.5V pump, solenoid valve &amp; pressure sensor)</figcaption>
         </figure>
       </div>
@@ -202,7 +228,7 @@
     </article>
 
     <!-- PAMI Ninja — French Robotics Cup 2026 -->
-    <article id="pami-ninja" class="card project-anchor">
+    <article id="pami-ninja" class="card project-anchor" data-category="7robot">
       <span class="section-label">French Robotics Cup 2026 · 7Robot · Sept 2025 – May 2026</span>
       <h2 class="card-title">“PAMI Ninja” — Autonomous Secondary Robot</h2>
       <p class="body-text">
@@ -215,11 +241,11 @@
 
       <div class="ninja-hero-grid">
         <figure class="media-figure">
-          <img src="assets/media/ninja/ninja-final-front.jpg" alt="Finished PAMI Ninja robot — front view with dual suction cups">
+          <img src="assets/media/ninja/ninja-final-front.jpg" alt="Finished PAMI Ninja robot — front view with dual suction cups" loading="lazy" decoding="async" width="845" height="649">
           <figcaption>Final PAMI Ninja — front view &amp; dual vacuum suction cups</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ninja/ninja-final-rear.jpg" alt="Finished PAMI Ninja robot — rear view with 12V battery and drive wheels">
+          <img src="assets/media/ninja/ninja-final-rear.jpg" alt="Finished PAMI Ninja robot — rear view with 12V battery and drive wheels" loading="lazy" decoding="async" width="863" height="649">
           <figcaption>Final PAMI Ninja — rear view, 12V battery &amp; drive assembly</figcaption>
         </figure>
       </div>
@@ -230,7 +256,8 @@
             class="ninja-video ninja-video--pickup"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
+            poster="assets/media/ninja/ninja-final-front.jpg"
           >
             <source src="assets/video/ninja/ninja-autonomous-pickup.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -243,7 +270,8 @@
             class="ninja-video"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
+            poster="assets/media/ninja/ninja-prototype.jpg"
           >
             <source src="assets/video/ninja/ninja-elevator-test.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -254,15 +282,15 @@
 
       <div class="ninja-build-gallery">
         <figure class="media-figure">
-          <img src="assets/media/ninja/ninja-cad.jpg" alt="SolidWorks 3D CAD assembly of the PAMI Ninja">
+          <img src="assets/media/ninja/ninja-cad.jpg" alt="SolidWorks 3D CAD assembly of the PAMI Ninja" loading="lazy" decoding="async" width="1243" height="942">
           <figcaption>SolidWorks 3D CAD assembly</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ninja/ninja-prototype.jpg" alt="Functional 3D-printed prototype of PAMI Ninja with vacuum pumps">
+          <img src="assets/media/ninja/ninja-prototype.jpg" alt="Functional 3D-printed prototype of PAMI Ninja with vacuum pumps" loading="lazy" decoding="async" width="845" height="676">
           <figcaption>Functional 3D-printed prototype</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ninja/ninja-pcb.jpg" alt="Custom circular 7Robot PCB for PAMI Ninja">
+          <img src="assets/media/ninja/ninja-pcb.jpg" alt="Custom circular 7Robot PCB for PAMI Ninja" loading="lazy" decoding="async" width="881" height="754">
           <figcaption>Custom circular 7Robot PCB</figcaption>
         </figure>
       </div>
@@ -276,13 +304,13 @@
       </div>
     </article>
 
-    <div class="category-divider">
+    <div class="category-divider" data-category="personal">
       <h2>Internship &amp; Personal Projects</h2>
       <a class="back-to-top" href="#top">↑ Top</a>
     </div>
 
     <!-- LAERO / CNRS Internship Project -->
-    <article id="laero-internship" class="card project-anchor">
+    <article id="laero-internship" class="card project-anchor" data-category="personal">
       <span class="section-label">Engineering Internship · LAERO / OMP / CNRS · June – July 2026</span>
       <h2 class="card-title">Multi-Sensor Environmental Measurement Platform</h2>
       <p class="body-text">
@@ -299,21 +327,21 @@
           <img
             src="assets/media/laero/laero-pcb-bare.jpg?v=2"
             alt="Custom green KiCad PCB fabricated for LAERO (06/2026) with dual DC/DC stages and sensor/telemetry headers"
-          >
+           loading="lazy" decoding="async" width="924" height="918">
           <figcaption>Custom KiCad PCB (06/2026 LAERO) — Arduino Mega interface &amp; dual DC/DC rails</figcaption>
         </figure>
         <figure class="media-figure">
           <img
             src="assets/media/laero/laero-pcb-mega.jpg?v=2"
             alt="Populated LAERO PCB with Arduino Mega 2560 R3, microSD module, and XT30 power connectors"
-          >
+           loading="lazy" decoding="async" width="755" height="759">
           <figcaption>Populated carrier board with Arduino Mega 2560 R3 &amp; microSD data logger</figcaption>
         </figure>
         <figure class="media-figure">
           <img
             src="assets/media/laero/laero-pcb-power-test.jpg?v=2"
             alt="Bench power-up test of the custom LAERO PCB with DC/DC buck converters and thermal controller"
-          >
+           loading="lazy" decoding="async" width="590" height="550">
           <figcaption>Bench power bring-up — dual DC/DC buck converters &amp; sensor bus testing</figcaption>
         </figure>
       </div>
@@ -323,21 +351,21 @@
           <img
             src="assets/media/laero/laero-chassis-assembled.jpg?v=2"
             alt="3D-printed yellow and black mechanical chassis holding the LAERO PCB, Arduino Mega, RF module, and sampling pump"
-          >
+           loading="lazy" decoding="async" width="1054" height="810">
           <figcaption>3D-printed SolidWorks chassis with PCB, RF telemetry &amp; pump integrated</figcaption>
         </figure>
         <figure class="media-figure">
           <img
             src="assets/media/laero/laero-chassis-open.jpg?v=2"
             alt="3D-printed LAERO chassis with side access hatch opened showing internal wiring bay"
-          >
+           loading="lazy" decoding="async" width="1216" height="797">
           <figcaption>Modular access hatch opened for battery &amp; harness maintenance</figcaption>
         </figure>
         <figure class="media-figure">
           <img
             src="assets/media/laero/laero-insulated-enclosure.jpg?v=2"
             alt="Complete LAERO environmental measurement station powered on inside its thermally insulated foil-lined field box"
-          >
+           loading="lazy" decoding="async" width="1122" height="918">
           <figcaption>Complete powered-on station inside its thermally insulated field enclosure</figcaption>
         </figure>
       </div>
@@ -351,7 +379,7 @@
     </article>
 
     <!-- TIPE Rubik's Cube Solver -->
-    <article id="rubiks-solver" class="card project-anchor">
+    <article id="rubiks-solver" class="card project-anchor" data-category="personal">
       <span class="section-label">TIPE · Classe Préparatoire MP · 2024 – 2025</span>
       <h2 class="card-title">Physical &amp; Multi-Language Rubik’s Cube Solver</h2>
 
@@ -396,40 +424,40 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              Click here for more details
+              View project post on LinkedIn
             </a>
           </div>
         </div>
       </div>
 
       <figure class="media-figure tipe-gui-figure">
-        <img src="assets/media/rubiks-gui.jpg" alt="Python GUI and OCaml solver interface for the Rubik's Cube">
+        <img src="assets/media/rubiks-gui.jpg" alt="Python GUI and OCaml solver interface for the Rubik's Cube" loading="lazy" decoding="async" width="707" height="399">
         <figcaption>Python GUI &amp; OCaml Fridrich solver interface (color input, algebraic state &amp; Arduino serial control)</figcaption>
       </figure>
 
       <div class="tipe-gallery">
         <figure class="media-figure">
-          <img src="assets/media/29b89e0a0611969062436884e0930121.jpg" alt="Physical Rubik's Cube solver robot">
+          <img src="assets/media/29b89e0a0611969062436884e0930121.jpg" alt="Physical Rubik's Cube solver robot" loading="lazy" decoding="async" width="726" height="799">
           <figcaption>Physical Rubik’s Cube solver robot</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Elegoo Uno R3 Arduino board wiring">
+          <img src="assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Elegoo Uno R3 Arduino board wiring" loading="lazy" decoding="async" width="1600" height="720">
           <figcaption>Arduino Uno controller wiring</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/a71ea84ed1a847a8adab698020aaf1ce.jpg" alt="Stepper motor drivers on breadboard">
+          <img src="assets/media/a71ea84ed1a847a8adab698020aaf1ce.jpg" alt="Stepper motor drivers on breadboard" loading="lazy" decoding="async" width="799" height="718">
           <figcaption>Stepper motor drivers on breadboard</figcaption>
         </figure>
       </div>
     </article>
 
-    <div class="category-divider">
+    <div class="category-divider" data-category="school">
       <h2>School Projects (ENSEEIHT)</h2>
       <a class="back-to-top" href="#top">↑ Top</a>
     </div>
 
     <!-- PPG Biomedical Sensor -->
-    <article id="ppg-sensor" class="card project-anchor">
+    <article id="ppg-sensor" class="card project-anchor" data-category="school">
       <span class="section-label">Semester S6 · ENSEEIHT 3EA (Connected Objects) · 2025 – 2026</span>
       <h2 class="card-title">Photoplethysmography (PPG) Heart-Rate Sensor Chain</h2>
       <p class="body-text">
@@ -441,25 +469,25 @@
       </ul>
 
       <figure class="media-figure tipe-gui-figure">
-        <img src="assets/media/ppg/ppg-full-chain.jpg" alt="Complete PPG acquisition PCB chain: optical sensor & amplifier, I/O module, analog filter, and single-slope ADC">
+        <img src="assets/media/ppg/ppg-full-chain.jpg" alt="Complete PPG acquisition PCB chain: optical sensor & amplifier, I/O module, analog filter, and single-slope ADC" loading="lazy" decoding="async" width="1713" height="624">
         <figcaption>Complete assembled PCB chain (left to right): Optical sensor &amp; amplifier → I/O module → Analog filter → Single-slope ADC</figcaption>
       </figure>
 
       <div class="ppg-media-grid">
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-amp-routing.jpg" alt="PCB routing of the analog amplifier stage in Cadence PCB Editor">
+          <img src="assets/media/ppg/ppg-amp-routing.jpg" alt="PCB routing of the analog amplifier stage in Cadence PCB Editor" loading="lazy" decoding="async" width="1815" height="918">
           <figcaption>PCB layout &amp; routing of the analog amplifier stage</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-test-bench.jpg" alt="Hardware test bench with FPGA board, Arduino, breadboard, and single-slope ADC PCB">
+          <img src="assets/media/ppg/ppg-test-bench.jpg" alt="Hardware test bench with FPGA board, Arduino, breadboard, and single-slope ADC PCB" loading="lazy" decoding="async" width="918" height="894">
           <figcaption>Hardware test bench — FPGA, Arduino &amp; single-slope ADC board</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-oscilloscope-digital.jpg" alt="Keysight mixed-signal oscilloscope showing 8-bit digital counter outputs D0 to D7">
+          <img src="assets/media/ppg/ppg-oscilloscope-digital.jpg" alt="Keysight mixed-signal oscilloscope showing 8-bit digital counter outputs D0 to D7" loading="lazy" decoding="async" width="2040" height="918">
           <figcaption>Keysight MSOX3014T — 8-bit digital logic capture (D0–D7)</figcaption>
         </figure>
         <figure class="media-figure">
-          <video controls playsinline preload="metadata">
+          <video controls playsinline preload="none" poster="assets/media/ppg/ppg-oscilloscope-digital.jpg">
             <source src="assets/video/ppg/ppg-adc-test.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
@@ -474,33 +502,33 @@
 
       <div class="ppg-plots-grid">
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-scope-waveform.png" alt="Keysight MSO-X 2012A live analog PPG waveform capture (284 mV pk-pk)">
+          <img src="assets/media/ppg/ppg-scope-waveform.png" alt="Keysight MSO-X 2012A live analog PPG waveform capture (284 mV pk-pk)" loading="lazy" decoding="async" width="800" height="503">
           <figcaption>Live analog PPG waveform on Keysight MSO-X 2012A (284 mV<sub>pp</sub>, 5 kSa/s)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-raw-signal.png" alt="Raw acquired PPG signal in MATLAB over 10 seconds">
+          <img src="assets/media/ppg/ppg-raw-signal.png" alt="Raw acquired PPG signal in MATLAB over 10 seconds" loading="lazy" decoding="async" width="1089" height="627">
           <figcaption>Raw acquired PPG signal in MATLAB (10 s window)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-filtered-signal.png" alt="Digitally filtered PPG signal in MATLAB with baseline drift removed">
+          <img src="assets/media/ppg/ppg-filtered-signal.png" alt="Digitally filtered PPG signal in MATLAB with baseline drift removed" loading="lazy" decoding="async" width="1103" height="623">
           <figcaption>Filtered PPG signal (clean periodic heartbeats, baseline drift removed)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-resampled.png" alt="Resampling from 1200 Hz raw signal with spikes to 100 Hz (every 10 ms)">
+          <img src="assets/media/ppg/ppg-resampled.png" alt="Resampling from 1200 Hz raw signal with spikes to 100 Hz (every 10 ms)" loading="lazy" decoding="async" width="915" height="624">
           <figcaption>Resampling from 1200 Hz raw acquisition to 100 Hz (10 ms)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-lowpass.png" alt="5.0 Hz Butterworth low-pass filtering removing spikes and smoothing the signal">
+          <img src="assets/media/ppg/ppg-lowpass.png" alt="5.0 Hz Butterworth low-pass filtering removing spikes and smoothing the signal" loading="lazy" decoding="async" width="929" height="605">
           <figcaption>5.0 Hz Butterworth low-pass filter (spike &amp; high-frequency noise removal)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ppg/ppg-bandpass.png" alt="0.5 to 5.0 Hz Butterworth band-pass filtering stabilizing the baseline">
+          <img src="assets/media/ppg/ppg-bandpass.png" alt="0.5 to 5.0 Hz Butterworth band-pass filtering stabilizing the baseline" loading="lazy" decoding="async" width="927" height="617">
           <figcaption>0.5 – 5.0 Hz Butterworth band-pass filter (stable cardiac band)</figcaption>
         </figure>
       </div>
 
       <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
-        <img src="assets/media/ppg/ppg-periodogram.png" alt="Linear-scale periodogram of the filtered PPG signal showing a dominant peak at 1.20614 Hz (~72.4 BPM)">
+        <img src="assets/media/ppg/ppg-periodogram.png" alt="Linear-scale periodogram of the filtered PPG signal showing a dominant peak at 1.20614 Hz (~72.4 BPM)" loading="lazy" decoding="async" width="922" height="301">
         <figcaption>Periodogram of the filtered PPG signal — dominant heart-rate peak at <strong>1.206 Hz (~72.4 BPM)</strong></figcaption>
       </figure>
 
@@ -515,15 +543,22 @@
     </article>
 
     <!-- Snake Game in C -->
-    <article id="snake-game" class="card project-anchor">
-      <span class="section-label">5th Semester · ENSEEIHT</span>
+    <article id="snake-game" class="card project-anchor" data-category="school">
+      <span class="section-label">Semester S5 · ENSEEIHT 3EA · 2025</span>
       <h2 class="card-title">“Snake” Game in C</h2>
       <p class="body-text">
-        To master the C programming language, we were offered a project: coding the "snake" game in C with CodeBlocks.
+        First-semester C programming project developed in CodeBlocks to consolidate low-level software fundamentals: real-time game loop, grid state management, keyboard input handling, collision detection, and modular C compilation.
       </p>
 
-      <div style="margin-top: 22px;">
-        <img class="snake-full" src="assets/media/79d0e3c6ce4ab99743cfa9b3c59ff8a3.png" alt="Snake game in CodeBlocks IDE">
+      <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+        <img class="snake-full" src="assets/media/79d0e3c6ce4ab99743cfa9b3c59ff8a3.png" alt="Snake game in C developed in CodeBlocks IDE" loading="lazy" decoding="async" width="2399" height="1434">
+        <figcaption>C implementation of the Snake game running in CodeBlocks</figcaption>
+      </figure>
+
+      <div class="tech-tags">
+        <span class="tech-tag">C</span>
+        <span class="tech-tag">CodeBlocks</span>
+        <span class="tech-tag">Algorithms &amp; Data Structures</span>
       </div>
     </article>
   </main>
@@ -540,5 +575,6 @@
       </div>
     </div>
   </footer>
+  <script src="js/main.js?v=1" defer></script>
 </body>
 </html>
