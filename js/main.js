@@ -1,18 +1,59 @@
 /* ==========================================================================
-   Valentin LILLIÉ — Portfolio Interactions (Vanilla JS, zero dependencies)
-   - Mobile hamburger navigation drawer
-   - Language switcher hash preservation
-   - Technical photo Lightbox (click to zoom, Esc / Arrow keys)
-   - Project category filter on Engineering page
-   - Floating Back-to-Top button
+   Valentin LILLIÉ — Portfolio Interactions & Technical Premium Motion
+   Zero dependencies, GPU-accelerated, progressive enhancement (JS-safe)
    ========================================================================== */
 (function () {
   "use strict";
 
   var isFr = (document.documentElement.lang || "").toLowerCase().startsWith("fr");
+  var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------------
-     1. Mobile Navigation Drawer
+     1. Reading Progress Bar & Header Scroll Elevation (rAF GPU-composited)
+     ------------------------------------------------------------------------ */
+  var header = document.querySelector(".site-header");
+  var progressBar = null;
+  if (header) {
+    progressBar = document.createElement("div");
+    progressBar.className = "scroll-progress";
+    progressBar.setAttribute("aria-hidden", "true");
+    header.appendChild(progressBar);
+  }
+
+  var scrollCue = document.querySelector(".scroll-cue");
+  var ticking = false;
+
+  var updateScrollUI = function () {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (header) {
+      header.classList.toggle("is-scrolled", y > 14);
+    }
+    if (progressBar) {
+      var docH = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    }
+    if (scrollCue) {
+      scrollCue.style.opacity = y > 90 ? "0" : "";
+      scrollCue.style.pointerEvents = y > 90 ? "none" : "";
+    }
+  };
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScrollUI);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollUI();
+
+  /* ------------------------------------------------------------------------
+     2. Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   var navToggle = document.querySelector(".nav-toggle");
   var navLinks = document.querySelector(".nav-links");
@@ -48,7 +89,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Language Switcher Hash Preservation
+     3. Language Switcher Hash Preservation
      ------------------------------------------------------------------------ */
   document.querySelectorAll("a.lang-option").forEach(function (link) {
     link.addEventListener("click", function () {
@@ -60,7 +101,71 @@
   });
 
   /* ------------------------------------------------------------------------
-     3. Project Category Filters (engineering.html)
+     4. Progressive-Enhancement Scroll & Hero Reveal (IntersectionObserver)
+     ------------------------------------------------------------------------ */
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-anim");
+
+    // Staggered hero entrance (immediate on load)
+    var heroParts = document.querySelectorAll(
+      ".hero-greeting, .hero-name, .hero-card .meta-line, .hero-bio, .hero-card .internship-banner, .hero-actions, .hero-profile"
+    );
+    heroParts.forEach(function (el, idx) {
+      el.classList.add("reveal");
+      el.style.setProperty("--reveal-delay", idx * 55 + "ms");
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          el.classList.add("is-visible");
+        });
+      });
+    });
+
+    // Staggered groups (metrics, featured cards, CV cards, sustainability cards)
+    var staggerGroups = [".metrics-strip .metric-card", ".featured-grid .featured-card", ".cv-grid .cv-link-card", ".sustainability-grid .sust-card"];
+    staggerGroups.forEach(function (sel) {
+      document.querySelectorAll(sel).forEach(function (el, idx) {
+        el.classList.add("reveal");
+        el.style.setProperty("--reveal-delay", (idx % 4) * 75 + "ms");
+      });
+    });
+
+    // General sections, project cards, media figures & signal traces
+    var generalTargets = document.querySelectorAll(
+      ".page-intro, .home-section-head, .category-divider, .card:not(.hero-card):not(.sust-card), .media-figure, .signal-trace-wrap"
+    );
+    generalTargets.forEach(function (el) {
+      if (!el.classList.contains("reveal")) {
+        el.classList.add("reveal");
+      }
+      if (el.classList.contains("media-figure")) {
+        el.classList.add("reveal--scale");
+      }
+    });
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Project Category Filters (engineering.html)
      ------------------------------------------------------------------------ */
   var filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
   if (filterBtns.length > 0) {
@@ -76,13 +181,19 @@
         filterItems.forEach(function (el) {
           var show = target === "all" || el.getAttribute("data-category") === target;
           el.classList.toggle("is-hidden", !show);
+          if (show) {
+            el.classList.add("is-visible");
+            el.querySelectorAll(".reveal").forEach(function (child) {
+              child.classList.add("is-visible");
+            });
+          }
         });
       });
     });
   }
 
   /* ------------------------------------------------------------------------
-     4. Lightbox for Technical & Gallery Photos
+     6. Smooth Lightbox for Technical & Gallery Photos
      ------------------------------------------------------------------------ */
   var zoomImages = Array.prototype.slice.call(
     document.querySelectorAll(
@@ -121,18 +232,27 @@
       });
     };
 
-    var showAt = function (idx) {
+    var showAt = function (idx, animateSwitch) {
       var list = getVisibleImages();
       if (!list.length) return;
       currentIndex = (idx + list.length) % list.length;
       var img = list[currentIndex];
-      lbImg.src = img.currentSrc || img.src;
-      lbImg.alt = img.alt || "";
-      var fig = img.closest("figure");
-      var cap = fig ? fig.querySelector("figcaption") : null;
-      lbCaption.textContent = cap ? cap.textContent.trim() : img.alt || "";
-      lbPrev.style.display = list.length > 1 ? "" : "none";
-      lbNext.style.display = list.length > 1 ? "" : "none";
+      var applyContent = function () {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = img.alt || "";
+        var fig = img.closest("figure");
+        var cap = fig ? fig.querySelector("figcaption") : null;
+        lbCaption.textContent = cap ? cap.textContent.trim() : img.alt || "";
+        lbPrev.style.display = list.length > 1 ? "" : "none";
+        lbNext.style.display = list.length > 1 ? "" : "none";
+        lbImg.classList.remove("is-switching");
+      };
+      if (animateSwitch && !reducedMotion) {
+        lbImg.classList.add("is-switching");
+        window.setTimeout(applyContent, 110);
+      } else {
+        applyContent();
+      }
     };
 
     var openLightbox = function (img) {
@@ -140,7 +260,7 @@
       var idx = list.indexOf(img);
       if (idx === -1) return;
       lastFocused = document.activeElement;
-      showAt(idx);
+      showAt(idx, false);
       lightbox.classList.add("is-open");
       document.body.style.overflow = "hidden";
       lbClose.focus();
@@ -158,10 +278,7 @@
       img.classList.add("zoomable-img");
       img.setAttribute("tabindex", "0");
       img.setAttribute("role", "button");
-      img.setAttribute(
-        "aria-label",
-        (isFr ? "Agrandir : " : "Zoom: ") + (img.alt || (isFr ? "image" : "image"))
-      );
+      img.setAttribute("aria-label", (isFr ? "Agrandir : " : "Zoom: ") + (img.alt || "image"));
       img.addEventListener("click", function () {
         openLightbox(img);
       });
@@ -176,11 +293,11 @@
     lbClose.addEventListener("click", closeLightbox);
     lbPrev.addEventListener("click", function (e) {
       e.stopPropagation();
-      showAt(currentIndex - 1);
+      showAt(currentIndex - 1, true);
     });
     lbNext.addEventListener("click", function (e) {
       e.stopPropagation();
-      showAt(currentIndex + 1);
+      showAt(currentIndex + 1, true);
     });
     lightbox.addEventListener("click", function (e) {
       if (e.target === lightbox) closeLightbox();
@@ -188,13 +305,13 @@
     document.addEventListener("keydown", function (e) {
       if (!lightbox.classList.contains("is-open")) return;
       if (e.key === "Escape") closeLightbox();
-      else if (e.key === "ArrowLeft") showAt(currentIndex - 1);
-      else if (e.key === "ArrowRight") showAt(currentIndex + 1);
+      else if (e.key === "ArrowLeft") showAt(currentIndex - 1, true);
+      else if (e.key === "ArrowRight") showAt(currentIndex + 1, true);
     });
   }
 
   /* ------------------------------------------------------------------------
-     5. Floating Back-to-Top Button
+     7. Floating Back-to-Top Button
      ------------------------------------------------------------------------ */
   var fab = document.createElement("button");
   fab.type = "button";
@@ -203,13 +320,13 @@
   fab.innerHTML = "&#8593;";
   document.body.appendChild(fab);
 
-  var onScroll = function () {
+  var onFabScroll = function () {
     fab.classList.toggle("is-visible", window.scrollY > 450);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("scroll", onFabScroll, { passive: true });
+  onFabScroll();
 
   fab.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   });
 })();

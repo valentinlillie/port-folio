@@ -95,9 +95,28 @@ a {
   top: 0;
   z-index: 50;
   width: 100%;
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(8px);
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-light);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 20px rgba(15, 42, 74, 0.07);
+}
+
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent-blue), #2563eb);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  will-change: transform;
 }
 
 .site-nav {
@@ -135,6 +154,7 @@ a {
 }
 
 .nav-link {
+  position: relative;
   text-decoration: none;
   font-family: var(--font-body);
   font-size: 14.5px;
@@ -142,14 +162,33 @@ a {
   color: var(--ink-secondary);
   padding: 7px 10px;
   border-radius: 8px;
-  transition: color 0.16s ease, background-color 0.16s ease;
+  transition: color 0.18s ease, background-color 0.18s ease;
   white-space: nowrap;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--accent-blue);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link:hover,
 .nav-link:focus-visible {
   color: var(--accent-blue);
   background-color: var(--accent-soft);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 
 .nav-link.active {
@@ -623,11 +662,167 @@ a.lang-option:focus-visible {
    Home / Welcome Page
    -------------------------------------------------------------------------- */
 .hero-card {
+  position: relative;
+  overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 260px;
   gap: 36px;
   align-items: center;
   padding: 38px 40px;
+}
+
+.hero-card > *:not(.hero-circuit) {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+.circuit-trace {
+  fill: none;
+  stroke: rgba(0, 74, 173, 0.09);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-pulse {
+  fill: none;
+  stroke: rgba(0, 74, 173, 0.38);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 28 360;
+  stroke-dashoffset: 388;
+  animation: circuitFlow 6.5s linear infinite;
+}
+
+.circuit-pulse--slow {
+  stroke: rgba(37, 99, 235, 0.3);
+  stroke-dasharray: 22 420;
+  stroke-dashoffset: 442;
+  animation: circuitFlowSlow 9s linear infinite;
+}
+
+.circuit-pad {
+  fill: #ffffff;
+  stroke: rgba(0, 74, 173, 0.22);
+  stroke-width: 1.4;
+}
+
+.circuit-dot {
+  fill: rgba(0, 74, 173, 0.25);
+  animation: padPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes circuitFlow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuitFlowSlow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes padPulse {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px auto 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.18s ease, background-color 0.18s ease, opacity 0.3s ease;
+}
+
+.scroll-cue-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.scroll-cue:hover {
+  color: var(--accent-blue);
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.scroll-cue-arrow {
+  display: inline-block;
+  animation: cueBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes cueBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* Subtle animated PPG signal trace */
+.signal-trace-wrap {
+  margin: 14px 0 18px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(0, 74, 173, 0.04), rgba(37, 99, 235, 0.02));
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.signal-trace-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-blue);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+
+.signal-trace-svg {
+  width: 100%;
+  height: 30px;
+  display: block;
+}
+
+.signal-wave {
+  fill: none;
+  stroke: var(--accent-blue);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-visible .signal-wave,
+html:not(.js-anim) .signal-wave {
+  stroke-dashoffset: 0;
 }
 
 .hero-greeting {
@@ -716,6 +911,8 @@ a.lang-option:focus-visible {
 }
 
 .metric-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-card);
@@ -724,6 +921,32 @@ a.lang-option:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.metric-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-blue), #3b82f6);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .metric-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-media);
+    border-color: rgba(0, 74, 173, 0.35);
+  }
+
+  .metric-card:hover::before {
+    transform: scaleX(1);
+  }
 }
 
 .metric-value {
@@ -784,13 +1007,13 @@ a.lang-option:focus-visible {
   box-shadow: var(--shadow-card);
   overflow: hidden;
   text-decoration: none;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
-.featured-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-media);
-  border-color: var(--accent-blue);
+.featured-thumb-wrap {
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-light);
+  background-color: #f4f7fa;
 }
 
 .featured-thumb {
@@ -798,12 +1021,28 @@ a.lang-option:focus-visible {
   height: 195px;
   object-fit: cover;
   background-color: #f4f7fa;
-  border-bottom: 1px solid var(--border-light);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .featured-thumb--contain {
   object-fit: contain;
   background-color: #eef3f9;
+}
+
+@media (hover: hover) {
+  .featured-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 42, 74, 0.11);
+    border-color: var(--accent-blue);
+  }
+
+  .featured-card:hover .featured-thumb {
+    transform: scale(1.045);
+  }
+
+  .featured-card:hover .featured-cta {
+    gap: 9px;
+  }
 }
 
 .featured-body {
@@ -1542,6 +1781,14 @@ a.lang-option:focus-visible {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  transform: scale(0.94);
+  opacity: 0;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+
+.lightbox.is-open .lightbox-stage {
+  transform: scale(1);
+  opacity: 1;
 }
 
 .lightbox-img {
@@ -1552,6 +1799,74 @@ a.lang-option:focus-visible {
   border-radius: 10px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   background-color: #0f172a;
+  transition: opacity 0.18s ease;
+}
+
+.lightbox-img.is-switching {
+  opacity: 0.25;
+}
+
+/* --------------------------------------------------------------------------
+   Progressive-Enhancement Scroll & Hero Reveal Animations (GPU-only)
+   -------------------------------------------------------------------------- */
+html.js-anim .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.js-anim .reveal--scale {
+  transform: translateY(12px) scale(0.97);
+}
+
+html.js-anim .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.btn {
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.tech-tag {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+@media (hover: hover) {
+  .tech-tag:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    transform: translateY(-1px);
+  }
+
+  .cv-link-card:hover .cv-link-arrow {
+    transform: translateX(4px);
+  }
+
+  .exp-project-link:hover {
+    gap: 8px;
+  }
+
+  .zoomable-img:hover {
+    transform: scale(1.015);
+    box-shadow: 0 6px 20px rgba(0, 74, 173, 0.16);
+  }
+}
+
+.cv-link-arrow {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-project-link,
+.featured-cta {
+  transition: gap 0.2s ease, color 0.16s ease;
 }
 
 .lightbox-caption {
@@ -1805,5 +2120,19 @@ a.lang-option:focus-visible {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  html.js-anim .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .signal-wave {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .circuit-pulse {
+    display: none;
   }
 }

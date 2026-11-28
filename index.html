@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -50,6 +50,22 @@
 
   <main id="main-content" class="page-container">
     <section class="card hero-card">
+      <svg class="hero-circuit" viewBox="0 0 960 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="circuit-trace" d="M 560 0 L 560 54 L 610 104 L 740 104 L 784 60 L 960 60"/>
+        <path class="circuit-pulse" d="M 560 0 L 560 54 L 610 104 L 740 104 L 784 60 L 960 60"/>
+        <path class="circuit-trace" d="M 650 420 L 650 356 L 706 300 L 842 300 L 892 350 L 960 350"/>
+        <path class="circuit-pulse circuit-pulse--slow" d="M 650 420 L 650 356 L 706 300 L 842 300 L 892 350 L 960 350"/>
+        <path class="circuit-trace" d="M 740 104 L 740 148 L 782 190 L 960 190"/>
+        <path class="circuit-trace" d="M 596 420 L 596 378 L 634 340 L 672 340"/>
+        <circle class="circuit-pad" cx="610" cy="104" r="4"/>
+        <circle class="circuit-dot" cx="610" cy="104" r="2"/>
+        <circle class="circuit-pad" cx="740" cy="104" r="4"/>
+        <circle class="circuit-pad" cx="706" cy="300" r="4"/>
+        <circle class="circuit-dot" cx="706" cy="300" r="2"/>
+        <circle class="circuit-pad" cx="842" cy="300" r="4"/>
+        <circle class="circuit-pad" cx="782" cy="190" r="3.5"/>
+        <circle class="circuit-pad" cx="672" cy="340" r="3.5"/>
+      </svg>
       <div>
         <p class="hero-greeting">Electronics, Robotics &amp; Embedded Systems</p>
         <h1 class="hero-name">Valentin LILLIÉ</h1>
@@ -81,6 +97,9 @@
          decoding="async">
       </div>
     </section>
+    <div class="scroll-cue-wrap">
+      <a class="scroll-cue" href="#featured-heading">Scroll to explore <span class="scroll-cue-arrow" aria-hidden="true">↓</span></a>
+    </div>
 
     <!-- Key Highlights -->
     <section class="metrics-strip" aria-label="Key highlights">
@@ -115,7 +134,8 @@
 
       <div class="featured-grid">
         <a class="featured-card" href="engineering.html#laero-internship">
-          <img
+          <div class="featured-thumb-wrap">
+            <img
             class="featured-thumb"
             src="assets/media/laero/laero-pcb-bare.jpg?v=2"
             alt="Custom green KiCad PCB fabricated for LAERO CNRS"
@@ -124,6 +144,7 @@
             width="400"
             height="195"
           >
+          </div>
           <div class="featured-body">
             <span class="section-label">LAERO / CNRS · Internship</span>
             <h3 class="featured-title">Multi-Sensor Environmental Platform</h3>
@@ -133,7 +154,8 @@
         </a>
 
         <a class="featured-card" href="engineering.html#robot-2027">
-          <img
+          <div class="featured-thumb-wrap">
+            <img
             class="featured-thumb featured-thumb--contain"
             src="assets/media/robot2027/robot2027-cad-full.jpg"
             alt="SolidWorks 3D CAD assembly of the 7Robot 2027 holonomic main robot"
@@ -142,6 +164,7 @@
             width="400"
             height="195"
           >
+          </div>
           <div class="featured-body">
             <span class="section-label">7Robot · French Robotics Cup</span>
             <h3 class="featured-title">Main Robot 2027 &amp; PAMI Ninja</h3>
@@ -151,7 +174,8 @@
         </a>
 
         <a class="featured-card" href="engineering.html#ppg-sensor">
-          <img
+          <div class="featured-thumb-wrap">
+            <img
             class="featured-thumb"
             src="assets/media/ppg/ppg-full-chain.jpg"
             alt="Complete PPG heart-rate sensor PCB acquisition chain"
@@ -160,6 +184,7 @@
             width="400"
             height="195"
           >
+          </div>
           <div class="featured-body">
             <span class="section-label">ENSEEIHT 3EA · S6 Project</span>
             <h3 class="featured-title">PPG Heart-Rate Sensor Chain</h3>
@@ -203,6 +228,6 @@
       </div>
     </div>
   </footer>
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>

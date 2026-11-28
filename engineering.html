@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -496,6 +496,12 @@
       </div>
 
       <h3 class="ppg-subsection-title">Signal Acquisition &amp; Digital Signal Processing (MATLAB)</h3>
+      <div class="signal-trace-wrap" aria-hidden="true">
+        <span class="signal-trace-label">PPG · 1.206 Hz · 72.4 BPM</span>
+        <svg class="signal-trace-svg" viewBox="0 0 600 32" preserveAspectRatio="none">
+          <path class="signal-wave" d="M 0 24 L 22 24 C 30 24 34 4 42 4 C 48 4 52 17 58 17 C 64 17 68 12 74 14 C 82 17 88 24 104 24 L 142 24 C 150 24 154 4 162 4 C 168 4 172 17 178 17 C 184 17 188 12 194 14 C 202 17 208 24 224 24 L 262 24 C 270 24 274 4 282 4 C 288 4 292 17 298 17 C 304 17 308 12 314 14 C 322 17 328 24 344 24 L 382 24 C 390 24 394 4 402 4 C 408 4 412 17 418 17 C 424 17 428 12 434 14 C 442 17 448 24 464 24 L 502 24 C 510 24 514 4 522 4 C 528 4 532 17 538 17 C 544 17 548 12 554 14 C 562 17 568 24 600 24"/>
+        </svg>
+      </div>
       <p class="body-text">
         From the live analog optical waveform captured on a Keysight oscilloscope (284 mV<sub>pp</sub> with visible systolic peaks and dicrotic notches), we processed the digitized signal in MATLAB: resampling from 1200 Hz to 100 Hz (10 ms), Butterworth low-pass (5.0 Hz) and band-pass (0.5–5.0 Hz) filtering to remove spikes and baseline drift, and spectral heart-rate extraction via periodogram (<strong>1.206 Hz ≈ 72.4 BPM</strong>).
       </p>
@@ -575,6 +581,6 @@
       </div>
     </div>
   </footer>
-  <script src="js/main.js?v=1" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>
