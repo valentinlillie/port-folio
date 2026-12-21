@@ -10,38 +10,37 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-viewport: #dbe9f6;
-      --bg-slide: #f6faff;
+      --bg-viewport: #e5eef8;
+      --bg-slide: #ffffff;
       --bg-card: #ffffff;
-      --bg-subtle: #e7f1fb;
-      --border: #d2e4f3;
-      --accent: #004aad;
-      --accent-2: #0284c7;
-      --accent-3: #0f766e;
-      --accent-soft: #e6f0fa;
-      --ink: #142030;
-      --ink-2: #3d4f66;
+      --bg-soft: #f2f7fd;
+      --border: #d7e4f2;
+      --brand: #004aad;
+      --brand-dark: #00357d;
+      --accent: #0ea5e9;
+      --accent-green: #0f766e;
+      --ink: #111827;
+      --ink-2: #475569;
       --ink-muted: #64748b;
-      --shadow: 0 4px 18px rgba(15, 42, 74, 0.07);
+      --shadow: 0 12px 32px rgba(15, 35, 66, 0.1);
       --font-h: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-b: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-m: "JetBrains Mono", ui-monospace, Consolas, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg-viewport: #09101d;
+      --bg-viewport: #070d18;
       --bg-slide: #0f172a;
       --bg-card: #162238;
-      --bg-subtle: #1e2f4d;
+      --bg-soft: #1b2b47;
       --border: #2a3e61;
-      --accent: #60a5fa;
-      --accent-2: #38bdf8;
-      --accent-3: #2dd4bf;
-      --accent-soft: rgba(96, 165, 250, 0.16);
-      --ink: #f1f5f9;
+      --brand: #1d63c6;
+      --brand-dark: #0f3b7d;
+      --accent: #38bdf8;
+      --ink: #f8fafc;
       --ink-2: #cbd5e1;
       --ink-muted: #94a3b8;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -58,10 +57,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Stage & 16:9 Scaling */
+    /* 16:9 Scaled Stage */
     .deck-viewport {
       position: fixed;
-      inset: 0 0 52px 0;
+      inset: 0 0 50px 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -84,15 +83,12 @@
       height: 720px;
       background: var(--bg-slide);
       border-radius: 14px;
-      box-shadow: 0 20px 60px rgba(15, 42, 74, 0.18);
-      padding: 36px 46px 32px;
-      display: flex;
-      flex-direction: column;
+      box-shadow: 0 22px 60px rgba(15, 35, 66, 0.16);
       overflow: hidden;
       opacity: 0;
       pointer-events: none;
-      transform: translateX(18px);
-      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(16px);
+      transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .slide.is-active {
@@ -102,754 +98,690 @@
       z-index: 2;
     }
 
-    /* Slide Header & Footer */
-    .slide-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
-    }
-
-    .slide-kicker {
-      font-family: var(--font-m);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-bottom: 6px;
-    }
-
-    .slide-title {
+    /* Shared Minimalist Title & Page Number */
+    .stitle {
       font-family: var(--font-h);
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .slide-meta {
-      font-family: var(--font-m);
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
-
-    .slide-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    .slide-foot {
-      margin-top: auto;
-      padding-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-family: var(--font-m);
-    }
-
-    /* Shared UI Primitives */
-    .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-h {
-      font-family: var(--font-h);
-      font-size: 16.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 8px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      font-family: var(--font-m);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(0, 74, 173, 0.2);
-    }
-
-    .pill--neutral {
-      background: var(--bg-subtle);
-      color: var(--ink-2);
-      border-color: var(--border);
-    }
-
-    .bullet-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 15px;
-      line-height: 1.48;
-      color: var(--ink-2);
-    }
-
-    .bullet-list li + li { margin-top: 6px; }
-    .bullet-list strong { color: var(--ink); }
-
-    .banner {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: var(--ink);
-    }
-
-    /* Slide 1 — Cover */
-    .s1-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 36px;
-      align-items: center;
-      position: relative;
-    }
-
-    .s1-bg-svg {
-      position: absolute;
-      inset: -36px -46px -32px -46px;
-      width: 1280px;
-      height: 720px;
-      pointer-events: none;
-      opacity: 0.55;
-    }
-
-    .s1-left, .s1-right { position: relative; z-index: 1; }
-
-    .s1-name {
-      font-family: var(--font-h);
-      font-size: 56px;
+      font-size: 46px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.06;
-      margin: 8px 0 12px;
       color: var(--ink);
+      margin: 0;
+    }
+
+    .snum {
+      position: absolute;
+      right: 36px;
+      bottom: 24px;
+      font-family: var(--font-m);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      opacity: 0.75;
+    }
+
+    /* Decorative Minimalist Geometric Accents */
+    .geo-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .geo-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      fill: none;
+    }
+
+    /* ======================================================================
+       SLIDE 1 — COUVERTURE (Split screen épuré)
+       ====================================================================== */
+    .s1-band {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 370px;
+      height: 720px;
+      background: var(--brand);
+    }
+
+    .s1-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 88px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 700px;
+    }
+
+    .s1-title-block {
+      border-left: 6px solid var(--brand);
+      padding-left: 28px;
+    }
+
+    .s1-title {
+      font-family: var(--font-h);
+      font-size: 66px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin: 0 0 18px;
     }
 
     .s1-sub {
       font-family: var(--font-h);
-      font-size: 20px;
-      font-weight: 600;
+      font-size: 25px;
+      font-weight: 500;
       color: var(--ink-2);
-      margin: 0 0 20px;
+      margin: 0;
     }
 
-    .s1-hook {
-      font-size: 18px;
-      line-height: 1.5;
+    .s1-author {
+      font-family: var(--font-h);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.45;
       color: var(--ink);
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-left: 5px solid var(--accent);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin: 0 0 22px;
-      box-shadow: var(--shadow);
     }
 
-    .s1-photo-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
+    .s1-author span {
+      display: block;
+      font-weight: 400;
+      color: var(--ink-2);
+      font-size: 22px;
     }
 
-    .s1-avatar {
-      width: 240px;
-      height: 240px;
+    .s1-avatar-wrap {
+      position: absolute;
+      top: 50%;
+      right: 175px;
+      transform: translateY(-50%);
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 16px;
+      box-shadow: 0 20px 55px rgba(15, 35, 66, 0.22);
+      z-index: 3;
+    }
+
+    .s1-avatar-wrap img {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
-      object-position: center 18%;
-      border: 6px solid var(--bg-card);
-      box-shadow: 0 12px 34px rgba(0, 74, 173, 0.2);
+      object-position: center 16%;
+      display: block;
     }
 
-    .s1-mini-strip {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      width: 100%;
-    }
-
-    .s1-mini-strip img {
-      width: 100%;
-      height: 106px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .s1-url {
-      margin-top: 18px;
-      font-family: var(--font-m);
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* Slide 2 — Timeline + 2 Columns + MBTI gauges */
-    .mini-timeline {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .tl-step {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-top: 3.5px solid var(--accent);
-      border-radius: 10px;
-      padding: 9px 11px;
-    }
-
-    .tl-date {
-      font-family: var(--font-m);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .tl-label {
-      font-family: var(--font-h);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    .s2-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 20px;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .proof-item {
-      display: grid;
-      grid-template-columns: 96px 1fr;
-      gap: 12px;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--bg-slide);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-
-    .proof-item + .proof-item { margin-top: 10px; }
-
-    .proof-item img {
-      width: 96px;
-      height: 66px;
-      object-fit: cover;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-    }
-
-    .proof-title {
-      font-family: var(--font-h);
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 2px;
-    }
-
-    .proof-desc {
-      font-size: 13.5px;
-      line-height: 1.38;
-      color: var(--ink-2);
-      margin: 0;
-    }
-
-    .gauge-list {
+    /* ======================================================================
+       SLIDE 2 — PARCOURS ACADÉMIQUE (4 cercles & arcs alternés)
+       ====================================================================== */
+    .pad-slide {
+      padding: 56px 72px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin: 10px 0 12px;
-    }
-
-    .gauge-row {
-      display: grid;
-      grid-template-columns: 128px 1fr 44px;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .gauge-bar {
-      height: 9px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .gauge-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    }
-
-    .gauge-pct {
-      font-family: var(--font-m);
-      font-size: 12.5px;
-      color: var(--accent);
-      text-align: right;
-    }
-
-    /* Slide 3 — Roadmap 1->1->1->3->3 + Hover Plan Highlight */
-    .roadmap-wrap {
       position: relative;
+    }
+
+    .arc-timeline {
       flex: 1;
       display: grid;
-      grid-template-columns: 185px 38px 175px 38px 190px 44px 235px 38px 245px;
+      grid-template-columns: repeat(4, 1fr);
       align-items: center;
-      margin-top: 14px;
-    }
-
-    .rm-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      z-index: 2;
-    }
-
-    .rm-col-head {
-      font-family: var(--font-m);
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-align: center;
-      margin-bottom: 2px;
-    }
-
-    .rm-box {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      box-shadow: var(--shadow);
-      transition: transform 0.18s ease, opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .rm-box--core {
-      background: var(--accent-soft);
-      border-color: rgba(0, 74, 173, 0.35);
-    }
-
-    .rm-box[data-plan="a"] { border-left: 4.5px solid #004aad; cursor: pointer; }
-    .rm-box[data-plan="b"] { border-left: 4.5px solid #0284c7; cursor: pointer; }
-    .rm-box[data-plan="c"] { border-left: 4.5px solid #0f766e; cursor: pointer; }
-
-    .rm-title {
-      font-family: var(--font-h);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 3px;
-    }
-
-    .rm-sub {
-      font-size: 12.3px;
-      line-height: 1.35;
-      color: var(--ink-2);
-    }
-
-    .rm-tag {
-      display: inline-block;
-      font-family: var(--font-m);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 5px;
-      color: #fff;
-    }
-
-    .rm-tag--a { background: #004aad; }
-    .rm-tag--b { background: #0284c7; }
-    .rm-tag--c { background: #0f766e; }
-
-    .rm-conn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-    }
-
-    .roadmap-wrap.hl-a .rm-box[data-plan]:not([data-plan="a"]),
-    .roadmap-wrap.hl-b .rm-box[data-plan]:not([data-plan="b"]),
-    .roadmap-wrap.hl-c .rm-box[data-plan]:not([data-plan="c"]) {
-      opacity: 0.32;
-    }
-
-    .roadmap-wrap.hl-a .rm-box[data-plan="a"],
-    .roadmap-wrap.hl-b .rm-box[data-plan="b"],
-    .roadmap-wrap.hl-c .rm-box[data-plan="c"] {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(0, 74, 173, 0.18);
-    }
-
-    /* Slide 4 — Matrix 3 rows */
-    .matrix-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 34px 1.05fr 34px 0.9fr;
-      gap: 10px 8px;
-      align-items: stretch;
-      margin-top: 6px;
-    }
-
-    .mx-head {
-      font-family: var(--font-m);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-align: center;
-      padding: 6px 10px;
-      background: var(--accent-soft);
-      border-radius: 8px;
-    }
-
-    .mx-cell {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      box-shadow: var(--shadow);
-    }
-
-    .mx-cell--mid {
-      border-left: 4px solid var(--accent);
-      background: var(--bg-card);
-    }
-
-    .mx-cell--out {
-      background: var(--bg-subtle);
-      border-color: rgba(0, 74, 173, 0.25);
-    }
-
-    .mx-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .mx-title {
-      font-family: var(--font-h);
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 4px;
-    }
-
-    .mx-text {
-      font-size: 13.8px;
-      line-height: 1.4;
-      color: var(--ink-2);
-      margin: 0;
-    }
-
-    /* Slide 5 — 3 Mentors */
-    .mentors-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .mentor-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .mentor-card:nth-child(2) { border-top-color: #0284c7; }
-    .mentor-card:nth-child(3) { border-top-color: #0f766e; }
-
-    .mentor-name {
-      font-family: var(--font-h);
-      font-size: 17.5px;
-      font-weight: 800;
-      color: var(--ink);
-      margin: 0 0 2px;
-    }
-
-    .mentor-role {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--accent);
-      margin: 0 0 4px;
-    }
-
-    .mentor-cite {
-      font-family: var(--font-m);
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin: 0 0 10px;
-    }
-
-    .mentor-impact {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 13.5px;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-
-    /* Slide 6 — Mobility */
-    .mob-top {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .mob-uni-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .uni-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-    }
-
-    .uni-card img {
-      width: 100%;
-      height: 122px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .uni-body {
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 6px;
-    }
-
-    .carbon-bar {
-      margin-top: 12px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 16px;
-      display: grid;
-      grid-template-columns: 230px 1fr 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    /* Slide 7 — CSR / ODD */
-    .rse-grid {
-      display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 20px;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .rse-cards {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .rse-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-    }
-
-    .rse-card img {
-      width: 100%;
-      height: 108px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .rse-card img.contain-bg {
-      object-fit: contain;
-      background: #1d4e56;
-    }
-
-    .rse-card-body {
-      padding: 10px 12px;
-    }
-
-    .odd-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin: 10px 0 12px;
-    }
-
-    .odd-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--bg-slide);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      line-height: 1.35;
-    }
-
-    .odd-badge {
-      font-family: var(--font-m);
-      font-size: 11px;
-      font-weight: 800;
-      color: #fff;
-      padding: 5px 8px;
-      border-radius: 7px;
-      min-width: 58px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    /* Slide 8 — Action Plan & Contact */
-    .action-tl {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin: 10px 0 22px;
-    }
-
-    .act-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .act-card:nth-child(4) { border-top-color: #0284c7; }
-    .act-card:nth-child(5) { border-top-color: #0f766e; }
-
-    .s8-bottom {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      flex: 1;
-      align-items: stretch;
-    }
-
-    .contact-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
       margin-top: 10px;
     }
 
-    .contact-chip {
-      background: var(--bg-slide);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.5px;
-    }
-
-    .contact-chip span {
-      display: block;
-      font-family: var(--font-m);
-      font-size: 11px;
-      color: var(--accent);
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .thanks-box {
-      background: linear-gradient(135deg, #004aad, #0284c7);
-      color: #ffffff;
-      border-radius: 14px;
-      padding: 24px 26px;
+    .arc-step {
+      position: relative;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      height: 460px;
       justify-content: center;
-      box-shadow: 0 12px 30px rgba(0, 74, 173, 0.25);
     }
 
-    .thanks-box h2 {
+    .arc-circle-box {
+      position: relative;
+      width: 204px;
+      height: 204px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arc-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 10px solid transparent;
+    }
+
+    .arc-ring--top {
+      border-top-color: var(--brand);
+      border-left-color: var(--brand);
+      transform: rotate(45deg);
+    }
+
+    .arc-ring--bottom {
+      border-bottom-color: var(--accent);
+      border-right-color: var(--accent);
+      transform: rotate(45deg);
+    }
+
+    .arc-inner {
+      width: 166px;
+      height: 166px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      box-shadow: 0 10px 28px rgba(15, 35, 66, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      z-index: 2;
+    }
+
+    .arc-inner-big {
       font-family: var(--font-h);
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 800;
-      margin: 0 0 8px;
+      color: var(--brand);
+      line-height: 1.15;
     }
 
-    .thanks-box p {
-      margin: 0;
+    .arc-inner-small {
+      font-family: var(--font-m);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .arc-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-h);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .arc-label em {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
       font-size: 16px;
-      opacity: 0.92;
+      color: var(--ink-2);
     }
 
-    /* Bottom Toolbar (outside slide) */
+    .arc-label--bottom { bottom: 10px; }
+    .arc-label--top { top: 10px; }
+
+    .arc-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .arc-dot--bottom {
+      bottom: 86px;
+      background: var(--brand);
+    }
+
+    .arc-dot--top {
+      top: 86px;
+      background: var(--accent);
+    }
+
+    /* ======================================================================
+       SLIDE 3 — MON PROFIL (4 médaillons visuels épurés)
+       ====================================================================== */
+    .profile-circles {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .p-medallion {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .p-medallion:nth-child(even) {
+      transform: translateY(34px);
+    }
+
+    .p-medallion:nth-child(odd) {
+      transform: translateY(-22px);
+    }
+
+    .p-ring {
+      position: relative;
+      width: 222px;
+      height: 222px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p-ring::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 9px solid transparent;
+      border-top-color: var(--brand);
+      border-left-color: var(--brand);
+      transform: rotate(45deg);
+    }
+
+    .p-medallion:nth-child(even) .p-ring::before {
+      border-top-color: var(--accent);
+      border-left-color: var(--accent);
+    }
+
+    .p-photo {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      z-index: 2;
+    }
+
+    .p-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .p-photo img.logo-fit {
+      object-fit: contain;
+      padding: 20px;
+      background: #ffffff;
+    }
+
+    .p-caption {
+      font-family: var(--font-h);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .p-caption span {
+      display: block;
+      font-family: var(--font-b);
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      margin-top: 3px;
+    }
+
+    /* ======================================================================
+       SLIDE 4 — MON PROJET (Schéma 1 -> 3 -> 3 minimaliste avec demi-cercles A/B/C)
+       ====================================================================== */
+    .proj-flow {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 235px 54px 275px 54px 295px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .proj-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .p-node {
+      position: relative;
+      background: var(--bg-card);
+      border: 4px solid var(--brand);
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .p-node--branch {
+      padding-top: 46px;
+      cursor: pointer;
+    }
+
+    .p-node[data-plan="b"] { border-color: var(--accent); }
+    .p-node[data-plan="c"] { border-color: var(--accent-green); }
+
+    .p-semicircle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 36px;
+      background: var(--brand);
+      color: #ffffff;
+      border-radius: 0 0 48px 48px;
+      font-family: var(--font-h);
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p-node[data-plan="b"] .p-semicircle { background: var(--accent); }
+    .p-node[data-plan="c"] .p-semicircle { background: var(--accent-green); }
+
+    .p-node-title {
+      font-family: var(--font-h);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .p-node-sub {
+      font-size: 14.5px;
+      line-height: 1.35;
+      color: var(--ink-2);
+    }
+
+    .proj-flow.hl-a .p-node[data-plan]:not([data-plan="a"]),
+    .proj-flow.hl-b .p-node[data-plan]:not([data-plan="b"]),
+    .proj-flow.hl-c .p-node[data-plan]:not([data-plan="c"]) {
+      opacity: 0.28;
+    }
+
+    .proj-flow.hl-a .p-node[data-plan="a"],
+    .proj-flow.hl-b .p-node[data-plan="b"],
+    .proj-flow.hl-c .p-node[data-plan="c"] {
+      transform: translateY(-3px);
+    }
+
+    /* ======================================================================
+       SLIDE 5 — ENTRETIENS MENTORS (Bande bleue haute + 3 cartes superposées)
+       ====================================================================== */
+    .s5-top-band {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 385px;
+      background: var(--brand);
+    }
+
+    .s5-inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 64px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s5-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 54px;
+    }
+
+    .m-card {
+      background: var(--bg-card);
+      border: 3px solid var(--accent);
+      border-radius: 22px;
+      padding: 28px 24px 30px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 35, 66, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .m-pill {
+      background: var(--brand);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: var(--font-h);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    .m-name {
+      font-family: var(--font-h);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .m-desc {
+      font-size: 17px;
+      line-height: 1.4;
+      color: var(--ink-2);
+    }
+
+    .m-plan {
+      font-family: var(--font-m);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--bg-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-top: auto;
+    }
+
+    /* ======================================================================
+       SLIDE 6 — MOBILITÉ S9 (3 cartes en escalier avec drapeaux SVG)
+       ====================================================================== */
+    .stairs-wrap {
+      position: relative;
+      flex: 1;
+      margin-top: 12px;
+    }
+
+    .stair-card {
+      position: absolute;
+      width: 560px;
+      background: var(--bg-card);
+      border: 4px solid var(--brand);
+      border-radius: 20px;
+      padding: 20px 26px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 104px;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .stair-1 { top: 8px; right: 20px; border-color: var(--brand); }
+    .stair-2 { top: 172px; left: 260px; border-color: var(--accent); }
+    .stair-3 { top: 336px; left: 20px; border-color: var(--accent-green); }
+
+    .stair-rank {
+      font-family: var(--font-m);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .stair-title {
+      font-family: var(--font-h);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .stair-sub {
+      font-size: 16.5px;
+      line-height: 1.35;
+      color: var(--ink-2);
+      margin: 0;
+    }
+
+    .stair-flag {
+      width: 104px;
+      height: 68px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(15, 35, 66, 0.14);
+    }
+
+    .mob-note {
+      position: absolute;
+      right: 20px;
+      bottom: 8px;
+      font-family: var(--font-m);
+      font-size: 13px;
+      color: var(--ink-2);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+    }
+
+    /* ======================================================================
+       SLIDE 7 — ENGAGEMENT & RSE (4 médaillons + bandeau ODD minimaliste)
+       ====================================================================== */
+    .odd-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .odd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--font-h);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* ======================================================================
+       SLIDE 8 — MERCI (Carte centrale épurée avec portrait chevauchant)
+       ====================================================================== */
+    .s8-center {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .s8-card-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .s8-avatar {
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 14px;
+      box-shadow: 0 20px 50px rgba(15, 35, 66, 0.22);
+      z-index: 3;
+      margin-right: -110px;
+    }
+
+    .s8-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 16%;
+    }
+
+    .s8-blue-card {
+      background: var(--brand);
+      color: #ffffff;
+      border-radius: 30px;
+      padding: 58px 66px 58px 156px;
+      min-width: 680px;
+      box-shadow: 0 22px 55px rgba(0, 74, 173, 0.25);
+    }
+
+    .s8-merci {
+      font-family: var(--font-h);
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin: 0 0 6px;
+    }
+
+    .s8-sub {
+      font-family: var(--font-h);
+      font-size: 24px;
+      font-weight: 400;
+      opacity: 0.92;
+      margin: 0 0 32px;
+    }
+
+    .s8-contact {
+      border-left: 3px solid rgba(255, 255, 255, 0.75);
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-family: var(--font-m);
+      font-size: 15.5px;
+    }
+
+    /* ======================================================================
+       TOOLBAR & SPEAKER NOTES (Hors diapositive)
+       ====================================================================== */
     .toolbar {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 52px;
+      height: 50px;
       background: var(--bg-card);
       border-top: 1px solid var(--border);
       display: flex;
@@ -866,13 +798,13 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: var(--bg-subtle);
+      background: var(--bg-soft);
     }
 
     .progress-fill {
       height: 100%;
       width: 12.5%;
-      background: var(--accent);
+      background: var(--brand);
       transition: width 0.25s ease;
     }
 
@@ -885,7 +817,7 @@
     .tb-btn {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--bg-slide);
+      background: var(--bg-soft);
       color: var(--ink);
       font-family: var(--font-h);
       font-size: 13px;
@@ -894,22 +826,22 @@
       border-radius: 8px;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .tb-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--brand);
+      color: var(--brand);
     }
 
     .tb-btn--primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--brand);
+      border-color: var(--brand);
       color: #ffffff;
     }
 
     .tb-btn--primary:hover {
-      background: #003782;
+      background: var(--brand-dark);
       color: #ffffff;
     }
 
@@ -917,24 +849,22 @@
       font-family: var(--font-m);
       font-size: 13px;
       font-weight: 700;
-      color: var(--ink);
-      min-width: 56px;
+      min-width: 54px;
       text-align: center;
     }
 
-    /* Speaker Notes Panel (Toggle with N) */
     .notes-panel {
       position: fixed;
       right: 18px;
-      bottom: 64px;
-      width: min(440px, calc(100vw - 36px));
-      max-height: 55vh;
+      bottom: 62px;
+      width: min(460px, calc(100vw - 36px));
+      max-height: 54vh;
       overflow-y: auto;
       background: var(--bg-card);
-      border: 1.5px solid var(--accent);
+      border: 2px solid var(--brand);
       border-radius: 14px;
       padding: 16px 18px;
-      box-shadow: 0 14px 36px rgba(15, 42, 74, 0.22);
+      box-shadow: 0 16px 40px rgba(15, 35, 66, 0.24);
       z-index: 60;
       display: none;
     }
@@ -956,8 +886,8 @@
     .notes-timer {
       font-family: var(--font-m);
       font-size: 12px;
-      color: var(--accent);
-      background: var(--accent-soft);
+      color: var(--brand);
+      background: var(--bg-soft);
       padding: 3px 8px;
       border-radius: 6px;
     }
@@ -968,7 +898,9 @@
       color: var(--ink-2);
     }
 
-    /* Print / PDF Export — Strict 16:9 8-page PDF */
+    /* ======================================================================
+       EXPORT PDF 16:9 STRICT (8 pages propres)
+       ====================================================================== */
     @page {
       size: 13.333in 7.5in;
       margin: 0;
@@ -983,24 +915,9 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-
-      .toolbar, .notes-panel {
-        display: none !important;
-      }
-
-      .deck-viewport {
-        position: static !important;
-        display: block !important;
-        padding: 0 !important;
-        overflow: visible !important;
-      }
-
-      .deck-stage {
-        width: 1280px !important;
-        height: auto !important;
-        transform: none !important;
-      }
-
+      .toolbar, .notes-panel { display: none !important; }
+      .deck-viewport { position: static !important; display: block !important; padding: 0 !important; overflow: visible !important; }
+      .deck-stage { width: 1280px !important; height: auto !important; transform: none !important; }
       .slide {
         position: relative !important;
         inset: auto !important;
@@ -1015,11 +932,7 @@
         break-after: page;
         break-inside: avoid;
       }
-
-      .slide:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
     }
   </style>
 </head>
@@ -1028,621 +941,404 @@
     <main class="deck-stage" id="deckStage">
 
       <!-- ================================================================
-           SLIDE 1 — COUVERTURE & CARTE DE VISITE (0:30)
+           SLIDE 1 — COUVERTURE (0:30)
            ================================================================ -->
-      <section class="slide is-active" data-time="0:30" data-notes="Accroche (0:30) : Bonjour à tous. Je suis Valentin Lillié, élève-ingénieur 2A en 3EA à l'ENSEEIHT et Président du club étudiant 7Robot. Aujourd'hui, je présente mon Projet Professionnel Personnalisé : pourquoi je choisis le sous-parcours S8 IATI – TSE (Traitement du Signal Embarqué) et comment il s'articule avec mon échange Erasmus en S9 pour concevoir des systèmes embarqués intelligents pour la robotique autonome et l'industrie critique.">
-        <svg class="s1-bg-svg" viewBox="0 0 1280 720" aria-hidden="true">
-          <path d="M 760 0 L 760 72 L 824 136 L 1060 136 L 1118 78 L 1280 78" fill="none" stroke="#004aad" stroke-opacity="0.11" stroke-width="2"/>
-          <path d="M 820 720 L 820 632 L 888 564 L 1120 564 L 1180 624 L 1280 624" fill="none" stroke="#004aad" stroke-opacity="0.11" stroke-width="2"/>
-          <circle cx="824" cy="136" r="5" fill="#ffffff" stroke="#004aad" stroke-opacity="0.3" stroke-width="2"/>
-          <circle cx="888" cy="564" r="5" fill="#ffffff" stroke="#004aad" stroke-opacity="0.3" stroke-width="2"/>
-        </svg>
-
-        <div class="s1-grid">
-          <div class="s1-left">
-            <span class="slide-kicker">Soutenance Orale PPP · CAM M1 · Janvier 2027</span>
-            <h1 class="s1-name">Valentin Lillié</h1>
-            <p class="s1-sub">Élève-ingénieur 2A — <strong>3EA</strong> · Toulouse INP – ENSEEIHT · Président du club étudiant <strong>7Robot</strong></p>
-
-            <p class="s1-hook">
-              <strong>Objectif S8 IATI – TSE</strong> (<em>Traitement du Signal Embarqué</em>) → Concevoir des systèmes embarqués intelligents fiables pour la <strong>robotique autonome</strong> et l’<strong>industrie critique</strong>.
-            </p>
-
-            <div class="pill-row">
-              <span class="pill">Électronique, PCB &amp; FPGA</span>
-              <span class="pill">Leadership 7Robot</span>
-              <span class="pill">Mobilité Erasmus S9</span>
-            </div>
-
-            <div class="s1-url">valentinlillie.github.io/port-folio</div>
+      <section class="slide is-active" data-time="0:30" data-notes="Couverture (0:30) : Bonjour à tous. Je suis Valentin Lillié, élève-ingénieur en 2e année 3EA à l'ENSEEIHT et Président du club étudiant 7Robot. Je vais vous présenter mon Projet Professionnel Personnalisé, qui s'articule autour de mon choix d'option S8 IATI – TSE (Traitement du Signal Embarqué) et d'une mobilité Erasmus au S9 pour concevoir des systèmes embarqués intelligents.">
+        <div class="s1-band"></div>
+        <div class="s1-content">
+          <div class="s1-title-block">
+            <h1 class="s1-title">Projet<br>Professionnel<br>Personnalisé</h1>
+            <p class="s1-sub">S8 IATI – TSE · Systèmes embarqués &amp; Robotique</p>
           </div>
-
-          <div class="s1-right">
-            <div class="s1-photo-stack">
-              <img class="s1-avatar" src="assets/media/valentin-avatar.jpg" alt="Portrait de Valentin Lillié">
-              <div class="s1-mini-strip">
-                <img src="assets/media/laero/laero-pcb-bare.jpg?v=2" alt="PCB KiCad LAERO MICROMEGAS">
-                <img src="assets/media/7robot/7robot-team-stand.jpg" alt="Club étudiant 7Robot à la Coupe de France de Robotique">
-              </div>
-            </div>
+          <div class="s1-author">
+            Valentin Lillié
+            <span>2A 3EA · Toulouse INP – ENSEEIHT</span>
           </div>
         </div>
-
-        <div class="slide-foot">
-          <span>Valentin Lillié · ENSEEIHT 3EA · Jury PPP</span>
-          <span>01 / 08</span>
+        <div class="s1-avatar-wrap">
+          <img src="assets/media/valentin-avatar.jpg" alt="Valentin Lillié">
         </div>
       </section>
 
       <!-- ================================================================
-           SLIDE 2 — QUI SUIS-JE ? PARCOURS, RÉALISATIONS & MBTI (0:45)
+           SLIDE 2 — PARCOURS ACADÉMIQUE (0:45)
            ================================================================ -->
-      <section class="slide" data-time="0:45" data-notes="Qui suis-je (0:45) : Rapidement mon parcours : après la CPGE MP à Épinal, j'ai intégré l'ENSEEIHT en 3EA. Mon profil est très concret, orienté réalisation : 8e sur +100 équipes à la Coupe de France 2026 avec le club étudiant 7Robot, un stage au LAERO/CNRS où j'ai conçu le PCB KiCad et le boîtier SolidWorks du projet MICROMEGAS, et la chaîne complète capteur cardiaque PPG en S6. Côté connaissance de soi, le MBTI (INTJ-T Architecte) — pris comme outil réflexif — confirme ma vision systémique et mon autonomie, tout en pointant deux axes que je travaille activement : la délégation/communication comme Président de 7Robot, et le networking via nos partenaires et mes entretiens mentors.">
-        <div class="slide-top">
-          <div>
-            <span class="slide-kicker">01 · Profil &amp; Connaissance de soi</span>
-            <h2 class="slide-title">Qui suis-je ? Parcours, réalisations &amp; MBTI</h2>
-          </div>
-          <span class="slide-meta">ENSEEIHT 3EA · 7Robot</span>
-        </div>
+      <section class="slide" data-time="0:45" data-notes="Parcours académique (0:45) : Mon parcours suit une logique très progressive : après la CPGE MP au lycée Claude Gellée à Épinal, j'ai intégré la filière 3EA à l'ENSEEIHT. Mon stage d'été 2026 au LAERO (OMP/CNRS) sur le projet MICROMEGAS m'a permis de concevoir un PCB KiCad multi-capteurs et son boîtier SolidWorks de bout en bout. Cette expérience a confirmé mon choix pour le S8 IATI – TSE (FPGA, VHDL, DSP et IA embarquée).">
+        <div class="pad-slide">
+          <h2 class="stitle">Parcours académique</h2>
 
-        <div class="slide-body">
-          <div class="mini-timeline">
-            <div class="tl-step"><div class="tl-date">2023 – 2025</div><div class="tl-label">CPGE MP (Épinal)</div></div>
-            <div class="tl-step"><div class="tl-date">2025 – 2028</div><div class="tl-label">ENSEEIHT 3EA</div></div>
-            <div class="tl-step"><div class="tl-date">Été 2026</div><div class="tl-label">Stage LAERO / CNRS</div></div>
-            <div class="tl-step"><div class="tl-date">Depuis Mai 2026</div><div class="tl-label">Président 7Robot</div></div>
-            <div class="tl-step"><div class="tl-date">Printemps 2027</div><div class="tl-label">S8 IATI – TSE</div></div>
-          </div>
-
-          <div class="s2-grid">
-            <div class="card">
-              <h3 class="card-h">Chiffres &amp; preuves techniques</h3>
-              <div class="proof-item">
-                <img src="assets/media/ninja/ninja-final-front.jpg" alt="PAMI Ninja 7Robot">
-                <div>
-                  <p class="proof-title">Coupe de France de Robotique 2026</p>
-                  <p class="proof-desc"><strong>8<sup>e</sup> / 100+ équipes</strong> (8<sup>es</sup> de finale) — Conception mécanique du PAMI Ninja <em>7plosif</em> au club étudiant <strong>7Robot</strong>.</p>
+          <div class="arc-timeline">
+            <div class="arc-step">
+              <div class="arc-circle-box">
+                <div class="arc-ring arc-ring--top"></div>
+                <div class="arc-inner">
+                  <div class="arc-inner-big">CPGE<br>MP</div>
+                  <div class="arc-inner-small">2023 – 2025</div>
                 </div>
               </div>
-              <div class="proof-item">
-                <img src="assets/media/laero/laero-chassis-assembled.jpg?v=2" alt="Station LAERO MICROMEGAS">
-                <div>
-                  <p class="proof-title">Stage LAERO / CNRS (MICROMEGAS)</p>
-                  <p class="proof-desc">PCB multi-capteurs <strong>KiCad</strong> (Arduino Mega, double DC/DC) + châssis/boîtier <strong>SolidWorks</strong> imprimé en 3D.</p>
-                </div>
-              </div>
-              <div class="proof-item">
-                <img src="assets/media/ppg/ppg-full-chain.jpg" alt="Chaîne capteur cardiaque PPG">
-                <div>
-                  <p class="proof-title">Capteur cardiaque PPG (S6)</p>
-                  <p class="proof-desc">Chaîne complète : analogique → CAN simple rampe <strong>FPGA/Arduino</strong> → <strong>DSP MATLAB</strong> (72,4 BPM).</p>
+              <div class="arc-dot arc-dot--bottom"></div>
+              <div class="arc-label arc-label--bottom">Classe préparatoire<em>Lycée Claude Gellée, Épinal</em></div>
+            </div>
+
+            <div class="arc-step">
+              <div class="arc-label arc-label--top">1<sup>re</sup> année 3EA<em>Toulouse INP – ENSEEIHT</em></div>
+              <div class="arc-dot arc-dot--top"></div>
+              <div class="arc-circle-box">
+                <div class="arc-ring arc-ring--bottom"></div>
+                <div class="arc-inner">
+                  <div class="arc-inner-big">INP N7</div>
+                  <div class="arc-inner-small">2025 – 2026</div>
                 </div>
               </div>
             </div>
 
-            <div class="card">
-              <h3 class="card-h">Profil MBTI : INTJ-T (Architecte) <span style="font-weight:500;font-size:13px;color:var(--ink-muted);">· outil réflexif</span></h3>
-              <div class="gauge-list">
-                <div class="gauge-row"><span>Introverti (I)</span><div class="gauge-bar"><div class="gauge-fill" style="width:65%"></div></div><span class="gauge-pct">65 %</span></div>
-                <div class="gauge-row"><span>Intuitif (N)</span><div class="gauge-bar"><div class="gauge-fill" style="width:56%"></div></div><span class="gauge-pct">56 %</span></div>
-                <div class="gauge-row"><span>Thinking (T)</span><div class="gauge-bar"><div class="gauge-fill" style="width:58%"></div></div><span class="gauge-pct">58 %</span></div>
-                <div class="gauge-row"><span>Judging (J)</span><div class="gauge-bar"><div class="gauge-fill" style="width:72%"></div></div><span class="gauge-pct">72 %</span></div>
-                <div class="gauge-row"><span>Turbulent (-T)</span><div class="gauge-bar"><div class="gauge-fill" style="width:57%"></div></div><span class="gauge-pct">57 %</span></div>
+            <div class="arc-step">
+              <div class="arc-circle-box">
+                <div class="arc-ring arc-ring--top"></div>
+                <div class="arc-inner">
+                  <div class="arc-inner-big">LAERO<br>CNRS</div>
+                  <div class="arc-inner-small">Été 2026</div>
+                </div>
               </div>
-              <ul class="bullet-list" style="font-size:14px;">
-                <li><strong>Forces IATI – TSE :</strong> vision systémique (liens hardware/signal/code), autonomie, amélioration continue.</li>
-                <li><strong>Axes travaillés activement :</strong> <em>délégation &amp; communication</em> (Présidence 7Robot, ~20 membres) · <em>networking</em> (sponsors &amp; entretiens mentors).</li>
-              </ul>
+              <div class="arc-dot arc-dot--bottom"></div>
+              <div class="arc-label arc-label--bottom">Stage électronique<em>MICROMEGAS · OMP Toulouse</em></div>
+            </div>
+
+            <div class="arc-step">
+              <div class="arc-label arc-label--top">2<sup>e</sup> année 3EA<em>Cap S8 IATI – TSE</em></div>
+              <div class="arc-dot arc-dot--top"></div>
+              <div class="arc-circle-box">
+                <div class="arc-ring arc-ring--bottom"></div>
+                <div class="arc-inner">
+                  <div class="arc-inner-big">IATI<br>TSE</div>
+                  <div class="arc-inner-small">Printemps 2027</div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="slide-foot">
-          <span>Valentin Lillié · Parcours &amp; MBTI</span>
-          <span>02 / 08</span>
+          <span class="snum">02 / 08</span>
         </div>
       </section>
 
       <!-- ================================================================
-           SLIDE 3 — TRAJECTOIRE À 5 ANS & PLANS A, B, C (1:00)
+           SLIDE 3 — MON PROFIL (0:50)
            ================================================================ -->
-      <section class="slide" data-time="1:00" data-notes="Trajectoire 5 ans & Plans A/B/C (1:00) : Voici ma démarche Design Thinking DEFINE : consolider mes compétences en architectures numériques FPGA/VHDL/DSP et intégration matérielle de l'IA. Le tronc commun jusqu'en 2028 est clair : S8 IATI – TSE à l'ENSEEIHT, stage M1 en électronique embarquée été 2027, puis S9 en Erasmus en Scandinavie. Ensuite, trois trajectoires réalistes pour le PFE en France et le premier poste : Plan A en R&D robotique autonome (Naïo, Exotec, Shark Robotics, Sepro, Siléane ou thèse CIFRE LAAS-CNRS), Plan B en systèmes embarqués critiques chez Safran (FPGA, navigation inertielle, Health Monitoring), et Plan C en ingénieur produit hardware-to-software en PME/DeepTech ou en Scandinavie.">
-        <div class="slide-top">
-          <div>
-            <span class="slide-kicker">02 · Design Thinking &amp; Feuille de route</span>
-            <h2 class="slide-title">Mon Projet : Trajectoire à 5 ans &amp; Plans A, B, C</h2>
+      <section class="slide" data-time="0:50" data-notes="Mon Profil & MBTI (0:50) : Quatre piliers définissent mon profil. D'abord ma présidence du club étudiant 7Robot (~20 membres, 8e sur +100 équipes à la Coupe de France 2026 avec le PAMI Ninja 7plosif). Ensuite la conception matérielle complète (PCB KiCad & SolidWorks au LAERO). Troisièmement le traitement du signal et le FPGA, illustrés par notre chaîne capteur cardiaque PPG en S6. Enfin, le MBTI (INTJ-T Architecte : 65% I, 56% N, 58% T, 72% J, 57% T) confirme ma vision systémique tout en m'incitant à travailler activement la délégation et le networking via 7Robot et mes entretiens mentors.">
+        <div class="pad-slide">
+          <h2 class="stitle">Mon Profil</h2>
+
+          <div class="profile-circles">
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo">
+                  <img class="logo-fit" src="assets/media/75c66b3ec0baae6c6052f64a9cd4f3c2.png" alt="Club étudiant 7Robot">
+                </div>
+              </div>
+              <div class="p-caption">Président de 7Robot<span>Club étudiant · 8<sup>e</sup> / 100+ équipes</span></div>
+            </div>
+
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo">
+                  <img src="assets/media/laero/laero-pcb-bare.jpg?v=2" alt="PCB KiCad LAERO MICROMEGAS">
+                </div>
+              </div>
+              <div class="p-caption">Conception PCB &amp; CAO<span>KiCad · SolidWorks · MICROMEGAS</span></div>
+            </div>
+
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo">
+                  <img src="assets/media/ppg/ppg-full-chain.jpg" alt="Chaîne capteur cardiaque PPG">
+                </div>
+              </div>
+              <div class="p-caption">Signal &amp; FPGA<span>Chaîne PPG · CAN · DSP MATLAB</span></div>
+            </div>
+
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo" style="background: var(--bg-soft);">
+                  <div style="font-family:var(--font-h);font-size:32px;font-weight:800;color:var(--brand);line-height:1;">INTJ-T</div>
+                  <div style="font-family:var(--font-m);font-size:12px;font-weight:700;color:var(--ink-2);margin-top:6px;">ARCHITECTE</div>
+                  <div style="font-family:var(--font-m);font-size:11px;color:var(--ink-muted);margin-top:6px;">65I · 56N · 58T · 72J</div>
+                </div>
+              </div>
+              <div class="p-caption">Vision systémique<span>Délégation &amp; networking travaillés</span></div>
+            </div>
           </div>
-          <span class="slide-meta">Survoler A, B ou C pour isoler</span>
+
+          <span class="snum">03 / 08</span>
         </div>
+      </section>
 
-        <div class="slide-body">
-          <div class="banner">
-            <strong>DEFINE :</strong> « En tant que futur ingénieur 3EA orienté <strong>IATI – TSE</strong>, je veux consolider mes compétences en architectures numériques (FPGA/VHDL/DSP) et intégration matérielle de l’IA pour concevoir des systèmes embarqués intelligents fiables en robotique autonome et en industrie critique. »
+      <!-- ================================================================
+           SLIDE 4 — MON PROJET : PLANS A, B, C (1:00)
+           ================================================================ -->
+      <section class="slide" data-time="1:00" data-notes="Mon Projet & Plans A/B/C (1:00) : Mon objectif DEFINE est de consolider mes compétences en architectures numériques (FPGA/VHDL/DSP) et intégration matérielle de l'IA. Le tronc commun réunit le S8 IATI – TSE, un stage 2A été 2027 en électronique embarquée, et un S9 Erasmus en Scandinavie. À partir du PFE en France (2028), trois plans cohérents s'ouvrent : Plan A en R&D robotique autonome (Naïo, Exotec, Shark Robotics, Sepro, Siléane ou thèse CIFRE LAAS-CNRS) ; Plan B en systèmes embarqués critiques chez Safran (FPGA, navigation inertielle, Health Monitoring) ; Plan C en ingénieur produit hardware-to-software en PME DeepTech ou en Scandinavie.">
+        <div class="geo-circle" style="width:160px;height:160px;background:var(--brand);top:-60px;left:-60px;opacity:0.9;"></div>
+        <div class="geo-circle" style="width:260px;height:260px;background:var(--accent);bottom:-110px;right:-70px;opacity:0.18;"></div>
+        <div class="geo-circle" style="width:52px;height:52px;background:var(--accent);top:52px;left:130px;opacity:0.85;"></div>
+
+        <div class="pad-slide">
+          <h2 class="stitle" style="padding-left: 118px;">Mon Projet</h2>
+
+          <div class="proj-flow" id="projFlow">
+            <!-- Col 1: Tronc commun -->
+            <div class="proj-col">
+              <div class="p-node">
+                <div class="p-node-title">S8 IATI – TSE</div>
+                <div class="p-node-sub">FPGA · VHDL · DSP · IA embarquée</div>
+              </div>
+              <div class="p-node" style="border-color: var(--accent);">
+                <div class="p-node-title">Stage M1 · Été 2027</div>
+                <div class="p-node-sub">Électronique embarquée &amp; PCB</div>
+              </div>
+              <div class="p-node">
+                <div class="p-node-title">Erasmus S9 · Aut. 2027</div>
+                <div class="p-node-sub">LTU · NTNU · UiS</div>
+              </div>
+            </div>
+
+            <!-- Connectors 1 -> 3 -->
+            <svg width="54" height="360" viewBox="0 0 54 360">
+              <path d="M2 180 C26 180 26 56 50 56" fill="none" stroke="#004aad" stroke-width="3"/>
+              <path d="M2 180 H50" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+              <path d="M2 180 C26 180 26 304 50 304" fill="none" stroke="#0f766e" stroke-width="3"/>
+            </svg>
+
+            <!-- Col 2: PFE -->
+            <div class="proj-col">
+              <div class="p-node p-node--branch" data-plan="a">
+                <div class="p-semicircle">A</div>
+                <div class="p-node-title">PFE Robotique autonome</div>
+                <div class="p-node-sub">R&amp;D embarquée · Edge AI</div>
+              </div>
+              <div class="p-node p-node--branch" data-plan="b">
+                <div class="p-semicircle">B</div>
+                <div class="p-node-title">PFE Systèmes critiques</div>
+                <div class="p-node-sub">FPGA · Inertiel · Health Monitoring</div>
+              </div>
+              <div class="p-node p-node--branch" data-plan="c">
+                <div class="p-semicircle">C</div>
+                <div class="p-node-title">PFE PME / DeepTech</div>
+                <div class="p-node-sub">Produit hardware-to-software</div>
+              </div>
+            </div>
+
+            <!-- Connectors 3 -> 3 -->
+            <svg width="54" height="360" viewBox="0 0 54 360">
+              <path d="M2 56 H46 M38 48 L48 56 L38 64" fill="none" stroke="#004aad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 180 H46 M38 172 L48 180 L38 188" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 304 H46 M38 296 L48 304 L38 312" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Col 3: 1er poste -->
+            <div class="proj-col">
+              <div class="p-node p-node--branch" data-plan="a">
+                <div class="p-semicircle">A</div>
+                <div class="p-node-title">Ingénieur R&amp;D robotique</div>
+                <div class="p-node-sub">Naïo · Exotec · Shark · Sepro · LAAS</div>
+              </div>
+              <div class="p-node p-node--branch" data-plan="b">
+                <div class="p-semicircle">B</div>
+                <div class="p-node-title">Ingénieur embarqué critique</div>
+                <div class="p-node-sub">Safran Electronics &amp; Defense</div>
+              </div>
+              <div class="p-node p-node--branch" data-plan="c">
+                <div class="p-semicircle">C</div>
+                <div class="p-node-title">Ingénieur produit H/S</div>
+                <div class="p-node-sub">IoT · Sport-Tech · Scandinavie</div>
+              </div>
+            </div>
           </div>
 
-          <div class="roadmap-wrap" id="roadmapWrap">
-            <!-- Col 1 -->
-            <div class="rm-col">
-              <div class="rm-col-head">S8 · Print. 2027</div>
-              <div class="rm-box rm-box--core">
-                <div class="rm-title">IATI – TSE</div>
-                <div class="rm-sub">ENSEEIHT · FPGA, VHDL, DSP, Traitement du signal &amp; IA embarquée</div>
+          <span class="snum">04 / 08</span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 5 — ENTRETIENS MENTORS (1:00)
+           ================================================================ -->
+      <section class="slide" data-time="1:00" data-notes="Entretiens Mentors (1:00) : J'ai confronté ces trois pistes à trois professionnels complémentaires. D'abord Olivier Stasse (Chef du département robotique au LAAS-CNRS, 10/12/2026) : l'exemple du robot quadrupède entraîné par réseaux de neurones en simulation qui se rattrape contre une paroi montre la convergence hardware/commande/IA et valide mon Plan A. Ensuite Régis Forfert chez Safran (25/11/2026) : les besoins en calculateurs FPGA critiques, navigation inertielle et Health Monitoring ancrent directement mon Plan B. Enfin Patrice Médina au LAERO/CNRS (Été 2026) sur le drone BOREAL (projet ANR MOMENTA) : FPGA Artix-7 (Ztex 2.13) entièrement en VHDL à 100 Hz, GPS PPS, sonde 5 trous pour mesurer les sillages éoliens à Saint-Hilaire-de-Chaléons (~3 m) — un cas d'école IATI – TSE reliant les Plans A et C.">
+        <div class="s5-top-band"></div>
+        <div class="geo-circle" style="width:260px;height:260px;border:36px solid rgba(255,255,255,0.12);top:-90px;right:-70px;"></div>
+
+        <div class="s5-inner">
+          <h2 class="stitle" style="color: #ffffff;">Entretiens Mentors</h2>
+
+          <div class="s5-cards">
+            <article class="m-card">
+              <div class="m-pill">Chef dépt. robotique<br>LAAS-CNRS</div>
+              <div class="m-name">Olivier Stasse</div>
+              <div class="m-desc">IA en simulation vs commande classique<br><span style="font-size:14px;color:var(--ink-muted);">Communication personnelle (10/12/2026)</span></div>
+              <span class="m-plan">Confirme le Plan A</span>
+            </article>
+
+            <article class="m-card">
+              <div class="m-pill">Aéronautique &amp; Défense<br>SAFRAN</div>
+              <div class="m-name">Régis Forfert</div>
+              <div class="m-desc">FPGA critiques, inertiel &amp; Health Monitoring<br><span style="font-size:14px;color:var(--ink-muted);">Communication personnelle (25/11/2026)</span></div>
+              <span class="m-plan">Ancre le Plan B</span>
+            </article>
+
+            <article class="m-card">
+              <div class="m-pill">Électronique &amp; Instrumentation<br>LAERO / CNRS</div>
+              <div class="m-name">Patrice Médina</div>
+              <div class="m-desc">Drone BOREAL · FPGA Artix-7 VHDL (MOMENTA)<br><span style="font-size:14px;color:var(--ink-muted);">Communication personnelle (Été 2026)</span></div>
+              <span class="m-plan">Passerelle Plans A &amp; C</span>
+            </article>
+          </div>
+        </div>
+        <span class="snum">05 / 08</span>
+      </section>
+
+      <!-- ================================================================
+           SLIDE 6 — MOBILITÉ S9 (0:45)
+           ================================================================ -->
+      <section class="slide" data-time="0:45" data-notes="Mobilité S9 (0:45) : Pour le S9 en automne 2027, je prépare un échange Erasmus en Scandinavie tout en conservant mon PFE en France. Mes trois vœux prolongent directement le S8 IATI – TSE : en choix 1, LTU à Luleå en Suède pour relier signal, IA embarquée et robotique autonome (confirmé par le retour d'un camarade sur place) ; en choix 2, NTNU à Trondheim pour son niveau académique et son campus international ; en choix 3, UiS à Stavanger avec ses gros modules de 10 ECTS. Côté mobilité responsable, j'étudie l'option train (Erasmus+ Green Travel) pour limiter l'empreinte carbone face à l'avion.">
+        <div class="geo-circle" style="width:240px;height:240px;background:var(--accent);top:-90px;right:-60px;opacity:0.18;"></div>
+        <div class="geo-circle" style="width:220px;height:220px;border:30px solid var(--brand);bottom:-110px;left:-80px;opacity:0.9;"></div>
+
+        <div class="pad-slide">
+          <h2 class="stitle">Mobilité S9</h2>
+
+          <div class="stairs-wrap">
+            <!-- Vœu 1 -->
+            <div class="stair-card stair-1">
+              <div>
+                <div class="stair-rank">Vœu n°1 · Août 2027 – Janv. 2028</div>
+                <h3 class="stair-title">Suède, Luleå (LTU)</h3>
+                <p class="stair-sub">Continuité IATI – TSE · IA embarquée &amp; robotique autonome</p>
               </div>
-            </div>
-
-            <div class="rm-conn">
-              <svg width="36" height="24" viewBox="0 0 36 24"><path d="M2 12 H30 M24 6 L32 12 L24 18" fill="none" stroke="#004aad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-
-            <!-- Col 2 -->
-            <div class="rm-col">
-              <div class="rm-col-head">Stage M1 · Été 2027</div>
-              <div class="rm-box rm-box--core">
-                <div class="rm-title">Stage 2A</div>
-                <div class="rm-sub">Électronique embarquée, PCB &amp; instrumentation</div>
-              </div>
-            </div>
-
-            <div class="rm-conn">
-              <svg width="36" height="24" viewBox="0 0 36 24"><path d="M2 12 H30 M24 6 L32 12 L24 18" fill="none" stroke="#004aad" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-
-            <!-- Col 3 -->
-            <div class="rm-col">
-              <div class="rm-col-head">S9 · Aut. 2027</div>
-              <div class="rm-box rm-box--core">
-                <div class="rm-title">Mobilité Erasmus</div>
-                <div class="rm-sub">LTU · NTNU · UiS — IA embarquée &amp; systèmes autonomes</div>
-              </div>
-            </div>
-
-            <!-- Branching 1 -> 3 SVG -->
-            <div class="rm-conn">
-              <svg width="42" height="280" viewBox="0 0 42 280">
-                <path d="M2 140 C18 140 18 46 38 46" fill="none" stroke="#004aad" stroke-width="2.2"/>
-                <path d="M2 140 H38" fill="none" stroke="#0284c7" stroke-width="2.2"/>
-                <path d="M2 140 C18 140 18 234 38 234" fill="none" stroke="#0f766e" stroke-width="2.2"/>
+              <svg class="stair-flag" viewBox="0 0 160 100" aria-label="Drapeau Suède">
+                <rect width="160" height="100" fill="#006aa7"/>
+                <rect x="50" width="20" height="100" fill="#fecc00"/>
+                <rect y="40" width="160" height="20" fill="#fecc00"/>
               </svg>
             </div>
 
-            <!-- Col 4: PFE -->
-            <div class="rm-col">
-              <div class="rm-col-head">PFE · Print. 2028</div>
-              <div class="rm-box" data-plan="a">
-                <div class="rm-title"><span class="rm-tag rm-tag--a">A</span>Robotique autonome</div>
-                <div class="rm-sub">R&amp;D embarquée, Edge AI &amp; capteurs</div>
+            <!-- Vœu 2 -->
+            <div class="stair-card stair-2">
+              <div>
+                <div class="stair-rank">Vœu n°2 · Août – Déc. 2027</div>
+                <h3 class="stair-title">Norvège, Trondheim (NTNU)</h3>
+                <p class="stair-sub">Systèmes embarqués, signal, robotique &amp; campus international</p>
               </div>
-              <div class="rm-box" data-plan="b">
-                <div class="rm-title"><span class="rm-tag rm-tag--b">B</span>Systèmes critiques</div>
-                <div class="rm-sub">FPGA, navigation inertielle &amp; Health Monitoring</div>
-              </div>
-              <div class="rm-box" data-plan="c">
-                <div class="rm-title"><span class="rm-tag rm-tag--c">C</span>PME / DeepTech</div>
-                <div class="rm-sub">Conception produit hardware-to-software</div>
-              </div>
-            </div>
-
-            <!-- Parallel 3 -> 3 SVG -->
-            <div class="rm-conn">
-              <svg width="36" height="280" viewBox="0 0 36 280">
-                <path d="M2 46 H32 M26 40 L33 46 L26 52" fill="none" stroke="#004aad" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M2 140 H32 M26 134 L33 140 L26 146" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M2 234 H32 M26 228 L33 234 L26 240" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <svg class="stair-flag" viewBox="0 0 160 100" aria-label="Drapeau Norvège">
+                <rect width="160" height="100" fill="#ba0c2f"/>
+                <rect x="46" width="24" height="100" fill="#ffffff"/>
+                <rect y="38" width="160" height="24" fill="#ffffff"/>
+                <rect x="52" width="12" height="100" fill="#00205b"/>
+                <rect y="44" width="160" height="12" fill="#00205b"/>
               </svg>
             </div>
 
-            <!-- Col 5: First Role -->
-            <div class="rm-col">
-              <div class="rm-col-head">Premier poste · 2028+</div>
-              <div class="rm-box" data-plan="a">
-                <div class="rm-title"><span class="rm-tag rm-tag--a">A</span>Ingénieur R&amp;D robotique</div>
-                <div class="rm-sub">Naïo, Exotec, Shark, Sepro, Siléane, LAAS/CIFRE</div>
+            <!-- Vœu 3 -->
+            <div class="stair-card stair-3">
+              <div>
+                <div class="stair-rank">Vœu n°3 · Août – Déc. 2027</div>
+                <h3 class="stair-title">Norvège, Stavanger (UiS)</h3>
+                <p class="stair-sub">Modules 10 ECTS · Traitement du signal &amp; robotique appliquée</p>
               </div>
-              <div class="rm-box" data-plan="b">
-                <div class="rm-title"><span class="rm-tag rm-tag--b">B</span>Ingénieur embarqué critique</div>
-                <div class="rm-sub">Safran Electronics &amp; Defense / Engineering Services</div>
-              </div>
-              <div class="rm-box" data-plan="c">
-                <div class="rm-title"><span class="rm-tag rm-tag--c">C</span>Ingénieur produit H/S</div>
-                <div class="rm-sub">IoT, instrumentation, Sport-Tech / Scandinavie</div>
-              </div>
+              <svg class="stair-flag" viewBox="0 0 160 100" aria-label="Drapeau Norvège">
+                <rect width="160" height="100" fill="#ba0c2f"/>
+                <rect x="46" width="24" height="100" fill="#ffffff"/>
+                <rect y="38" width="160" height="24" fill="#ffffff"/>
+                <rect x="52" width="12" height="100" fill="#00205b"/>
+                <rect y="44" width="160" height="12" fill="#00205b"/>
+              </svg>
             </div>
-          </div>
-        </div>
 
-        <div class="slide-foot">
-          <span>Valentin Lillié · Feuille de route 2027 – 2031</span>
-          <span>03 / 08</span>
+            <div class="mob-note">PFE conservé en France (2028) · Option train privilégiée (Green Travel)</div>
+          </div>
+
+          <span class="snum">06 / 08</span>
         </div>
       </section>
 
       <!-- ================================================================
-           SLIDE 4 — POURQUOI S8 IATI – TSE ? (0:50)
+           SLIDE 7 — ENGAGEMENT & RSE (0:40)
            ================================================================ -->
-      <section class="slide" data-time="0:50" data-notes="Pourquoi S8 IATI – TSE (0:50) : Ce choix d'option n'est pas théorique, il découle directement de mes trois expériences majeures. Au LAERO sur MICROMEGAS, j'ai vu la réalité d'une chaîne capteurs-PCB-boîtier : IATI – TSE m'apporte les architectures numériques et le traitement du signal embarqué. Sur le capteur PPG en S6, j'ai relié analogique, FPGA et DSP MATLAB : IATI – TSE approfondit le VHDL synchrone, le FPGA, le DSP et le filtrage optimal. Enfin, chez 7Robot, l'intégration robotique m'amène naturellement vers l'IA embarquée sous contraintes temps réel. Combiner S8 IATI – TSE et S9 Erasmus me donne un profil complet hardware-to-software.">
-        <div class="slide-top">
-          <div>
-            <span class="slide-kicker">03 · Cohérence pédagogique</span>
-            <h2 class="slide-title">Pourquoi le sous-parcours S8 IATI – TSE ?</h2>
-          </div>
-          <span class="slide-meta">Traitement du Signal Embarqué</span>
-        </div>
+      <section class="slide" data-time="0:40" data-notes="Engagement & RSE (0:40) : En parallèle de la technique, je m'engage concrètement sur le terrain : fabrication des trophées laser WomeN7 et ateliers pour collégiennes, renfort bénévole sur le stand de Planète Sciences à la Fête des Associations avec le club étudiant 7Robot, arbitrage de la Coupe de Robotique Junior Occitanie, et Clean Walk N7 (+5 kg de déchets collectés) ainsi que présentation de l'école au Forum des métiers. Ces actions font directement écho aux ODD 4, 5, 10 et 13/15 et guident ma posture d'ingénieur sobre et engagé.">
+        <div class="pad-slide">
+          <h2 class="stitle">Engagement &amp; RSE</h2>
 
-        <div class="slide-body" style="justify-content: space-between;">
-          <div class="matrix-grid">
-            <div class="mx-head">Expériences passées</div>
-            <div></div>
-            <div class="mx-head">Apport du S8 IATI – TSE</div>
-            <div></div>
-            <div class="mx-head">Débouchés Plans A / B / C</div>
-
-            <!-- Row 1 -->
-            <div class="mx-cell">
-              <p class="mx-title">1. LAERO / CNRS (MICROMEGAS)</p>
-              <p class="mx-text">PCB KiCad multi-capteurs, acquisition embarquée et boîtier SolidWorks en conditions terrain.</p>
-            </div>
-            <div class="mx-arrow">→</div>
-            <div class="mx-cell mx-cell--mid">
-              <p class="mx-title">Architectures numériques &amp; Signal</p>
-              <p class="mx-text">Structurer des chaînes d’acquisition fiables et le traitement numérique embarqué.</p>
-            </div>
-            <div class="mx-arrow">→</div>
-            <div class="mx-cell mx-cell--out">
-              <p class="mx-title">Instrumentation &amp; Critique</p>
-              <p class="mx-text">Plans <strong>B &amp; C</strong> : Health Monitoring, métrologie et objets intelligents.</p>
+          <div class="profile-circles">
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo" style="background:#1d4e56;">
+                  <img src="assets/media/women7-trophy.jpg" alt="Trophée WomeN7" style="object-fit:contain;padding:12px;">
+                </div>
+              </div>
+              <div class="p-caption">WomeN7<span>Trophées Fablab &amp; ateliers</span></div>
             </div>
 
-            <!-- Row 2 -->
-            <div class="mx-cell">
-              <p class="mx-title">2. Capteur cardiaque PPG (S6)</p>
-              <p class="mx-text">Chaîne analogique, CAN simple rampe sur FPGA/Arduino, validation oscilloscope et DSP MATLAB.</p>
-            </div>
-            <div class="mx-arrow">→</div>
-            <div class="mx-cell mx-cell--mid">
-              <p class="mx-title">VHDL, FPGA, DSP &amp; Filtrage optimal</p>
-              <p class="mx-text">Passer du prototype de TP à la conception synchrone haute performance sur matériel.</p>
-            </div>
-            <div class="mx-arrow">→</div>
-            <div class="mx-cell mx-cell--out">
-              <p class="mx-title">Edge AI &amp; Temps réel</p>
-              <p class="mx-text">Plans <strong>A &amp; B</strong> : navigation inertielle, fusion capteurs, calcul embarqué.</p>
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo">
+                  <img src="assets/media/fete-associations.jpg" alt="Stand Planète Sciences">
+                </div>
+              </div>
+              <div class="p-caption">Planète Sciences<span>Stand bénévole · 7Robot</span></div>
             </div>
 
-            <!-- Row 3 -->
-            <div class="mx-cell">
-              <p class="mx-title">3. Club étudiant 7Robot (PAMI &amp; 2027)</p>
-              <p class="mx-text">Intégration mécatronique, pneumatique, ROS2 et coordination technique d’équipe.</p>
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo">
+                  <img src="assets/media/coupejunior/coupe-junior-stand.jpg" alt="Coupe de Robotique Junior">
+                </div>
+              </div>
+              <div class="p-caption">Coupe Junior<span>Arbitrage &amp; médiation</span></div>
             </div>
-            <div class="mx-arrow">→</div>
-            <div class="mx-cell mx-cell--mid">
-              <p class="mx-title">Intégration matérielle de l’IA</p>
-              <p class="mx-text">Exécuter perception et décision IA sous contraintes de latence et d’énergie.</p>
-            </div>
-            <div class="mx-arrow">→</div>
-            <div class="mx-cell mx-cell--out">
-              <p class="mx-title">Robotique autonome (Plan A)</p>
-              <p class="mx-text">R&amp;D robots mobiles intelligents et systèmes autonomes.</p>
+
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo">
+                  <img src="assets/media/2c2517aa338d5b4aad1c6b8584db36d8.jpg" alt="Clean Walk N7">
+                </div>
+              </div>
+              <div class="p-caption">Clean Walk N7<span>+5 kg · Forum des métiers</span></div>
             </div>
           </div>
 
-          <div class="banner" style="margin-top: 14px; text-align: center;">
-            <strong>S8 IATI – TSE</strong> (socle matériel FPGA / DSP / IA) + <strong>S9 Erasmus</strong> (robotique autonome &amp; IA) = <strong>profil complet hardware-to-software</strong>.
+          <div class="odd-strip">
+            <span class="odd-pill" style="background:#c5192d;">ODD 4 · Éducation</span>
+            <span class="odd-pill" style="background:#ff3a21;">ODD 5 · Égalité</span>
+            <span class="odd-pill" style="background:#dd1367;">ODD 10 · Inégalités</span>
+            <span class="odd-pill" style="background:#3f7e44;">ODD 13/15 · Climat &amp; Nature</span>
           </div>
-        </div>
 
-        <div class="slide-foot">
-          <span>Valentin Lillié · Adéquation S8 IATI – TSE</span>
-          <span>04 / 08</span>
+          <span class="snum">07 / 08</span>
         </div>
       </section>
 
       <!-- ================================================================
-           SLIDE 5 — EXPLORATION MÉTIERS : 3 ENTRETIENS MENTORS (1:00)
+           SLIDE 8 — MERCI & CONTACT (0:30)
            ================================================================ -->
-      <section class="slide" data-time="1:00" data-notes="Entretiens Mentors (1:00) : Pour confronter mes plans au terrain, j'ai échangé avec trois profils complémentaires. D'abord Olivier Stasse, chef du département robotique au LAAS-CNRS, qui m'a montré les limites de la commande classique face aux imprévus et la puissance des réseaux de neurones entraînés en simulation, avec l'exemple d'un quadrupède qui se rattrape contre un mur : cela conforte directement mon Plan A. Ensuite Régis Forfert chez Safran, qui a éclairé les enjeux critiques en FPGA, navigation inertielle et Health Monitoring : c'est l'ancrage exact de mon Plan B. Enfin Patrice Médina au LAERO/CNRS sur le drone BOREAL (projet ANR MOMENTA) : un cœur FPGA Artix-7 entièrement en VHDL à 100 Hz avec sonde 5 trous pour mesurer les sillages d'éoliennes — un véritable cas d'école IATI – TSE reliant les Plans A et C.">
-        <div class="slide-top">
-          <div>
-            <span class="slide-kicker">04 · Exploration métiers</span>
-            <h2 class="slide-title">3 Entretiens Mentors complémentaires</h2>
-          </div>
-          <span class="slide-meta">Recherche · Industrie critique · Instrumentation</span>
-        </div>
+      <section class="slide" data-time="0:30" data-notes="Conclusion (0:30) : Pour résumer mes prochaines étapes : choix S8 IATI – TSE dès ce mois-ci, dossier Erasmus au printemps, stage 2A en électronique embarquée cet été, S9 en Scandinavie à l'automne et PFE en France en 2028. Toutes mes preuves techniques, CVs et références (dont les publications BOREAL d'Alaoui-Sosse et al., 2022) sont accessibles sur mon portfolio. Merci pour votre attention, place aux questions !">
+        <div class="geo-circle" style="width:170px;height:170px;border:24px solid var(--accent);top:-70px;left:-60px;opacity:0.85;"></div>
+        <div class="geo-circle" style="width:240px;height:240px;border:30px solid var(--accent);bottom:-110px;right:-70px;opacity:0.85;"></div>
+        <div class="geo-circle" style="width:46px;height:46px;background:var(--brand);bottom:180px;right:90px;"></div>
+        <div class="geo-circle" style="width:90px;height:90px;background:var(--brand);bottom:-40px;left:-20px;"></div>
 
-        <div class="slide-body">
-          <div class="mentors-grid">
-            <!-- Mentor 1 -->
-            <article class="mentor-card">
-              <h3 class="mentor-name">Olivier Stasse</h3>
-              <p class="mentor-role">Chef du département robotique · LAAS-CNRS</p>
-              <p class="mentor-cite">O. Stasse, Communication personnelle (10/12/2026)</p>
-              <ul class="bullet-list" style="font-size:14px;">
-                <li>Limites de la commande classique face aux perturbations imprévues.</li>
-                <li><strong>Apprentissage en simulation par réseaux de neurones</strong> : robot quadrupède sautant et se rattrapant contre une paroi.</li>
-              </ul>
-              <div class="mentor-impact">
-                <strong>Impact PPP :</strong> conforte le <strong>Plan A</strong> et la convergence hardware / commande / IA.
-              </div>
-            </article>
-
-            <!-- Mentor 2 -->
-            <article class="mentor-card">
-              <h3 class="mentor-name">Régis Forfert</h3>
-              <p class="mentor-role">Safran · Aéronautique &amp; Défense</p>
-              <p class="mentor-cite">R. Forfert, Communication personnelle (25/11/2026)</p>
-              <ul class="bullet-list" style="font-size:14px;">
-                <li>Enjeux chez <strong>Safran Electronics &amp; Defense</strong> &amp; <strong>Safran Engineering Services</strong>.</li>
-                <li>Besoins clés : calculateurs critiques (<strong>FPGA</strong>), <strong>navigation inertielle</strong> et <strong>Health Monitoring</strong>.</li>
-              </ul>
-              <div class="mentor-impact">
-                <strong>Impact PPP :</strong> ancre le <strong>Plan B</strong> (industrie critique) et cible le stage été 2027.
-              </div>
-            </article>
-
-            <!-- Mentor 3 -->
-            <article class="mentor-card">
-              <h3 class="mentor-name">Patrice Médina</h3>
-              <p class="mentor-role">Ingénieur électronique &amp; instrumentation · LAERO (CNRS)</p>
-              <p class="mentor-cite">P. Médina, Communication personnelle (Été 2026)</p>
-              <ul class="bullet-list" style="font-size:14px;">
-                <li>Drone <strong>BOREAL</strong> (EG2R / <strong>ANR MOMENTA</strong>) : FPGA <strong>Artix-7 (Ztex 2.13)</strong> en <strong>VHDL</strong>, 100 Hz micro-SD, GPS PPS.</li>
-                <li>Sonde 5 trous : turbulences éoliennes à <strong>Saint-Hilaire-de-Chaléons</strong> (~3 m).</li>
-              </ul>
-              <div class="mentor-impact">
-                <strong>Impact PPP :</strong> cas d’école <strong>IATI – TSE</strong>, passerelle entre les <strong>Plans A &amp; C</strong>.
-              </div>
-            </article>
-          </div>
-
-          <div class="pill-row" style="margin-top: 14px; justify-content: center;">
-            <span class="pill">Recherche publique (LAAS)</span>
-            <span class="pill">Grand groupe critique (Safran)</span>
-            <span class="pill">Instrumentation &amp; Énergie (LAERO)</span>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span>Valentin Lillié · Entretiens Mentors</span>
-          <span>05 / 08</span>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 6 — MOBILITÉ INTERNATIONALE S9 (0:45)
-           ================================================================ -->
-      <section class="slide" data-time="0:45" data-notes="Mobilité internationale S9 (0:45) : Pour le S9 en automne 2027, je prépare un échange Erasmus en Scandinavie tout en gardant mon PFE en France. Mes trois vœux prolongent directement le S8 IATI – TSE : en choix 1, LTU à Luleå en Suède pour relier traitement du signal, IA embarquée et robotique autonome ; en choix 2, NTNU à Trondheim pour son niveau académique et son campus très international ; en choix 3, UiS à Stavanger avec ses gros modules de 10 ECTS pour approfondir sans s'éparpiller. Je prends aussi en compte l'impact environnemental du déplacement en privilégiant le train sur les trajets européens accessibles face à l'avion.">
-        <div class="slide-top">
-          <div>
-            <span class="slide-kicker">05 · Ouverture internationale</span>
-            <h2 class="slide-title">Mobilité internationale — Erasmus S9 (Automne 2027)</h2>
-          </div>
-          <span class="slide-meta">Suède &amp; Norvège · PFE en France</span>
-        </div>
-
-        <div class="slide-body">
-          <div class="mob-top">
-            <div class="card" style="padding: 10px 14px;">
-              <div class="tl-date">PASSÉ · LANGUES</div>
-              <div class="rm-sub" style="margin-top:3px;"><strong>FR</strong> natif · <strong>EN</strong> B1/B2 · <strong>DE</strong> A1/A2 — volonté d’immersion technique anglophone.</div>
+        <div class="s8-center">
+          <div class="s8-card-wrap">
+            <div class="s8-avatar">
+              <img src="assets/media/valentin-avatar.jpg" alt="Valentin Lillié">
             </div>
-            <div class="card" style="padding: 10px 14px;">
-              <div class="tl-date">PRÉSENT · 2026–2027</div>
-              <div class="rm-sub" style="margin-top:3px;">Préparation du dossier <strong>Erasmus S9</strong> en parallèle du S8 <strong>IATI – TSE</strong>.</div>
-            </div>
-            <div class="card" style="padding: 10px 14px;">
-              <div class="tl-date">FUTUR · 2027–2028</div>
-              <div class="rm-sub" style="margin-top:3px;">Semestre <strong>Automne 2027</strong> en Scandinavie → <strong>PFE en France</strong> (Printemps 2028).</div>
-            </div>
-          </div>
-
-          <div class="mob-uni-grid">
-            <article class="uni-card">
-              <img src="assets/media/mobility/ltu-campus.jpg" alt="Campus LTU Luleå">
-              <div class="uni-body">
-                <div class="tl-date">VŒU N°1 · LULEÅ, SUÈDE · AOÛT 2027 – JANV. 2028</div>
-                <div class="rm-title">Luleå tekniska universitet (LTU)</div>
-                <div class="rm-sub">Continuité S8 <strong>IATI – TSE</strong> : signal/image, IA embarquée &amp; robotique autonome. Pédagogie suédoise confirmée par un camarade sur place.</div>
-              </div>
-            </article>
-
-            <article class="uni-card">
-              <img src="assets/media/mobility/ntnu-hovedbygningen.jpg" alt="Bâtiment principal NTNU Trondheim">
-              <div class="uni-body">
-                <div class="tl-date">VŒU N°2 · TRONDHEIM, NORVÈGE · AOÛT – DÉC. 2027</div>
-                <div class="rm-title">NTNU — Trondheim</div>
-                <div class="rm-sub">Cours exigeants en systèmes embarqués, signal, robotique et IA. Campus très international et accès direct aux sentiers nature.</div>
-              </div>
-            </article>
-
-            <article class="uni-card">
-              <img src="assets/media/mobility/uis-stavanger.jpg" alt="Campus UiS Stavanger">
-              <div class="uni-body">
-                <div class="tl-date">VŒU N°3 · STAVANGER, NORVÈGE · AOÛT – DÉC. 2027</div>
-                <div class="rm-title">Universitetet i Stavanger (UiS)</div>
-                <div class="rm-sub">Gros <strong>modules de 10 ECTS</strong> pour approfondir signal, IA embarquée et robotique appliquée sans s’éparpiller.</div>
-              </div>
-            </article>
-          </div>
-
-          <div class="carbon-bar">
-            <div style="font-family:var(--font-h);font-size:13.5px;font-weight:700;color:var(--accent);">Mobilité responsable · Trajet</div>
-            <div style="font-size:13px;color:var(--ink-2);"><strong>Option Train (Interrail / Erasmus+ Green Travel) :</strong> empreinte carbone très nettement réduite · trajet plus long (escales en Europe du Nord).</div>
-            <div style="font-size:13px;color:var(--ink-2);"><strong>Option Avion :</strong> trajet rapide, mais impact CO₂ élevé → à limiter au strict nécessaire (1 aller-retour sur le semestre).</div>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span>Valentin Lillié · Mobilité S9 Erasmus+</span>
-          <span>06 / 08</span>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 7 — ENGAGEMENT CITOYEN & RSE (0:40)
-           ================================================================ -->
-      <section class="slide" data-time="0:40" data-notes="Engagement citoyen & RSE (0:40) : Mon projet d'ingénieur inclut aussi une dimension citoyenne concrète. Cette année, j'ai fabriqué au Fablab les trophées laser WomeN7 et animé des ateliers pour promouvoir l'ingénierie auprès des collégiennes, tenu bénévolement le stand de Planète Sciences à la Fête des Associations, arbitré la Coupe de Robotique Junior Occitanie, et participé à la Clean Walk N7 (plus de 5 kg de déchets collectés) ainsi qu'au Forum des métiers dans mon ancien lycée. Ces actions s'alignent sur les ODD 4, 5, 10 et 13/15 et nourrissent une posture d'ingénieur sobre, utile et attentif à la transmission.">
-        <div class="slide-top">
-          <div>
-            <span class="slide-kicker">06 · Citoyenneté &amp; Développement durable</span>
-            <h2 class="slide-title">Engagement citoyen, RSE &amp; alignement ODD</h2>
-          </div>
-          <span class="slide-meta">Médiation STEM · Bénévolat · Environnement</span>
-        </div>
-
-        <div class="slide-body">
-          <div class="rse-grid">
-            <div class="rse-cards">
-              <article class="rse-card">
-                <img class="contain-bg" src="assets/media/women7-trophy.jpg" alt="Trophée WomeN7">
-                <div class="rse-card-body">
-                  <div class="tl-date">MAI – JUIN 2026</div>
-                  <div class="rm-title">WomeN7 — Trophées &amp; Ateliers</div>
-                  <div class="rm-sub">Fabrication Fablab (gravure laser + 3D) et ateliers robotique pour collégiennes.</div>
-                </div>
-              </article>
-
-              <article class="rse-card">
-                <img src="assets/media/fete-associations.jpg" alt="Stand Planète Sciences">
-                <div class="rse-card-body">
-                  <div class="tl-date">14 JUIN 2026 · TOULOUSE</div>
-                  <div class="rm-title">Planète Sciences Occitanie</div>
-                  <div class="rm-sub">Renfort bénévole sur le stand toute la journée avec des membres du club <strong>7Robot</strong>.</div>
-                </div>
-              </article>
-
-              <article class="rse-card">
-                <img src="assets/media/coupejunior/coupe-junior-stand.jpg" alt="Coupe de Robotique Junior">
-                <div class="rse-card-body">
-                  <div class="tl-date">2026 · OCCITANIE</div>
-                  <div class="rm-title">Coupe de Robotique Junior</div>
-                  <div class="rm-sub">Bénévolat, arbitrage et accompagnement d’équipes jeunes avec Planète Sciences.</div>
-                </div>
-              </article>
-
-              <article class="rse-card">
-                <img src="assets/media/2c2517aa338d5b4aad1c6b8584db36d8.jpg" alt="Clean Walk N7">
-                <div class="rse-card-body">
-                  <div class="tl-date">TOULOUSE &amp; ÉPINAL</div>
-                  <div class="rm-title">Clean Walk N7 &amp; Forum métiers</div>
-                  <div class="rm-sub">+5 kg de déchets collectés à Toulouse · Présentation ENSEEIHT au lycée Claude Gellée.</div>
-                </div>
-              </article>
-            </div>
-
-            <div class="card" style="display:flex;flex-direction:column;">
-              <h3 class="card-h">Alignement ODD &amp; Posture ingénieur</h3>
-              <div class="odd-grid">
-                <div class="odd-row">
-                  <span class="odd-badge" style="background:#c5192d;">ODD 4</span>
-                  <div><strong>Éducation de qualité :</strong> médiation scientifique, Coupe Junior, Forum des métiers &amp; formations 7Robot.</div>
-                </div>
-                <div class="odd-row">
-                  <span class="odd-badge" style="background:#ff3a21;">ODD 5</span>
-                  <div><strong>Égalité des sexes :</strong> promotion des métiers d’ingénieur auprès des collégiennes (WomeN7).</div>
-                </div>
-                <div class="odd-row">
-                  <span class="odd-badge" style="background:#dd1367;">ODD 10</span>
-                  <div><strong>Inégalités réduites :</strong> ouverture des sciences et de la robotique à tous les publics (Planète Sciences).</div>
-                </div>
-                <div class="odd-row">
-                  <span class="odd-badge" style="background:#3f7e44;">ODD 13/15</span>
-                  <div><strong>Climat &amp; Vie terrestre :</strong> Clean Walk N7, instrumentation environnementale LAERO et mobilité raisonnée.</div>
-                </div>
-              </div>
-              <div class="banner" style="margin-top:auto;font-size:13.5px;">
-                <strong>Posture :</strong> concevoir des systèmes embarqués sobres, utiles et transmettre la culture technique.
+            <div class="s8-blue-card">
+              <h2 class="s8-merci">MERCI</h2>
+              <p class="s8-sub">Pour votre attention</p>
+              <div class="s8-contact">
+                <div>valentin.lillie@etu.toulouse-inp.fr</div>
+                <div>valentinlillie.github.io/port-folio</div>
+                <div>linkedin.com/in/valentin-lillie · github.com/valentinlillie</div>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="slide-foot">
-          <span>Valentin Lillié · Engagement citoyen &amp; ODD</span>
-          <span>07 / 08</span>
-        </div>
-      </section>
-
-      <!-- ================================================================
-           SLIDE 8 — PLAN D'ACTION IMMÉDIAT & CONTACT (0:30)
-           ================================================================ -->
-      <section class="slide" data-time="0:30" data-notes="Conclusion & Plan d'action (0:30) : Pour conclure, voici mes 5 jalons immédiats : valider dès maintenant le choix S8 IATI – TSE, préparer le dossier Erasmus S9 au printemps, réaliser un stage 2A en électronique embarquée cet été, partir en S9 à LTU, NTNU ou UiS à l'automne, puis sécuriser un PFE en France en 2028 vers les Plans A, B ou C. L'ensemble de mes preuves, CVs et projets est en ligne sur mon portfolio. Merci pour votre écoute, je suis à votre disposition pour vos questions.">
-        <div class="slide-top">
-          <div>
-            <span class="slide-kicker">07 · Feuille de route immédiate</span>
-            <h2 class="slide-title">Plan d’action &amp; Contact</h2>
-          </div>
-          <span class="slide-meta">2027 – 2028</span>
-        </div>
-
-        <div class="slide-body">
-          <div class="action-tl">
-            <div class="act-card">
-              <div class="tl-date">JANVIER 2027</div>
-              <div class="tl-label" style="margin:4px 0;">Jury PPP &amp; Choix S8</div>
-              <div class="rm-sub">Validation de l’orientation <strong>IATI – TSE</strong> en 3EA.</div>
-            </div>
-            <div class="act-card">
-              <div class="tl-date">PRINTEMPS 2027</div>
-              <div class="tl-label" style="margin:4px 0;">S8 &amp; Dossier Erasmus</div>
-              <div class="rm-sub">Socle FPGA / VHDL / DSP + finalisation mobilité S9.</div>
-            </div>
-            <div class="act-card">
-              <div class="tl-date">ÉTÉ 2027</div>
-              <div class="tl-label" style="margin:4px 0;">Stage 2A (3 mois)</div>
-              <div class="rm-sub">Électronique embarquée, PCB, DSP ou IA embarquée.</div>
-            </div>
-            <div class="act-card">
-              <div class="tl-date">AUTOMNE 2027</div>
-              <div class="tl-label" style="margin:4px 0;">Erasmus S9</div>
-              <div class="rm-sub">LTU (Suède), NTNU ou UiS (Norvège).</div>
-            </div>
-            <div class="act-card">
-              <div class="tl-date">2028</div>
-              <div class="tl-label" style="margin:4px 0;">PFE &amp; 1<sup>er</sup> poste</div>
-              <div class="rm-sub">PFE en France → Plans A, B ou C.</div>
-            </div>
-          </div>
-
-          <div class="s8-bottom">
-            <div class="card">
-              <h3 class="card-h">Portfolio &amp; Coordonnées</h3>
-              <div class="contact-list">
-                <div class="contact-chip">
-                  <span>PORTFOLIO EN LIGNE</span>
-                  valentinlillie.github.io/port-folio
-                </div>
-                <div class="contact-chip">
-                  <span>PAGE PPP DÉDIÉE</span>
-                  valentinlillie.github.io/port-folio/fr/ppp.html
-                </div>
-                <div class="contact-chip">
-                  <span>EMAIL</span>
-                  valentin.lillie@etu.toulouse-inp.fr
-                </div>
-                <div class="contact-chip">
-                  <span>LINKEDIN &amp; GITHUB</span>
-                  in/valentin-lillie · github.com/valentinlillie
-                </div>
-              </div>
-              <p style="margin:12px 0 0;font-size:11.5px;color:var(--ink-muted);line-height:1.4;">
-                Références BOREAL : Alaoui-Sosse et al., <em>J. Atmos. Oceanic Technol.</em> 2022 &amp; <em>Atmosphere</em> 2022 (projet ANR MOMENTA).
-              </p>
-            </div>
-
-            <div class="thanks-box">
-              <h2>Merci pour votre écoute</h2>
-              <p>Place aux questions</p>
-              <div style="margin-top:16px;font-family:var(--font-m);font-size:12.5px;opacity:0.88;">
-                Valentin Lillié · 2A 3EA · ENSEEIHT · Président 7Robot
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="slide-foot">
-          <span>Valentin Lillié · Soutenance PPP · Temps cible : 6 min 00</span>
-          <span>08 / 08</span>
-        </div>
+        <span class="snum">08 / 08</span>
       </section>
 
     </main>
@@ -1692,7 +1388,7 @@
 
       function scaleDeck() {
         var vw = window.innerWidth - 24;
-        var vh = window.innerHeight - 76;
+        var vh = window.innerHeight - 74;
         var scale = Math.min(vw / 1280, vh / 720, 1.35);
         stage.style.transform = "scale(" + Math.max(scale, 0.25) + ")";
       }
@@ -1746,16 +1442,15 @@
         }
       });
 
-      /* Interactive Plan A / B / C hover highlight on Slide 3 */
-      var rmWrap = document.getElementById("roadmapWrap");
-      if (rmWrap) {
-        rmWrap.querySelectorAll(".rm-box[data-plan]").forEach(function (box) {
-          box.addEventListener("mouseenter", function () {
-            rmWrap.classList.remove("hl-a", "hl-b", "hl-c");
-            rmWrap.classList.add("hl-" + box.getAttribute("data-plan"));
+      var projFlow = document.getElementById("projFlow");
+      if (projFlow) {
+        projFlow.querySelectorAll(".p-node[data-plan]").forEach(function (node) {
+          node.addEventListener("mouseenter", function () {
+            projFlow.classList.remove("hl-a", "hl-b", "hl-c");
+            projFlow.classList.add("hl-" + node.getAttribute("data-plan"));
           });
-          box.addEventListener("mouseleave", function () {
-            rmWrap.classList.remove("hl-a", "hl-b", "hl-c");
+          node.addEventListener("mouseleave", function () {
+            projFlow.classList.remove("hl-a", "hl-b", "hl-c");
           });
         });
       }
