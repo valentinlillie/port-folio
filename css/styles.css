@@ -1521,6 +1521,203 @@ html:not(.js-anim) .signal-wave {
 }
 
 /* --------------------------------------------------------------------------
+   PPP Career Project — 5-Column Roadmap (1->1->1->3->3) & Mentor Interviews
+   -------------------------------------------------------------------------- */
+.roadmap-scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin: 18px 0 26px;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr 22px 1fr 22px 1.25fr 22px 1.25fr;
+  align-items: center;
+  gap: 8px;
+  min-width: 820px;
+}
+
+.roadmap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roadmap-col-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-blue);
+  text-align: center;
+  margin-bottom: 2px;
+}
+
+.roadmap-node {
+  background-color: var(--bg-page);
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roadmap-node--core {
+  background-color: var(--accent-soft);
+  border-color: rgba(0, 74, 173, 0.35);
+}
+
+.roadmap-node--a {
+  border-left: 4px solid #004aad;
+  background-color: #ffffff;
+}
+
+.roadmap-node--b {
+  border-left: 4px solid #0284c7;
+  background-color: #ffffff;
+}
+
+.roadmap-node--c {
+  border-left: 4px solid #0f766e;
+  background-color: #ffffff;
+}
+
+.roadmap-node-title {
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.roadmap-node-sub {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.roadmap-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+  background-color: var(--accent-soft);
+  color: var(--accent-blue);
+}
+
+.roadmap-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.7;
+  user-select: none;
+}
+
+.roadmap-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.roadmap-plan-card {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.roadmap-plan-card--a {
+  border-top: 3.5px solid #004aad;
+}
+
+.roadmap-plan-card--b {
+  border-top: 3.5px solid #0284c7;
+}
+
+.roadmap-plan-card--c {
+  border-top: 3.5px solid #0f766e;
+}
+
+.roadmap-plan-card h3 {
+  font-family: var(--font-heading);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.roadmap-plan-card p {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.mentor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 12px;
+}
+
+.mentor-item {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.mentor-item h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 4px;
+}
+
+.mentor-cite {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin: 0 0 12px;
+}
+
+.mentor-sources {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-light);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.mentor-sources ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.mentor-sources li + li {
+  margin-top: 4px;
+}
+
+.evidence-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
    Career Development & Summer Jobs Page
    -------------------------------------------------------------------------- */
 .cv-grid {
@@ -2061,9 +2258,21 @@ html.js-anim .reveal.is-visible {
   .tent-gallery,
   .sport-card-row,
   .cycling-grid,
-  .featured-grid {
+  .featured-grid,
+  .roadmap-plans-grid {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .roadmap-arrow {
+    transform: rotate(90deg);
+    padding: 2px 0;
   }
 
   .hero-profile {
