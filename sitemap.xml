@@ -2,62 +2,86 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://valentinlillie.github.io/port-folio/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/index.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/index.html"/>
+    <loc>https://valentinlillie.github.io/port-folio/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/"/>
   </url>
   <url>
-    <loc>https://valentinlillie.github.io/port-folio/fr/index.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/index.html"/>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/index.html"/>
+    <loc>https://valentinlillie.github.io/port-folio/fr/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/engineering.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/engineering.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/engineering.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/fr/engineering.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/engineering.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/engineering.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/mobility.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/mobility.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/mobility.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/fr/mobility.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/mobility.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/mobility.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/sustainability.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/sustainability.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/sustainability.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/fr/sustainability.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/sustainability.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/sustainability.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/career.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/career.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/career.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/fr/career.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/career.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/career.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/sport.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/sport.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/sport.html"/>
   </url>
   <url>
     <loc>https://valentinlillie.github.io/port-folio/fr/sport.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/sport.html"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/sport.html"/>
   </url>
