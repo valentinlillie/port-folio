@@ -346,7 +346,7 @@
     }
 
     /* ======================================================================
-       SLIDE 3 — MON PROFIL (4 médaillons visuels épurés)
+       SLIDE 3 — MON PROFIL (5 médaillons visuels épurés + bandeau technos)
        ====================================================================== */
     .profile-circles {
       flex: 1;
@@ -355,6 +355,55 @@
       gap: 28px;
       align-items: center;
       margin-top: 8px;
+    }
+
+    .profile-circles--5 {
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .profile-circles--5 .p-ring {
+      width: 182px;
+      height: 182px;
+    }
+
+    .profile-circles--5 .p-photo {
+      width: 150px;
+      height: 150px;
+    }
+
+    .profile-circles--5 .p-caption {
+      font-size: 17px;
+    }
+
+    .profile-circles--5 .p-caption span {
+      font-size: 13.5px;
+    }
+
+    .stack-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stack-pill {
+      font-family: var(--font-m);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--brand);
+      border: 2px solid var(--border);
+    }
+
+    .stack-pill--accent {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
     }
 
     .p-medallion {
@@ -443,15 +492,15 @@
     }
 
     /* ======================================================================
-       SLIDE 4 — MON PROJET (Schéma 1 -> 3 -> 3 minimaliste avec demi-cercles A/B/C)
+       SLIDE 4 — MON PROJET (Chronologie claire 1 -> 1 -> 1 -> 3 branches A/B/C)
        ====================================================================== */
     .proj-flow {
       flex: 1;
       display: grid;
-      grid-template-columns: 235px 54px 275px 54px 295px;
+      grid-template-columns: 162px 30px 162px 30px 162px 44px 215px 30px 235px;
       align-items: center;
       justify-content: center;
-      margin-top: 8px;
+      margin-top: 10px;
       position: relative;
       z-index: 2;
     }
@@ -459,22 +508,32 @@
     .proj-col {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
+    }
+
+    .proj-step-label {
+      font-family: var(--font-m);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: center;
+      margin-bottom: -8px;
     }
 
     .p-node {
       position: relative;
       background: var(--bg-card);
-      border: 4px solid var(--brand);
-      border-radius: 22px;
-      padding: 24px 20px 20px;
+      border: 3.5px solid var(--brand);
+      border-radius: 18px;
+      padding: 18px 14px;
       text-align: center;
       box-shadow: var(--shadow);
       transition: transform 0.18s ease, opacity 0.18s ease;
     }
 
     .p-node--branch {
-      padding-top: 46px;
+      padding: 36px 14px 14px;
       cursor: pointer;
     }
 
@@ -486,13 +545,13 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 96px;
-      height: 36px;
+      width: 74px;
+      height: 28px;
       background: var(--brand);
       color: #ffffff;
-      border-radius: 0 0 48px 48px;
+      border-radius: 0 0 38px 38px;
       font-family: var(--font-h);
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -504,15 +563,16 @@
 
     .p-node-title {
       font-family: var(--font-h);
-      font-size: 18px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--ink);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
+      line-height: 1.2;
     }
 
     .p-node-sub {
-      font-size: 14.5px;
-      line-height: 1.35;
+      font-size: 13px;
+      line-height: 1.32;
       color: var(--ink-2);
     }
 
@@ -1005,13 +1065,13 @@
             </div>
 
             <div class="arc-step">
-              <div class="arc-label arc-label--top">2<sup>e</sup> année 3EA<em>Cap S8 IATI – TSE</em></div>
+              <div class="arc-label arc-label--top">2<sup>e</sup> année 3EA<em>Électronique &amp; Maths appli · ENSEEIHT</em></div>
               <div class="arc-dot arc-dot--top"></div>
               <div class="arc-circle-box">
                 <div class="arc-ring arc-ring--bottom"></div>
                 <div class="arc-inner">
-                  <div class="arc-inner-big">IATI<br>TSE</div>
-                  <div class="arc-inner-small">Printemps 2027</div>
+                  <div class="arc-inner-big">INP N7</div>
+                  <div class="arc-inner-small">2026 – 2027</div>
                 </div>
               </div>
             </div>
@@ -1024,48 +1084,65 @@
       <!-- ================================================================
            SLIDE 3 — MON PROFIL (0:50)
            ================================================================ -->
-      <section class="slide" data-time="0:50" data-notes="Mon Profil & MBTI (0:50) : Quatre piliers définissent mon profil. D'abord ma présidence du club étudiant 7Robot (~20 membres, 8e sur +100 équipes à la Coupe de France 2026 avec le PAMI Ninja 7plosif). Ensuite la conception matérielle complète (PCB KiCad & SolidWorks au LAERO). Troisièmement le traitement du signal et le FPGA, illustrés par notre chaîne capteur cardiaque PPG en S6. Enfin, le MBTI (INTJ-T Architecte : 65% I, 56% N, 58% T, 72% J, 57% T) confirme ma vision systémique tout en m'incitant à travailler activement la délégation et le networking via 7Robot et mes entretiens mentors.">
+      <section class="slide" data-time="0:50" data-notes="Mon Profil & MBTI (0:50) : Mon profil s'appuie sur des compétences très concrètes : la présidence du club étudiant 7Robot (~20 membres, 8e sur +100 équipes à la Coupe de France 2026), l'animation d'ateliers de formation autour de la robotique (SolidWorks & RP2040), la conception de PCB sous KiCad (stage LAERO MICROMEGAS), la conception de bancs de test (FPGA, Arduino, oscilloscope sur le capteur PPG) et l'impression 3D / prototypage mécanique. Côté langages, je pratique le C, C++, Python et VHDL. Enfin, mon profil MBTI INTJ-T (Architecte) confirme ma vision systémique tout en m'incitant à travailler la délégation et le networking.">
         <div class="pad-slide">
           <h2 class="stitle">Mon Profil</h2>
 
-          <div class="profile-circles">
+          <div class="profile-circles profile-circles--5">
             <div class="p-medallion">
               <div class="p-ring">
                 <div class="p-photo">
                   <img class="logo-fit" src="assets/media/75c66b3ec0baae6c6052f64a9cd4f3c2.png" alt="Club étudiant 7Robot">
                 </div>
               </div>
-              <div class="p-caption">Président de 7Robot<span>Club étudiant · 8<sup>e</sup> / 100+ équipes</span></div>
+              <div class="p-caption">Président 7Robot<span>Club étudiant · 8<sup>e</sup>/100+</span></div>
             </div>
 
             <div class="p-medallion">
               <div class="p-ring">
                 <div class="p-photo">
-                  <img src="assets/media/laero/laero-pcb-bare.jpg?v=2" alt="PCB KiCad LAERO MICROMEGAS">
+                  <img src="assets/media/coupejunior/coupe-junior-robot.jpg" alt="Ateliers de formation robotique">
                 </div>
               </div>
-              <div class="p-caption">Conception PCB &amp; CAO<span>KiCad · SolidWorks · MICROMEGAS</span></div>
+              <div class="p-caption">Ateliers robotique<span>Formations CAO &amp; embarqué</span></div>
             </div>
 
             <div class="p-medallion">
               <div class="p-ring">
                 <div class="p-photo">
-                  <img src="assets/media/ppg/ppg-full-chain.jpg" alt="Chaîne capteur cardiaque PPG">
+                  <img src="assets/media/laero/laero-pcb-bare.jpg?v=2" alt="Conception de PCB KiCad">
                 </div>
               </div>
-              <div class="p-caption">Signal &amp; FPGA<span>Chaîne PPG · CAN · DSP MATLAB</span></div>
+              <div class="p-caption">Conception PCB<span>KiCad · MICROMEGAS</span></div>
             </div>
 
             <div class="p-medallion">
               <div class="p-ring">
-                <div class="p-photo" style="background: var(--bg-soft);">
-                  <div style="font-family:var(--font-h);font-size:32px;font-weight:800;color:var(--brand);line-height:1;">INTJ-T</div>
-                  <div style="font-family:var(--font-m);font-size:12px;font-weight:700;color:var(--ink-2);margin-top:6px;">ARCHITECTE</div>
-                  <div style="font-family:var(--font-m);font-size:11px;color:var(--ink-muted);margin-top:6px;">65I · 56N · 58T · 72J</div>
+                <div class="p-photo">
+                  <img src="assets/media/ppg/ppg-test-bench.jpg" alt="Conception de banc de test FPGA et oscilloscope">
                 </div>
               </div>
-              <div class="p-caption">Vision systémique<span>Délégation &amp; networking travaillés</span></div>
+              <div class="p-caption">Bancs de test<span>FPGA · Arduino · Scope</span></div>
             </div>
+
+            <div class="p-medallion">
+              <div class="p-ring">
+                <div class="p-photo">
+                  <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg" alt="Impression 3D et prototypage mécanique">
+                </div>
+              </div>
+              <div class="p-caption">Impression 3D<span>Prototypage &amp; SolidWorks</span></div>
+            </div>
+          </div>
+
+          <div class="stack-strip">
+            <span class="stack-pill stack-pill--accent">C</span>
+            <span class="stack-pill stack-pill--accent">C++</span>
+            <span class="stack-pill stack-pill--accent">Python</span>
+            <span class="stack-pill stack-pill--accent">VHDL</span>
+            <span class="stack-pill">KiCad</span>
+            <span class="stack-pill">SolidWorks</span>
+            <span class="stack-pill">MBTI : INTJ-T (Architecte)</span>
           </div>
 
           <span class="snum">03 / 08</span>
@@ -1075,7 +1152,7 @@
       <!-- ================================================================
            SLIDE 4 — MON PROJET : PLANS A, B, C (1:00)
            ================================================================ -->
-      <section class="slide" data-time="1:00" data-notes="Mon Projet & Plans A/B/C (1:00) : Mon objectif DEFINE est de consolider mes compétences en architectures numériques (FPGA/VHDL/DSP) et intégration matérielle de l'IA. Le tronc commun réunit le S8 IATI – TSE, un stage 2A été 2027 en électronique embarquée, et un S9 Erasmus en Scandinavie. À partir du PFE en France (2028), trois plans cohérents s'ouvrent : Plan A en R&D robotique autonome (Naïo, Exotec, Shark Robotics, Sepro, Siléane ou thèse CIFRE LAAS-CNRS) ; Plan B en systèmes embarqués critiques chez Safran (FPGA, navigation inertielle, Health Monitoring) ; Plan C en ingénieur produit hardware-to-software en PME DeepTech ou en Scandinavie.">
+      <section class="slide" data-time="1:00" data-notes="Mon Projet & Plans A/B/C (1:00) : Voici la chronologie claire de ma trajectoire. D'abord le S8 IATI – TSE au printemps 2027 pour consolider les architectures numériques (FPGA, VHDL, DSP, IA embarquée). Ensuite mon stage M1 été 2027 en électronique embarquée et PCB. Puis le S9 en mobilité Erasmus à l'automne 2027 (LTU, NTNU ou UiS). Enfin, dès le PFE en France au printemps 2028, trois trajectoires cohérentes : Plan A en R&D robotique autonome (Naïo, Exotec, Shark Robotics, Sepro, Siléane ou thèse CIFRE LAAS-CNRS) ; Plan B en systèmes embarqués critiques chez Safran (FPGA, navigation inertielle, Health Monitoring) ; Plan C en ingénieur produit hardware-to-software en PME DeepTech ou en Scandinavie.">
         <div class="geo-circle" style="width:160px;height:160px;background:var(--brand);top:-60px;left:-60px;opacity:0.9;"></div>
         <div class="geo-circle" style="width:260px;height:260px;background:var(--accent);bottom:-110px;right:-70px;opacity:0.18;"></div>
         <div class="geo-circle" style="width:52px;height:52px;background:var(--accent);top:52px;left:130px;opacity:0.85;"></div>
@@ -1084,61 +1161,82 @@
           <h2 class="stitle" style="padding-left: 118px;">Mon Projet</h2>
 
           <div class="proj-flow" id="projFlow">
-            <!-- Col 1: Tronc commun -->
+            <!-- Step 1 -->
             <div class="proj-col">
+              <div class="proj-step-label">Print. 2027</div>
               <div class="p-node">
                 <div class="p-node-title">S8 IATI – TSE</div>
                 <div class="p-node-sub">FPGA · VHDL · DSP · IA embarquée</div>
               </div>
+            </div>
+
+            <svg width="30" height="24" viewBox="0 0 30 24">
+              <path d="M2 12 H24 M18 6 L26 12 L18 18" fill="none" stroke="#004aad" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Step 2 -->
+            <div class="proj-col">
+              <div class="proj-step-label">Été 2027</div>
               <div class="p-node" style="border-color: var(--accent);">
-                <div class="p-node-title">Stage M1 · Été 2027</div>
+                <div class="p-node-title">Stage M1</div>
                 <div class="p-node-sub">Électronique embarquée &amp; PCB</div>
               </div>
+            </div>
+
+            <svg width="30" height="24" viewBox="0 0 30 24">
+              <path d="M2 12 H24 M18 6 L26 12 L18 18" fill="none" stroke="#0ea5e9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Step 3 -->
+            <div class="proj-col">
+              <div class="proj-step-label">Aut. 2027</div>
               <div class="p-node">
-                <div class="p-node-title">Erasmus S9 · Aut. 2027</div>
+                <div class="p-node-title">Erasmus S9</div>
                 <div class="p-node-sub">LTU · NTNU · UiS</div>
               </div>
             </div>
 
-            <!-- Connectors 1 -> 3 -->
-            <svg width="54" height="360" viewBox="0 0 54 360">
-              <path d="M2 180 C26 180 26 56 50 56" fill="none" stroke="#004aad" stroke-width="3"/>
-              <path d="M2 180 H50" fill="none" stroke="#0ea5e9" stroke-width="3"/>
-              <path d="M2 180 C26 180 26 304 50 304" fill="none" stroke="#0f766e" stroke-width="3"/>
+            <!-- Branch 1 -> 3 -->
+            <svg width="44" height="360" viewBox="0 0 44 360">
+              <path d="M2 180 C20 180 20 58 40 58" fill="none" stroke="#004aad" stroke-width="2.8"/>
+              <path d="M2 180 H40" fill="none" stroke="#0ea5e9" stroke-width="2.8"/>
+              <path d="M2 180 C20 180 20 302 40 302" fill="none" stroke="#0f766e" stroke-width="2.8"/>
             </svg>
 
-            <!-- Col 2: PFE -->
+            <!-- Step 4: PFE -->
             <div class="proj-col">
+              <div class="proj-step-label">PFE · Print. 2028</div>
               <div class="p-node p-node--branch" data-plan="a">
                 <div class="p-semicircle">A</div>
-                <div class="p-node-title">PFE Robotique autonome</div>
+                <div class="p-node-title">Robotique autonome</div>
                 <div class="p-node-sub">R&amp;D embarquée · Edge AI</div>
               </div>
               <div class="p-node p-node--branch" data-plan="b">
                 <div class="p-semicircle">B</div>
-                <div class="p-node-title">PFE Systèmes critiques</div>
-                <div class="p-node-sub">FPGA · Inertiel · Health Monitoring</div>
+                <div class="p-node-title">Systèmes critiques</div>
+                <div class="p-node-sub">FPGA · Inertiel · Monitoring</div>
               </div>
               <div class="p-node p-node--branch" data-plan="c">
                 <div class="p-semicircle">C</div>
-                <div class="p-node-title">PFE PME / DeepTech</div>
+                <div class="p-node-title">PME / DeepTech</div>
                 <div class="p-node-sub">Produit hardware-to-software</div>
               </div>
             </div>
 
-            <!-- Connectors 3 -> 3 -->
-            <svg width="54" height="360" viewBox="0 0 54 360">
-              <path d="M2 56 H46 M38 48 L48 56 L38 64" fill="none" stroke="#004aad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 180 H46 M38 172 L48 180 L38 188" fill="none" stroke="#0ea5e9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M2 304 H46 M38 296 L48 304 L38 312" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Parallel 3 -> 3 -->
+            <svg width="30" height="360" viewBox="0 0 30 360">
+              <path d="M2 58 H24 M18 52 L26 58 L18 64" fill="none" stroke="#004aad" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 180 H24 M18 174 L26 180 L18 186" fill="none" stroke="#0ea5e9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M2 302 H24 M18 296 L26 302 L18 308" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
 
-            <!-- Col 3: 1er poste -->
+            <!-- Step 5: 1er poste -->
             <div class="proj-col">
+              <div class="proj-step-label">1er poste · 2028+</div>
               <div class="p-node p-node--branch" data-plan="a">
                 <div class="p-semicircle">A</div>
                 <div class="p-node-title">Ingénieur R&amp;D robotique</div>
-                <div class="p-node-sub">Naïo · Exotec · Shark · Sepro · LAAS</div>
+                <div class="p-node-sub">Naïo · Exotec · Shark · LAAS</div>
               </div>
               <div class="p-node p-node--branch" data-plan="b">
                 <div class="p-semicircle">B</div>
