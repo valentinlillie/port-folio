@@ -564,57 +564,92 @@
     <!-- 3. Systèmes Embarqués sur Microcontrôleur PIC18F45K22 -->
     <article id="pic-microcontroleur" class="card project-anchor" data-category="school">
       <div class="project-meta-row">
-        <span class="section-label">Semestre S7 · ENSEEIHT 3EA · 2026</span>
+        <span class="section-label">Semestre S7 · ENSEEIHT 3EA · BE Microprocesseurs · 2026</span>
         <span class="status-badge status-badge--progress">En cours</span>
       </div>
       <h2 class="card-title">Systèmes Embarqués sur Microcontrôleur PIC18F45K22</h2>
-      <p class="project-subtitle">Programmation bas niveau • Périphériques matériels &amp; ADC</p>
+      <p class="project-subtitle">Programmation C bas niveau (MPLAB X / XC8) • Carte Microchip Explorer 8 • Interruptions &amp; ADC</p>
       <p class="body-text">
-        Développement en C embarqué sur microcontrôleur <strong>PIC18F45K22</strong> : configuration des registres matériels, pilotage d’entrées/sorties (chenillards) et acquisition de signaux via le convertisseur analogique-numérique (<strong>ADC</strong>).
+        Développement en C bare-metal sur <strong>PIC18F45K22</strong> (carte Microchip Explorer 8, quartz 8 MHz) : architecture modulaire, pilotage GPIO par masques bit à bit, temporisation matérielle par interruptions <strong>Timer0</strong> (100 ms) et acquisition analogique sur <strong>ADC 10 bits</strong>.
       </p>
       <ul class="clean-list">
-        <li>Prise en main de l’architecture PIC18F45K22 et configuration directe des registres d’horloge, de ports GPIO (<code>TRIS</code>, <code>LAT</code>, <code>PORT</code>) et d’interruptions.</li>
-        <li>Réalisation de chenillards et gestion de temporisations matérielles.</li>
-        <li>Mise en œuvre du module de conversion analogique-numérique (ADC) pour l’acquisition et le traitement de tensions analogiques en temps réel.</li>
+        <li><strong>Configuration matérielle &amp; horloge (Explorer 8) :</strong> Paramétrage des bits de configuration (<code>#pragma config FOSC = HSMP</code>, <code>WDTEN = OFF</code>, <code>FCMEN = OFF</code>, <code>XINST = OFF</code>, <code>LVP = OFF</code>) pour exploiter le quartz externe de 8 MHz (F<sub>OSC</sub>/4 = 2 MHz, T<sub>CY</sub> = 0,5 µs) en s’appuyant sur les datasheets officielles Microchip (<code>DS40001412H</code> et <code>DS40001812B</code>).</li>
+        <li><strong>Architecture C modulaire &amp; pilotage GPIO :</strong> Structuration du projet en <code>main.h</code>, <code>main.c</code> et <code>timer.c</code>. Configuration bas niveau des registres (<code>ANSELx</code>, <code>TRISx</code>, écriture sur <code>LATx</code> pour éviter les erreurs <em>Read-Modify-Write</em> de <code>PORTx</code>) et pilotage dynamique des LED <code>D1</code>–<code>D4</code> (<code>RD0</code>–<code>RD3</code>) par opérateurs bit à bit (<code>|= (1 &lt;&lt; i)</code>, <code>&amp;= ~(1 &lt;&lt; i)</code>, <code>^= (1 &lt;&lt; i)</code>).</li>
+        <li><strong>Timer0 16 bits &amp; interruptions matérielles :</strong> Mise en œuvre d’un clignotement non bloquant sous compilateur XC8 (<code>void __interrupt()</code>). Configuration de <code>T0CON</code> en 16 bits avec prescaler 1:4 (<code>T0PS = 0b001</code>, tick de 2 µs) et préchargement atomique <code>TMR0H = 0x3C</code> / <code>TMR0L = 0xB0</code> (50 000 ticks) pour une interruption précise toutes les <strong>100 ms</strong>, avec test <code>TMR0IE &amp;&amp; TMR0IF</code> et acquittement logiciel du drapeau.</li>
+        <li><strong>Convertisseur Analogique-Numérique (ADC 10 bits) :</strong> Initialisation et lecture du potentiomètre embarqué (<code>R25</code> sur <code>RA0/AN0</code>) de 0 à 1023 via <code>ADCON0</code>, <code>ADCON1</code> (références <code>AVDD</code>/<code>AVSS</code>) et <code>ADCON2</code> (justification droite <code>ADFM = 1</code>, acquisition automatique <code>4 TAD</code>, horloge <code>FOSC/16</code> soit T<sub>AD</sub> = 2 µs ≥ 1 µs).</li>
       </ul>
 
-      <div class="pic-arch-card" role="img" aria-label="Schéma fonctionnel du microcontrôleur PIC18F45K22 : Horloge et Timers, GPIO Chenillards, ADC 10 bits et Interruptions">
-        <svg class="pic-arch-svg" viewBox="0 0 840 164" xmlns="http://www.w3.org/2000/svg">
-          <rect x="295" y="16" width="250" height="132" rx="14" fill="#004aad"/>
-          <text x="420" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">PIC18F45K22</text>
-          <text x="420" y="82" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="12">MCU 8 bits · C Embarqué</text>
-          <rect x="335" y="98" width="170" height="32" rx="8" fill="#00357d"/>
-          <text x="420" y="118" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11.5">Contrôle par registres</text>
+      <div class="pic-arch-card" role="img" aria-label="Architecture matérielle PIC18F45K22 sur Explorer 8 : chaîne Timer0/Interruption 100 ms et chaîne d’acquisition ADC 10 bits">
+        <svg class="pic-arch-svg" viewBox="0 0 920 226" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="picArrowBlueFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004aad"/>
+            </marker>
+            <marker id="picArrowTealFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+          </defs>
 
-          <line x1="215" y1="48" x2="295" y2="48" stroke="#004aad" stroke-width="2" stroke-dasharray="5 4"/>
-          <line x1="215" y1="116" x2="295" y2="116" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
-          <line x1="545" y1="48" x2="625" y2="48" stroke="#004aad" stroke-width="2" stroke-dasharray="5 4"/>
-          <line x1="545" y1="116" x2="625" y2="116" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- Chaîne 1 : Timer0 / Interruption -->
+          <text x="12" y="19" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">CHAÎNE TIMER0 / INTERRUPTION (100 MS NON BLOQUANT)</text>
 
-          <rect x="16" y="18" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="115" y="42" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Horloge &amp; Timers</text>
-          <text x="115" y="61" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">Temporisations &amp; IRQ</text>
+          <rect x="12" y="30" width="156" height="64" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="90" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Quartz 8 MHz</text>
+          <text x="90" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">HSMP · ÷4 → 2 MHz</text>
 
-          <rect x="16" y="88" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="115" y="112" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Entrée Analogique</text>
-          <text x="115" y="131" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">Acquisition tension temps réel</text>
+          <line x1="168" y1="62" x2="188" y2="62" stroke="#004aad" stroke-width="2" marker-end="url(#picArrowBlueFr)"/>
 
-          <rect x="625" y="18" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="725" y="42" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">GPIO (TRIS / LAT / PORT)</text>
-          <text x="725" y="61" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">Chenillards LED</text>
+          <rect x="192" y="30" width="156" height="64" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="270" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Prescaler 1:4</text>
+          <text x="270" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">T0PS=0b001 · 2 µs</text>
 
-          <rect x="625" y="88" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="725" y="112" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Module ADC 10 bits</text>
-          <text x="725" y="131" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">ADCON · Conversion &amp; lecture</text>
+          <line x1="348" y1="62" x2="368" y2="62" stroke="#004aad" stroke-width="2" marker-end="url(#picArrowBlueFr)"/>
+
+          <rect x="372" y="30" width="196" height="64" rx="10" fill="#004aad"/>
+          <text x="470" y="55" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Timer0 16 bits</text>
+          <text x="470" y="76" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">0x3CB0→0xFFFF = 100 ms</text>
+
+          <line x1="568" y1="62" x2="588" y2="62" stroke="#004aad" stroke-width="2" marker-end="url(#picArrowBlueFr)"/>
+
+          <rect x="592" y="30" width="146" height="64" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="665" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">ISR XC8</text>
+          <text x="665" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">__interrupt() · TMR0IF</text>
+
+          <line x1="738" y1="62" x2="758" y2="62" stroke="#004aad" stroke-width="2" marker-end="url(#picArrowBlueFr)"/>
+
+          <rect x="762" y="30" width="146" height="64" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="835" y="55" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">LATD (RD0–RD3)</text>
+          <text x="835" y="76" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.5">LEDs D1–D4</text>
+
+          <!-- Chaîne 2 : ADC 10 bits -->
+          <text x="12" y="131" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">CHAÎNE D’ACQUISITION ADC 10 BITS (EXPLORER 8)</text>
+
+          <rect x="12" y="142" width="268" height="66" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="146" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Potentiomètre R25</text>
+          <text x="146" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">Entrée analogique · RA0 / AN0</text>
+
+          <line x1="280" y1="175" x2="312" y2="175" stroke="#0f766e" stroke-width="2" marker-end="url(#picArrowTealFr)"/>
+
+          <rect x="316" y="142" width="296" height="66" rx="10" fill="#0f766e"/>
+          <text x="464" y="168" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">ADCON0 / ADCON1 / ADCON2</text>
+          <text x="464" y="189" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="11">FOSC/16 · TAD = 2 µs · 4 TAD · AVDD/AVSS</text>
+
+          <line x1="612" y1="175" x2="644" y2="175" stroke="#0f766e" stroke-width="2" marker-end="url(#picArrowTealFr)"/>
+
+          <rect x="648" y="142" width="260" height="66" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="778" y="168" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">ADRESH:ADRESL</text>
+          <text x="778" y="189" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="11">Justification droite (ADFM=1) · 0–1023</text>
         </svg>
       </div>
 
       <div class="tech-tags">
         <span class="tech-tag">C Embarqué</span>
         <span class="tech-tag">PIC18F45K22</span>
-        <span class="tech-tag">ADC</span>
-        <span class="tech-tag">Registres</span>
-        <span class="tech-tag">Microcontrôleur</span>
+        <span class="tech-tag">MPLAB X / XC8</span>
+        <span class="tech-tag">Explorer 8</span>
+        <span class="tech-tag">Interruptions Timer0</span>
+        <span class="tech-tag">ADC 10 bits</span>
+        <span class="tech-tag">Registres Bas Niveau</span>
       </div>
     </article>
 
