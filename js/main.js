@@ -408,6 +408,47 @@
       e.stopPropagation();
       showAt(currentIndex + 1, true);
     });
+
+    // Keyboard focus trap inside modal lightbox
+    lightbox.addEventListener("keydown", function (e) {
+      if (e.key !== "Tab" || !lightbox.classList.contains("is-open")) return;
+      var focusables = [lbClose, lbPrev, lbNext].filter(function (el) {
+        return el && el.style.display !== "none";
+      });
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Mobile swipe left/right navigation
+    var touchStartX = 0;
+    lightbox.addEventListener(
+      "touchstart",
+      function (e) {
+        if (e.touches && e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+        }
+      },
+      { passive: true }
+    );
+    lightbox.addEventListener(
+      "touchend",
+      function (e) {
+        if (!lightbox.classList.contains("is-open") || !e.changedTouches || !e.changedTouches.length) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) {
+          showAt(currentIndex + (dx < 0 ? 1 : -1), true);
+        }
+      },
+      { passive: true }
+    );
     lightbox.addEventListener("click", function (e) {
       if (e.target === lightbox) closeLightbox();
     });
