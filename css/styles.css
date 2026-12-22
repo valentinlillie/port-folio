@@ -2294,6 +2294,14 @@ html.js-anim .reveal.is-visible {
   text-decoration: none;
 }
 
+.youtube-card iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .youtube-card img {
   width: 100%;
   height: 100%;

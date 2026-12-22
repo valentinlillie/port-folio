@@ -275,6 +275,33 @@
   }
 
   /* ------------------------------------------------------------------------
+     5b. Click-to-Play Inline YouTube Player (avoids Error 153 on file://)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("a.youtube-card[data-yt-id]").forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+        return; // On file://, open directly on YouTube to avoid Error 153
+      }
+      e.preventDefault();
+      var id = card.getAttribute("data-yt-id");
+      var wrap = document.createElement("div");
+      wrap.className = "youtube-card";
+      var iframe = document.createElement("iframe");
+      iframe.src =
+        "https://www.youtube.com/embed/" +
+        encodeURIComponent(id) +
+        "?autoplay=1&rel=0&origin=" +
+        encodeURIComponent(window.location.origin);
+      iframe.title = card.getAttribute("aria-label") || "YouTube video player";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+      wrap.appendChild(iframe);
+      card.parentNode.replaceChild(wrap, card);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
      6. Smooth Lightbox for Technical & Gallery Photos
      ------------------------------------------------------------------------ */
   var zoomImages = Array.prototype.slice.call(
