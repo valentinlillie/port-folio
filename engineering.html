@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=11">
+  <link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -53,56 +53,104 @@
       <p class="page-subtitle">Robotics competitions, PCB &amp; sensor design, analog/DSP instrumentation, and software projects. Click any technical photo or plot to zoom.</p>
     </div>
 
-    <!-- Category Filter Bar -->
-    <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (15)</button>
-      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Internship &amp; TIPE (2)</button>
-      <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">7Robot Club (4)</button>
-      <button type="button" class="filter-btn" data-filter="hardware" aria-pressed="false">Personal Hardware (2)</button>
-      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (7)</button>
-    </div>
+    <!-- Hover-Dropdown Category Navigation Bar -->
+    <nav class="proj-menu-bar" aria-label="Projects categories and quick jump">
+      <div class="proj-cat-item">
+        <button type="button" class="filter-btn proj-cat-btn active" data-filter="all" aria-pressed="true">
+          All <span class="cat-count">15</span>
+        </button>
+      </div>
 
-    <!-- Quick Navigation / Table of Contents -->
-    <nav class="card toc-card" aria-label="Projects table of contents">
-      <p class="toc-heading">Quick Jump — Projects Overview</p>
-      <div class="toc-grid">
-        <div class="toc-group">
-          <h2 class="toc-group-title">Internship &amp; TIPE</h2>
-          <ul class="toc-list">
-            <li><a href="#laero-internship">LAERO / CNRS — Sensor Platform</a></li>
-            <li><a href="#rubiks-solver">TIPE — Rubik’s Cube Solver</a></li>
-          </ul>
+      <div class="proj-cat-item">
+        <button type="button" class="filter-btn proj-cat-btn" data-filter="personal" aria-pressed="false">
+          <span class="cat-dot dot-stage"></span>Internship &amp; TIPE <span class="cat-count">2</span> <span class="cat-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="proj-dropdown-wrap">
+          <div class="proj-dropdown">
+            <div class="proj-dd-head">Internship &amp; TIPE</div>
+            <a class="proj-dd-link" href="#laero-internship">
+              <span>LAERO / CNRS — MicroMegas<span class="dd-sub">KiCad PCB · SolidWorks · Year 1 Internship</span></span>
+            </a>
+            <a class="proj-dd-link" href="#rubiks-solver">
+              <span>TIPE — Rubik’s Cube Solver<span class="dd-sub">OCaml · Python · Arduino (6–7 s)</span></span>
+            </a>
+          </div>
         </div>
+      </div>
 
-        <div class="toc-group">
-          <h2 class="toc-group-title">7Robot Club (ENSEEIHT)</h2>
-          <ul class="toc-list">
-            <li><a href="#7robot-club">7Robot Presidency &amp; Cup Overview</a></li>
-            <li><a href="#robot-2027">Main Robot 2027 (Work in Progress)</a></li>
-            <li><a href="#pami-ninja">“PAMI Ninja” — 2026 Edition</a></li>
-            <li><a href="#7robot-identity">7Robot Visual Identity, New Logo &amp; Merch (Vector Craft)</a></li>
-          </ul>
+      <div class="proj-cat-item">
+        <button type="button" class="filter-btn proj-cat-btn" data-filter="7robot" aria-pressed="false">
+          <span class="cat-dot dot-7r"></span>7Robot Club <span class="cat-count">4</span> <span class="cat-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="proj-dropdown-wrap">
+          <div class="proj-dropdown">
+            <div class="proj-dd-head">7Robot Club (ENSEEIHT)</div>
+            <a class="proj-dd-link" href="#7robot-club">
+              <span>7Robot Presidency &amp; Cup Overview<span class="dd-sub">Club video · CDFR management web app</span></span>
+            </a>
+            <a class="proj-dd-link" href="#robot-2027">
+              <span>Main Robot 2027<span class="dd-sub">Holonomic base · T8 elevator · RP2040</span></span>
+              <span class="dd-pill">In Progress</span>
+            </a>
+            <a class="proj-dd-link" href="#pami-ninja">
+              <span>“PAMI Ninja” — 2026 Edition<span class="dd-sub">8th / 108 teams · RP2040 match firmware</span></span>
+            </a>
+            <a class="proj-dd-link" href="#7robot-identity">
+              <span>Logo, Font &amp; Merch 7Robot<span class="dd-sub">Vector Craft visual identity redesign</span></span>
+              <span class="dd-pill">In Progress</span>
+            </a>
+          </div>
         </div>
+      </div>
 
-        <div class="toc-group">
-          <h2 class="toc-group-title">Personal Projects &amp; Hardware Prototyping</h2>
-          <ul class="toc-list">
-            <li><a href="#esp32-led-mobility">ESP32-C6 Real-Time LED &amp; FFT System (Soft Mobility)</a></li>
-            <li><a href="#esp32-led-automotive">12V Multi-Zone Embedded LED Architecture (Vehicle Bus)</a></li>
-          </ul>
+      <div class="proj-cat-item">
+        <button type="button" class="filter-btn proj-cat-btn" data-filter="hardware" aria-pressed="false">
+          <span class="cat-dot dot-hw"></span>Personal Hardware <span class="cat-count">2</span> <span class="cat-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="proj-dropdown-wrap">
+          <div class="proj-dropdown">
+            <div class="proj-dd-head">Personal Projects &amp; Hardware Prototyping</div>
+            <a class="proj-dd-link" href="#esp32-led-mobility">
+              <span>ESP32-C6 LED &amp; FFT System<span class="dd-sub">Soft mobility · BLE GATT · 62.4 FPS</span></span>
+            </a>
+            <a class="proj-dd-link" href="#esp32-led-automotive">
+              <span>12V Multi-Zone LED Architecture<span class="dd-sub">IP68 5V 10A Buck · 8 spatial 3D zones</span></span>
+            </a>
+          </div>
         </div>
+      </div>
 
-        <div class="toc-group">
-          <h2 class="toc-group-title">School Projects (ENSEEIHT)</h2>
-          <ul class="toc-list">
-            <li><a href="#pll-4046">S7 — Phase-Locked Loop (PLL 4046 — 300 kHz)</a></li>
-            <li><a href="#be-freqmetre-fpga">S7 — FPGA Digital Frequency Meter Project (VHDL · In Progress)</a></li>
-            <li><a href="#tp-vhdl-fpga">S7 — FPGA Digital Design Labs in VHDL (Labs 1–4)</a></li>
-            <li><a href="#pic-microcontroleur">S7 — PIC18F45K22 Embedded Systems (In Progress)</a></li>
-            <li><a href="#cpp-poo-simulation-circuits">S7 — C++ OOP Electronic Circuit Simulator</a></li>
-            <li><a href="#ppg-sensor">S6 — PPG Heart-Rate Sensor Chain</a></li>
-            <li><a href="#be-robot-bob">S5 — “BoB” Mobile Robot (NIOS II / FPGA DE1-SoC)</a></li>
-          </ul>
+      <div class="proj-cat-item proj-cat-item--right">
+        <button type="button" class="filter-btn proj-cat-btn" data-filter="school" aria-pressed="false">
+          <span class="cat-dot dot-n7"></span>ENSEEIHT Courses <span class="cat-count">7</span> <span class="cat-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="proj-dropdown-wrap">
+          <div class="proj-dropdown">
+            <div class="proj-dd-head">School Projects (ENSEEIHT 3EA)</div>
+            <a class="proj-dd-link" href="#pll-4046">
+              <span>S7 — PLL 4046 (300 kHz)<span class="dd-sub">Analog electronics &amp; LaTeX datasheet</span></span>
+            </a>
+            <a class="proj-dd-link" href="#be-freqmetre-fpga">
+              <span>S7 — FPGA Frequency Meter Project<span class="dd-sub">Artix-7 · 1 MHz XADC · Fixed-point VHDL</span></span>
+              <span class="dd-pill">In Progress</span>
+            </a>
+            <a class="proj-dd-link" href="#tp-vhdl-fpga">
+              <span>S7 — VHDL Digital Labs (1–4)<span class="dd-sub">7-Seg · FSM · Multiplier · Generic RAM</span></span>
+            </a>
+            <a class="proj-dd-link" href="#pic-microcontroleur">
+              <span>S7 — PIC18F45K22 Microcontroller<span class="dd-sub">Explorer 8 · 100 ms Timer0 · 10-bit ADC</span></span>
+              <span class="dd-pill">In Progress</span>
+            </a>
+            <a class="proj-dd-link" href="#cpp-poo-simulation-circuits">
+              <span>S7 — C++ OOP Circuit Simulator<span class="dd-sub">Polymorphism · Euler / Heun / RK4</span></span>
+            </a>
+            <a class="proj-dd-link" href="#ppg-sensor">
+              <span>S6 — PPG Heart-Rate Sensor Chain<span class="dd-sub">Analog PCB · Single-Slope ADC · MATLAB</span></span>
+            </a>
+            <a class="proj-dd-link" href="#be-robot-bob">
+              <span>S5 — “BoB” Mobile Robot<span class="dd-sub">32-bit NIOS II · DE1-SoC · Ultrasonics</span></span>
+            </a>
+          </div>
         </div>
       </div>
     </nav>
@@ -1187,6 +1235,6 @@
       </div>
     </div>
   </footer>
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </body>
 </html>

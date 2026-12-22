@@ -204,30 +204,73 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Project Category Filters (engineering.html)
+     5. Project Category Filters & Hover-Dropdown Menu (engineering.html)
      ------------------------------------------------------------------------ */
   var filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
   if (filterBtns.length > 0) {
     var filterItems = document.querySelectorAll("[data-category]");
+    var applyFilter = function (target) {
+      filterBtns.forEach(function (b) {
+        var active = b.getAttribute("data-filter") === target;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      filterItems.forEach(function (el) {
+        var show = target === "all" || el.getAttribute("data-category") === target;
+        el.classList.toggle("is-hidden", !show);
+        if (show) {
+          el.classList.add("is-visible");
+          el.querySelectorAll(".reveal").forEach(function (child) {
+            child.classList.add("is-visible");
+          });
+        }
+      });
+    };
+
+    var isMobileMenu = function () {
+      return window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
+    };
+
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var target = btn.getAttribute("data-filter");
-        filterBtns.forEach(function (b) {
-          var active = b === btn;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-        filterItems.forEach(function (el) {
-          var show = target === "all" || el.getAttribute("data-category") === target;
-          el.classList.toggle("is-hidden", !show);
-          if (show) {
-            el.classList.add("is-visible");
-            el.querySelectorAll(".reveal").forEach(function (child) {
-              child.classList.add("is-visible");
-            });
+        applyFilter(target);
+        var item = btn.closest(".proj-cat-item");
+        if (item && isMobileMenu()) {
+          var hasDropdown = !!item.querySelector(".proj-dropdown-wrap");
+          var wasOpen = item.classList.contains("is-open");
+          document.querySelectorAll(".proj-cat-item.is-open").forEach(function (openItem) {
+            openItem.classList.remove("is-open");
+          });
+          if (hasDropdown && !wasOpen) {
+            item.classList.add("is-open");
           }
-        });
+        }
       });
+    });
+
+    document.querySelectorAll(".proj-dd-link").forEach(function (link) {
+      link.addEventListener("click", function () {
+        var parentBtn = link.closest(".proj-cat-item") && link.closest(".proj-cat-item").querySelector(".filter-btn[data-filter]");
+        var activeBtn = document.querySelector(".filter-btn.active[data-filter]");
+        if (activeBtn && parentBtn && activeBtn.getAttribute("data-filter") !== "all" && activeBtn.getAttribute("data-filter") !== parentBtn.getAttribute("data-filter")) {
+          applyFilter("all");
+        }
+        document.querySelectorAll(".proj-cat-item.is-open").forEach(function (openItem) {
+          openItem.classList.remove("is-open");
+        });
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+      });
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".proj-menu-bar")) {
+        document.querySelectorAll(".proj-cat-item.is-open").forEach(function (openItem) {
+          openItem.classList.remove("is-open");
+        });
+      }
     });
   }
 
@@ -236,7 +279,7 @@
      ------------------------------------------------------------------------ */
   var zoomImages = Array.prototype.slice.call(
     document.querySelectorAll(
-      ".media-figure img, .mobility-photo, .sust-card > img, .tent-gallery img, .running-map, .cycling-photo, .snake-full"
+      ".media-figure img, .mobility-photo, .sust-card > img, .tent-gallery img, .running-map, .cycling-photo"
     )
   );
 
