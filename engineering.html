@@ -629,18 +629,18 @@
         <span class="section-label">Personal Embedded Project · 12V Vehicle Power &amp; Control · 2026</span>
         <span class="status-badge status-badge--done">Hardware Validated</span>
       </div>
-      <h2 class="card-title">Multi-Zone 12V Onboard LED Control &amp; Power Conditioning Architecture</h2>
-      <p class="project-subtitle">12V/24V → 5V 10A Buck • SN74AHCT125N Level Shifting • ESP32-C6 4/6-Channel Spatial Mapping</p>
+      <h2 class="card-title">Multi-Zone 12V Onboard LED Control &amp; Power Architecture</h2>
+      <p class="project-subtitle">12V/24V → 5V 10A IP68 Buck • Direct ESP32-C6 Multi-GPIO Control • 8-Zone 3D Spatial Mapping</p>
       <p class="body-text">
-        Embedded multi-channel lighting and power-management architecture engineered for a constrained <strong>12 V automotive onboard electrical network</strong>. Combines protected step-down power conversion, 3.3 V → 5 V logic-level translation, and an <strong>ESP32-C6</strong> firmware managing up to 8 logical spatial zones with persistent Flash configuration.
+        Embedded multi-channel lighting and power-management architecture engineered for a constrained <strong>12 V automotive onboard electrical network</strong>. Combines protected step-down power conversion and an <strong>ESP32-C6</strong> directly driving multiple addressable LED channels across up to 8 logical spatial zones with persistent Flash configuration.
       </p>
       <ul class="clean-list">
-        <li><strong>Constrained 12 V Power &amp; Protection Stage:</strong> Switched +12 V ignition tap protected at the source by a <strong>5 A / 7.5 A</strong> automotive fuse (Add-a-Circuit), regulated through a sealed IP68 <strong>12 V / 24 V → 5 V 10 A (50 W)</strong> DC-DC buck converter, with bulk electrolytic decoupling (<strong>470–1000 µF, 10–16 V</strong>) on the 5 V rail and software brown-out / dynamic current-budget limiting.</li>
-        <li><strong>Signal Integrity &amp; Multi-Channel Level Shifting:</strong> Dedicated 3.3 V → 5 V high-speed logic translation using <strong>SN74AHCT125N</strong> buffers (4-channel single-IC or 6-channel dual-IC topology) with <strong>330 Ω</strong> series damping resistors on every <strong>WS2812B / SK6812</strong> data line to suppress reflections over cabin-length harnesses.</li>
+        <li><strong>Constrained 12 V Power &amp; Protection Stage:</strong> Switched +12 V ignition tap protected at the source by a <strong>5 A / 7.5 A</strong> automotive fuse (Add-a-Circuit), regulated through a sealed IP68 <strong>12 V / 24 V → 5 V 10 A (50 W)</strong> DC-DC buck converter supplying the 5 V rail, with software brown-out protection and dynamic current-budget limiting.</li>
+        <li><strong>Direct Multi-Channel GPIO Control:</strong> <strong>ESP32-C6</strong> directly driving multiple independent <strong>WS2812B / SK6812</strong> LED channels over hardware RMT (configurable 4- or 6-GPIO topology, chained or mirrored, with per-channel direction reversal).</li>
         <li><strong>Spatial 3D Firmware &amp; Night-Safety Logic:</strong> 8-zone logical mapping stored in non-volatile ESP32 Flash (<code>Preferences</code>), 5 spatial diffusion modes (front-to-back, 360°, bottom-to-top, left/right), 3D frequency-band mapping (bass / mids / treble routed to distinct spatial tiers), and an independent night-driving safety attenuation mode.</li>
       </ul>
 
-      <div class="pic-arch-card" role="img" aria-label="12V Automotive LED Power and Control Architecture: +12V Ignition Fuse to 5V 10A IP68 Buck and Decoupling Capacitor, ESP32-C6 to SN74AHCT125N 3.3V-5V Level Shifter and 330 Ohm Resistors to 8 Spatial LED Zones">
+      <div class="pic-arch-card" role="img" aria-label="12V Automotive LED Power and Control Architecture: +12V Ignition Fuse to 5V 10A IP68 Buck powering ESP32-C6 and LEDs, with direct multi-GPIO RMT control of 8 spatial LED zones">
         <svg class="pic-arch-svg" viewBox="0 0 920 226" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="autoArrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -651,55 +651,43 @@
             </marker>
           </defs>
 
-          <!-- Track 1: Power Conditioning -->
-          <text x="12" y="19" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">POWER CONDITIONING — CONSTRAINED 12V ONBOARD BUS</text>
+          <!-- Track 1: Power Stage -->
+          <text x="12" y="19" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">POWER ARCHITECTURE — CONSTRAINED 12V ONBOARD BUS</text>
 
-          <rect x="12" y="30" width="210" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
-          <text x="117" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">+12V Switched Bus</text>
-          <text x="117" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">5 A / 7.5 A Source Fuse</text>
+          <rect x="12" y="30" width="276" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="150" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">+12V Switched Bus</text>
+          <text x="150" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">5 A / 7.5 A Source Fuse (Add-a-Circuit)</text>
 
-          <line x1="222" y1="62" x2="250" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTeal)"/>
+          <line x1="288" y1="62" x2="318" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTeal)"/>
 
-          <rect x="254" y="30" width="234" height="64" rx="10" fill="#0f766e"/>
-          <text x="371" y="55" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">DC-DC Buck IP68</text>
-          <text x="371" y="76" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.2">12V/24V → 5V · 10 A (50 W)</text>
+          <rect x="322" y="30" width="276" height="64" rx="10" fill="#0f766e"/>
+          <text x="460" y="55" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">DC-DC Buck IP68</text>
+          <text x="460" y="76" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5">12V/24V → 5V · 10 A (50 W)</text>
 
-          <line x1="488" y1="62" x2="516" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTeal)"/>
+          <line x1="598" y1="62" x2="628" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTeal)"/>
 
-          <rect x="520" y="30" width="184" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
-          <text x="612" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">5V Rail Filtering</text>
-          <text x="612" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">470–1000 µF · 10–16 V</text>
+          <rect x="632" y="30" width="276" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="770" y="55" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">5V Power Distribution</text>
+          <text x="770" y="76" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="10.5">ESP32-C6 + Multi-Zone LEDs</text>
 
-          <line x1="704" y1="62" x2="732" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTeal)"/>
+          <!-- Track 2: Direct Multi-GPIO Control -->
+          <text x="12" y="131" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">DIRECT MULTI-CHANNEL CONTROL &amp; SPATIAL MAPPING</text>
 
-          <rect x="736" y="30" width="172" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
-          <text x="822" y="55" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Power Distribution</text>
-          <text x="822" y="76" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="10.2">MCU + Multi-Zone LEDs</text>
+          <rect x="12" y="142" width="276" height="66" rx="10" fill="#004aad"/>
+          <text x="150" y="168" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">ESP32-C6 + Flash NVS</text>
+          <text x="150" y="189" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">BLE · Preferences · Current Budget</text>
 
-          <!-- Track 2: Control & Signal Integrity -->
-          <text x="12" y="131" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">MULTI-CHANNEL DATA &amp; SPATIAL CONTROL (4–6 GPIOs)</text>
+          <line x1="288" y1="175" x2="318" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlue)"/>
 
-          <rect x="12" y="142" width="210" height="66" rx="10" fill="#004aad"/>
-          <text x="117" y="168" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">ESP32-C6 + Flash NVS</text>
-          <text x="117" y="189" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">BLE · 3.3V Logic · 8 Zones</text>
+          <rect x="322" y="142" width="276" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="460" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Direct Multi-GPIO Outputs</text>
+          <text x="460" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">4–6 Channels · RMT 800 kHz</text>
 
-          <line x1="222" y1="175" x2="250" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlue)"/>
+          <line x1="598" y1="175" x2="628" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlue)"/>
 
-          <rect x="254" y="142" width="234" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
-          <text x="371" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">SN74AHCT125N (1× / 2×)</text>
-          <text x="371" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">3.3V → 5V Level Shifter (4–6ch)</text>
-
-          <line x1="488" y1="175" x2="516" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlue)"/>
-
-          <rect x="520" y="142" width="184" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
-          <text x="612" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">330 Ω Series Damping</text>
-          <text x="612" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Signal Integrity per Channel</text>
-
-          <line x1="704" y1="175" x2="732" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlue)"/>
-
-          <rect x="736" y="142" width="172" height="66" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
-          <text x="822" y="168" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">8 Logical LED Zones</text>
-          <text x="822" y="189" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.2">3D Waves · Night Safety</text>
+          <rect x="632" y="142" width="276" height="66" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="770" y="168" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">8 Logical LED Zones</text>
+          <text x="770" y="189" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.5">3D Waves · Spectral Bands · Night Mode</text>
         </svg>
       </div>
 
@@ -714,9 +702,9 @@
       <div class="tech-tags">
         <span class="tech-tag">ESP32-C6</span>
         <span class="tech-tag">12V → 5V 10A Buck</span>
-        <span class="tech-tag">SN74AHCT125N</span>
         <span class="tech-tag">WS2812B / SK6812</span>
-        <span class="tech-tag">Power Protection &amp; Filtering</span>
+        <span class="tech-tag">Direct Multi-GPIO RMT</span>
+        <span class="tech-tag">Power Protection</span>
         <span class="tech-tag">Multi-Zone 3D Control</span>
       </div>
     </article>

@@ -630,17 +630,17 @@
         <span class="status-badge status-badge--done">Validé sur matériel</span>
       </div>
       <h2 class="card-title">Architecture d’Éclairage Multi-Zones sur Réseau de Bord 12 V Contraint</h2>
-      <p class="project-subtitle">Convertisseur Buck 12V/24V → 5V 10A • Adaptation SN74AHCT125N • Cartographie 3D ESP32-C6 (4/6 canaux)</p>
+      <p class="project-subtitle">Convertisseur Buck 12V/24V → 5V 10A IP68 • Pilotage Direct Multi-GPIO ESP32-C6 • Cartographie 3D 8 Zones</p>
       <p class="body-text">
-        Architecture d’alimentation, de protection et de commande multi-canaux conçue pour fonctionner sur un <strong>réseau de bord véhicule 12 V contraint</strong>. Associe conversion DC-DC protégée, translation de niveaux logiques 3,3 V → 5 V et firmware <strong>ESP32-C6</strong> pilotant jusqu’à 8 zones spatiales logiques avec persistance en mémoire Flash.
+        Architecture d’alimentation et de commande multi-canaux conçue pour fonctionner sur un <strong>réseau de bord véhicule 12 V contraint</strong>. Associe conversion DC-DC protégée et pilotage direct des rubans adressables depuis l’<strong>ESP32-C6</strong> sur jusqu’à 8 zones spatiales logiques avec persistance en mémoire Flash.
       </p>
       <ul class="clean-list">
-        <li><strong>Étage d’alimentation 12 V &amp; protections :</strong> Prise sur <code>+12 V</code> après contact protégée au plus près de la source par fusible automobile <strong>5 A / 7,5 A</strong> (porte-fusible <em>Add-a-Circuit</em>), conversion via régulateur buck étanche IP68 <strong>12 V / 24 V → 5 V 10 A (50 W)</strong>, découplage électrolytique <strong>470–1000 µF (10–16 V)</strong> sur le rail 5 V, protection anti-brownout et limitation dynamique du budget courant.</li>
-        <li><strong>Intégrité du signal &amp; adaptation 3,3 V → 5 V :</strong> Translation logique rapide par circuits <strong>SN74AHCT125N</strong> (topologie 4 canaux sur 1 puce ou 6 canaux sur 2 puces) avec résistances série d’amortissement <strong>330 Ω</strong> sur chaque ligne de données <strong>WS2812B / SK6812</strong> pour garantir la tenue des signaux sur faisceaux longs.</li>
+        <li><strong>Étage d’alimentation 12 V &amp; protections :</strong> Prise sur <code>+12 V</code> après contact protégée au plus près de la source par fusible automobile <strong>5 A / 7,5 A</strong> (porte-fusible <em>Add-a-Circuit</em>), conversion via régulateur buck étanche IP68 <strong>12 V / 24 V → 5 V 10 A (50 W)</strong> alimentant le rail 5 V, protection anti-brownout et limitation dynamique du budget courant.</li>
+        <li><strong>Pilotage direct multi-canaux sur GPIO :</strong> L’<strong>ESP32-C6</strong> pilote directement plusieurs canaux indépendants de LEDs <strong>WS2812B / SK6812</strong> via le périphérique matériel RMT (topologie configurable 4 ou 6 GPIOs, mode chaîné ou miroir avec inversion logicielle par canal).</li>
         <li><strong>Firmware spatial 3D &amp; sécurité conduite de nuit :</strong> Cartographie logique 8 zones sauvegardée en mémoire Flash non volatile (<code>Preferences</code>), 5 modes de diffusion spatiale (Avant→Arrière, Tour 360°, Bas→Haut, Gauche↔Droite), mode spectral 3D par bandes (Basses / Médiums / Aigus répartis sur des étages distincts) et mode sécurité conduite de nuit indépendant.</li>
       </ul>
 
-      <div class="pic-arch-card" role="img" aria-label="Architecture alimentation et commande LED 12V : +12V après contact et fusible vers Buck IP68 5V 10A et filtrage 470-1000 uF, ESP32-C6 vers SN74AHCT125N 3.3V-5V et résistances 330 Ohms vers 8 zones LED">
+      <div class="pic-arch-card" role="img" aria-label="Architecture alimentation et commande LED 12V : +12V après contact et fusible vers Buck IP68 5V 10A alimentant ESP32-C6 et LEDs, avec pilotage direct multi-GPIO RMT de 8 zones LED">
         <svg class="pic-arch-svg" viewBox="0 0 920 226" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="autoArrowBlueFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
@@ -651,55 +651,43 @@
             </marker>
           </defs>
 
-          <!-- Chaîne 1 : Conditionnement d'alimentation -->
-          <text x="12" y="19" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">CONDITIONNEMENT D’ALIMENTATION — RÉSEAU DE BORD 12 V CONTRAINT</text>
+          <!-- Chaîne 1 : Alimentation -->
+          <text x="12" y="19" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">ARCHITECTURE D’ALIMENTATION — RÉSEAU DE BORD 12 V CONTRAINT</text>
 
-          <rect x="12" y="30" width="210" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
-          <text x="117" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">+12 V Après Contact</text>
-          <text x="117" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Fusible source 5 A / 7,5 A</text>
+          <rect x="12" y="30" width="276" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="150" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">+12 V Après Contact</text>
+          <text x="150" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">Fusible source 5 A / 7,5 A (Add-a-Circuit)</text>
 
-          <line x1="222" y1="62" x2="250" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
+          <line x1="288" y1="62" x2="318" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
 
-          <rect x="254" y="30" width="234" height="64" rx="10" fill="#0f766e"/>
-          <text x="371" y="55" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Buck DC-DC IP68</text>
-          <text x="371" y="76" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.2">12V/24V → 5V · 10 A (50 W)</text>
+          <rect x="322" y="30" width="276" height="64" rx="10" fill="#0f766e"/>
+          <text x="460" y="55" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Buck DC-DC IP68</text>
+          <text x="460" y="76" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.5">12V/24V → 5V · 10 A (50 W)</text>
 
-          <line x1="488" y1="62" x2="516" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
+          <line x1="598" y1="62" x2="628" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
 
-          <rect x="520" y="30" width="184" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
-          <text x="612" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Filtrage Rail 5 V</text>
-          <text x="612" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">470–1000 µF · 10–16 V</text>
+          <rect x="632" y="30" width="276" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="770" y="55" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Distribution Rail 5 V</text>
+          <text x="770" y="76" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="10.5">ESP32-C6 + Rubans multi-zones</text>
 
-          <line x1="704" y1="62" x2="732" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
+          <!-- Chaîne 2 : Commande directe Multi-GPIO -->
+          <text x="12" y="131" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">PILOTAGE DIRECT MULTI-GPIO &amp; CARTOGRAPHIE SPATIALE</text>
 
-          <rect x="736" y="30" width="172" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
-          <text x="822" y="55" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Distribution 5 V</text>
-          <text x="822" y="76" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="10.2">MCU + Rubans multi-zones</text>
+          <rect x="12" y="142" width="276" height="66" rx="10" fill="#004aad"/>
+          <text x="150" y="168" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">ESP32-C6 + Flash NVS</text>
+          <text x="150" y="189" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">BLE · Preferences · Budget courant</text>
 
-          <!-- Chaîne 2 : Commande & Intégrité Signal -->
-          <text x="12" y="131" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">COMMANDE MULTI-CANAUX &amp; INTÉGRITÉ SIGNAL (4–6 GPIOs)</text>
+          <line x1="288" y1="175" x2="318" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
 
-          <rect x="12" y="142" width="210" height="66" rx="10" fill="#004aad"/>
-          <text x="117" y="168" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">ESP32-C6 + Flash NVS</text>
-          <text x="117" y="189" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">BLE · Logique 3,3 V · 8 zones</text>
+          <rect x="322" y="142" width="276" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="460" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Sorties Multi-GPIO Directes</text>
+          <text x="460" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">4–6 Canaux · RMT 800 kHz</text>
 
-          <line x1="222" y1="175" x2="250" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
+          <line x1="598" y1="175" x2="628" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
 
-          <rect x="254" y="142" width="234" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
-          <text x="371" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">SN74AHCT125N (1× / 2×)</text>
-          <text x="371" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Translation 3,3V → 5V (4–6 ch)</text>
-
-          <line x1="488" y1="175" x2="516" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
-
-          <rect x="520" y="142" width="184" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
-          <text x="612" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Amortissement 330 Ω</text>
-          <text x="612" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Intégrité signal par canal</text>
-
-          <line x1="704" y1="175" x2="732" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
-
-          <rect x="736" y="142" width="172" height="66" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
-          <text x="822" y="168" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">8 Zones LED Logiques</text>
-          <text x="822" y="189" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.2">Ondes 3D · Sécurité Nuit</text>
+          <rect x="632" y="142" width="276" height="66" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="770" y="168" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">8 Zones LED Logiques</text>
+          <text x="770" y="189" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.5">Ondes 3D · Bandes FFT · Mode Nuit</text>
         </svg>
       </div>
 
@@ -714,9 +702,9 @@
       <div class="tech-tags">
         <span class="tech-tag">ESP32-C6</span>
         <span class="tech-tag">Buck 12V → 5V 10A</span>
-        <span class="tech-tag">SN74AHCT125N</span>
         <span class="tech-tag">WS2812B / SK6812</span>
-        <span class="tech-tag">Protections &amp; Filtrage</span>
+        <span class="tech-tag">Multi-GPIO RMT Direct</span>
+        <span class="tech-tag">Protections 12 V</span>
         <span class="tech-tag">Commande 3D Multi-Zones</span>
       </div>
     </article>
