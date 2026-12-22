@@ -279,7 +279,7 @@
      ------------------------------------------------------------------------ */
   var zoomImages = Array.prototype.slice.call(
     document.querySelectorAll(
-      ".media-figure img, .mobility-photo, .sust-card > img, .tent-gallery img, .running-map, .cycling-photo"
+      ".media-figure > img, .mobility-photo, .sust-card > img, .tent-gallery img, .running-map, .cycling-photo"
     )
   );
 
