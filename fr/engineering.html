@@ -56,9 +56,10 @@
 
     <!-- Filtres par catégorie -->
     <div class="filter-bar" role="group" aria-label="Filtrer les projets par catégorie">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous les projets (14)</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous les projets (16)</button>
       <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">Club 7Robot (4)</button>
-      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Stage &amp; Perso (2)</button>
+      <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Stage &amp; TIPE (2)</button>
+      <button type="button" class="filter-btn" data-filter="hardware" aria-pressed="false">Projets Persos &amp; Prototypage (2)</button>
       <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">Projets ENSEEIHT (8)</button>
     </div>
 
@@ -77,10 +78,18 @@
         </div>
 
         <div class="toc-group">
-          <h2 class="toc-group-title">Stage &amp; Projets personnels</h2>
+          <h2 class="toc-group-title">Stage &amp; TIPE</h2>
           <ul class="toc-list">
             <li><a href="#laero-internship">LAERO / CNRS — Station multi-capteurs</a></li>
             <li><a href="#rubiks-solver">TIPE — Solveur de Rubik’s Cube</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
+          <h2 class="toc-group-title">Projets Personnels &amp; Prototypage Électronique</h2>
+          <ul class="toc-list">
+            <li><a href="#esp32-led-mobility">Système LED Embarqué ESP32-C6 &amp; FFT (Mobilité Douce)</a></li>
+            <li><a href="#esp32-led-automotive">Architecture LED Multi-Zones sur Réseau de Bord 12 V</a></li>
           </ul>
         </div>
 
@@ -384,7 +393,7 @@
     </article>
 
     <div class="category-divider" data-category="personal">
-      <h2>Stage &amp; Projets personnels</h2>
+      <h2>Stage &amp; TIPE</h2>
       <a class="back-to-top" href="#top">↑ Haut</a>
     </div>
 
@@ -538,6 +547,177 @@
           <img src="../assets/media/a71ea84ed1a847a8adab698020aaf1ce.jpg" alt="Drivers de moteurs pas à pas sur plaque d'essai" loading="lazy" decoding="async" width="799" height="718">
           <figcaption>Drivers de moteurs pas à pas sur breadboard</figcaption>
         </figure>
+      </div>
+    </article>
+
+    <div class="category-divider" data-category="hardware">
+      <h2>Projets Personnels &amp; Prototypage Électronique</h2>
+      <a class="back-to-top" href="#top">↑ Haut</a>
+    </div>
+
+    <!-- Projet Perso 1 : Système LED Embarqué Mobilité Douce (ESP32-C6 / BLE / FFT) -->
+    <article id="esp32-led-mobility" class="card project-anchor" data-category="hardware">
+      <div class="project-meta-row">
+        <span class="section-label">Projet Personnel Embarqué · ESP32-C6 / BLE / DSP · 2026</span>
+        <span class="status-badge status-badge--done">Validé sur matériel</span>
+      </div>
+      <h2 class="card-title">Système d’Éclairage Embarqué Temps Réel &amp; Analyse FFT (Mobilité Douce)</h2>
+      <p class="project-subtitle">ESP32-C6 (RISC-V 160 MHz) • PlatformIO C++17 • Application Flutter / Kotlin BLE &amp; FFT</p>
+      <p class="body-text">
+        Système embarqué autonome et connecté conçu pour la signalisation et l’éclairage dynamique sur plateforme de <strong>mobilité douce</strong>. Architecturé autour d’un microcontrôleur <strong>Espressif ESP32-C6-DevKitM-1</strong> pilotant 144 LEDs adressables <strong>WS2812B</strong> via le périphérique matériel RMT (800 kHz), couplé à une application mobile <strong>Flutter (Dart) + natif Android (Kotlin)</strong> assurant le contrôle BLE et l’analyse spectrale temps réel.
+      </p>
+      <ul class="clean-list">
+        <li><strong>Firmware déterministe ESP32-C6 (C++17 / PlatformIO / FreeRTOS) :</strong> Pile radio 100 % dédiée au BLE GATT (Wi-Fi retiré pour optimiser SRAM/Flash et déterminisme temps réel) avec trames binaires compactes en <em>Write Without Response</em> (trame contrôle 9 octets pour les modes 0–16, trame audio 10 octets <code>[0xAA, Pwr, Bass, Mid, Treble, Vol, 17, Peak, SeqId, 0x55]</code> pour le mode 17).</li>
+        <li><strong>Optimisation temps réel &amp; débogage matériel :</strong> Remplacement des appels flottants <code>sinf()</code> par la table LUT entière <code>strip.sine8()</code>, réduisant le temps de calcul par frame de <strong>43,6 ms à 1,85 ms</strong> (<strong>62,4 FPS</strong> mesurés à <strong>35,2 paquets BLE/s</strong>). Diagnostic et résolution de blocages périodiques (1,34–2,0 s) dus à la saturation du tampon TX 256 octets <code>HWCDC</code> (USB-Serial/JTAG ESP32-C6) hors moniteur série (<code>Serial.setTxTimeoutMs(0)</code>), validé en continu sur plus de 3 minutes.</li>
+        <li><strong>Chaîne DSP mobile &amp; BLE :</strong> Cockpit Flutter 3 avec simulateur LED temps réel, file d’émission BLE <em>single-slot latest-wins</em> (<code>flutter_blue_plus</code>), et service natif Kotlin de capture audio interne (<code>AudioPlaybackCaptureConfiguration</code>) alimentant une FFT à enveloppe adaptative et détection de beat.</li>
+      </ul>
+
+      <div class="pic-arch-card" role="img" aria-label="Architecture embarquée ESP32-C6 Mobilité Douce : Application Flutter et Kotlin FFT vers BLE GATT sans latence, ESP32-C6-DevKitM-1 et 144 LEDs WS2812B via RMT 800 kHz">
+        <svg class="pic-arch-svg" viewBox="0 0 920 124" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="hwArrowFr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004aad"/>
+            </marker>
+          </defs>
+          <text x="12" y="19" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">ARCHITECTURE EMBARQUÉE TEMPS RÉEL BLE &amp; FFT — ESP32-C6 (62,4 FPS)</text>
+
+          <rect x="12" y="32" width="198" height="70" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="111" y="58" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Flutter + Kotlin DSP</text>
+          <text x="111" y="79" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Audio interne · FFT · Beat</text>
+
+          <line x1="210" y1="67" x2="236" y2="67" stroke="#004aad" stroke-width="2" marker-end="url(#hwArrowFr1)"/>
+
+          <rect x="240" y="32" width="194" height="70" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="337" y="58" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">BLE GATT (0 latence)</text>
+          <text x="337" y="79" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.2">Trames 9/10 o · 35,2 Hz</text>
+
+          <line x1="434" y1="67" x2="460" y2="67" stroke="#004aad" stroke-width="2" marker-end="url(#hwArrowFr1)"/>
+
+          <rect x="464" y="32" width="214" height="70" rx="10" fill="#004aad"/>
+          <text x="571" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">ESP32-C6-DevKitM-1</text>
+          <text x="571" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">RISC-V 160 MHz · LUT 1,85 ms</text>
+
+          <line x1="678" y1="67" x2="704" y2="67" stroke="#004aad" stroke-width="2" marker-end="url(#hwArrowFr1)"/>
+
+          <rect x="708" y="32" width="200" height="70" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="808" y="58" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">144× WS2812B (GPIO 2)</text>
+          <text x="808" y="79" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">RMT 800 kHz · 5 V Autonome</text>
+        </svg>
+      </div>
+
+      <figure class="media-figure tipe-gui-figure" style="margin-top: 20px;">
+        <video class="robot2027-video" controls playsinline preload="metadata">
+          <source src="../assets/video/led/led-mobility-fft.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+        </video>
+        <figcaption>Validation matérielle — système embarqué autonome pour mobilité douce en mode réactif spectral FFT sur BLE</figcaption>
+      </figure>
+
+      <div class="tech-tags">
+        <span class="tech-tag">ESP32-C6 (RISC-V)</span>
+        <span class="tech-tag">PlatformIO / C++17</span>
+        <span class="tech-tag">BLE GATT</span>
+        <span class="tech-tag">WS2812B / RMT</span>
+        <span class="tech-tag">FFT Temps Réel</span>
+        <span class="tech-tag">Flutter / Kotlin</span>
+      </div>
+    </article>
+
+    <!-- Projet Perso 2 : Architecture LED Multi-Zones sur Réseau de Bord 12V Contraint -->
+    <article id="esp32-led-automotive" class="card project-anchor" data-category="hardware">
+      <div class="project-meta-row">
+        <span class="section-label">Projet Personnel Embarqué · Réseau de Bord 12 V &amp; Commande · 2026</span>
+        <span class="status-badge status-badge--done">Validé sur matériel</span>
+      </div>
+      <h2 class="card-title">Architecture d’Éclairage Multi-Zones sur Réseau de Bord 12 V Contraint</h2>
+      <p class="project-subtitle">Convertisseur Buck 12V/24V → 5V 10A • Adaptation SN74AHCT125N • Cartographie 3D ESP32-C6 (4/6 canaux)</p>
+      <p class="body-text">
+        Architecture d’alimentation, de protection et de commande multi-canaux conçue pour fonctionner sur un <strong>réseau de bord véhicule 12 V contraint</strong>. Associe conversion DC-DC protégée, translation de niveaux logiques 3,3 V → 5 V et firmware <strong>ESP32-C6</strong> pilotant jusqu’à 8 zones spatiales logiques avec persistance en mémoire Flash.
+      </p>
+      <ul class="clean-list">
+        <li><strong>Étage d’alimentation 12 V &amp; protections :</strong> Prise sur <code>+12 V</code> après contact protégée au plus près de la source par fusible automobile <strong>5 A / 7,5 A</strong> (porte-fusible <em>Add-a-Circuit</em>), conversion via régulateur buck étanche IP68 <strong>12 V / 24 V → 5 V 10 A (50 W)</strong>, découplage électrolytique <strong>470–1000 µF (10–16 V)</strong> sur le rail 5 V, protection anti-brownout et limitation dynamique du budget courant.</li>
+        <li><strong>Intégrité du signal &amp; adaptation 3,3 V → 5 V :</strong> Translation logique rapide par circuits <strong>SN74AHCT125N</strong> (topologie 4 canaux sur 1 puce ou 6 canaux sur 2 puces) avec résistances série d’amortissement <strong>330 Ω</strong> sur chaque ligne de données <strong>WS2812B / SK6812</strong> pour garantir la tenue des signaux sur faisceaux longs.</li>
+        <li><strong>Firmware spatial 3D &amp; sécurité conduite de nuit :</strong> Cartographie logique 8 zones sauvegardée en mémoire Flash non volatile (<code>Preferences</code>), 5 modes de diffusion spatiale (Avant→Arrière, Tour 360°, Bas→Haut, Gauche↔Droite), mode spectral 3D par bandes (Basses / Médiums / Aigus répartis sur des étages distincts) et mode sécurité conduite de nuit indépendant.</li>
+      </ul>
+
+      <div class="pic-arch-card" role="img" aria-label="Architecture alimentation et commande LED 12V : +12V après contact et fusible vers Buck IP68 5V 10A et filtrage 470-1000 uF, ESP32-C6 vers SN74AHCT125N 3.3V-5V et résistances 330 Ohms vers 8 zones LED">
+        <svg class="pic-arch-svg" viewBox="0 0 920 226" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="autoArrowBlueFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004aad"/>
+            </marker>
+            <marker id="autoArrowTealFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+            </marker>
+          </defs>
+
+          <!-- Chaîne 1 : Conditionnement d'alimentation -->
+          <text x="12" y="19" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">CONDITIONNEMENT D’ALIMENTATION — RÉSEAU DE BORD 12 V CONTRAINT</text>
+
+          <rect x="12" y="30" width="210" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="117" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">+12 V Après Contact</text>
+          <text x="117" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Fusible source 5 A / 7,5 A</text>
+
+          <line x1="222" y1="62" x2="250" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
+
+          <rect x="254" y="30" width="234" height="64" rx="10" fill="#0f766e"/>
+          <text x="371" y="55" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Buck DC-DC IP68</text>
+          <text x="371" y="76" text-anchor="middle" fill="#ccfbf1" font-family="JetBrains Mono, monospace" font-size="10.2">12V/24V → 5V · 10 A (50 W)</text>
+
+          <line x1="488" y1="62" x2="516" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
+
+          <rect x="520" y="30" width="184" height="64" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="612" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Filtrage Rail 5 V</text>
+          <text x="612" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">470–1000 µF · 10–16 V</text>
+
+          <line x1="704" y1="62" x2="732" y2="62" stroke="#0f766e" stroke-width="2" marker-end="url(#autoArrowTealFr)"/>
+
+          <rect x="736" y="30" width="172" height="64" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="822" y="55" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Distribution 5 V</text>
+          <text x="822" y="76" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="10.2">MCU + Rubans multi-zones</text>
+
+          <!-- Chaîne 2 : Commande & Intégrité Signal -->
+          <text x="12" y="131" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">COMMANDE MULTI-CANAUX &amp; INTÉGRITÉ SIGNAL (4–6 GPIOs)</text>
+
+          <rect x="12" y="142" width="210" height="66" rx="10" fill="#004aad"/>
+          <text x="117" y="168" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">ESP32-C6 + Flash NVS</text>
+          <text x="117" y="189" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">BLE · Logique 3,3 V · 8 zones</text>
+
+          <line x1="222" y1="175" x2="250" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
+
+          <rect x="254" y="142" width="234" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="371" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">SN74AHCT125N (1× / 2×)</text>
+          <text x="371" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Translation 3,3V → 5V (4–6 ch)</text>
+
+          <line x1="488" y1="175" x2="516" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
+
+          <rect x="520" y="142" width="184" height="66" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="612" y="168" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Amortissement 330 Ω</text>
+          <text x="612" y="189" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Intégrité signal par canal</text>
+
+          <line x1="704" y1="175" x2="732" y2="175" stroke="#004aad" stroke-width="2" marker-end="url(#autoArrowBlueFr)"/>
+
+          <rect x="736" y="142" width="172" height="66" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="822" y="168" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">8 Zones LED Logiques</text>
+          <text x="822" y="189" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.2">Ondes 3D · Sécurité Nuit</text>
+        </svg>
+      </div>
+
+      <figure class="media-figure tipe-gui-figure" style="margin-top: 20px;">
+        <video class="robot2027-video" controls playsinline preload="metadata">
+          <source src="../assets/video/led/led-automotive-3d.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+        </video>
+        <figcaption>Validation sur réseau de bord 12 V contraint — diffusion spatiale 3D multi-zones &amp; bandes spectrales synchronisées</figcaption>
+      </figure>
+
+      <div class="tech-tags">
+        <span class="tech-tag">ESP32-C6</span>
+        <span class="tech-tag">Buck 12V → 5V 10A</span>
+        <span class="tech-tag">SN74AHCT125N</span>
+        <span class="tech-tag">WS2812B / SK6812</span>
+        <span class="tech-tag">Protections &amp; Filtrage</span>
+        <span class="tech-tag">Commande 3D Multi-Zones</span>
       </div>
     </article>
 
