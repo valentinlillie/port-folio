@@ -173,36 +173,6 @@
     });
   }
 
-  /* Smooth page-exit transition on internal navigation links */
-  if (!reducedMotion) {
-    window.addEventListener("pageshow", function () {
-      document.body.classList.remove("is-leaving");
-    });
-
-    document.addEventListener("click", function (e) {
-      var link = e.target.closest("a[href]");
-      if (!link) return;
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-      if (link.target && link.target !== "_self") return;
-      if (link.hasAttribute("download")) return;
-      var href = link.getAttribute("href") || "";
-      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) return;
-      if (href.toLowerCase().indexOf(".pdf") !== -1) return;
-      try {
-        var dest = new URL(link.href, window.location.href);
-        if (dest.origin !== window.location.origin) return;
-        if (dest.pathname === window.location.pathname && dest.search === window.location.search) return;
-        e.preventDefault();
-        document.body.classList.add("is-leaving");
-        window.setTimeout(function () {
-          window.location.href = dest.href;
-        }, 140);
-      } catch (err) {
-        // Fallback to native navigation
-      }
-    });
-  }
-
   /* ------------------------------------------------------------------------
      5. Project Category Filters & Hover-Dropdown Menu (engineering.html)
      ------------------------------------------------------------------------ */
@@ -231,19 +201,39 @@
       return window.matchMedia && window.matchMedia("(max-width: 900px)").matches;
     };
 
+    var closeAllDropdowns = function () {
+      document.querySelectorAll(".proj-cat-item.is-open").forEach(function (openItem) {
+        openItem.classList.remove("is-open");
+        var openBtn = openItem.querySelector(".proj-cat-btn");
+        if (openBtn && openBtn.hasAttribute("aria-expanded")) {
+          openBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    };
+
     filterBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      var item = btn.closest(".proj-cat-item");
+      var hasDropdown = !!(item && item.querySelector(".proj-dropdown-wrap"));
+      if (hasDropdown) {
+        btn.setAttribute("aria-haspopup", "true");
+        btn.setAttribute("aria-expanded", "false");
+      }
+
+      btn.addEventListener("click", function (e) {
         var target = btn.getAttribute("data-filter");
         applyFilter(target);
-        var item = btn.closest(".proj-cat-item");
         if (item && isMobileMenu()) {
-          var hasDropdown = !!item.querySelector(".proj-dropdown-wrap");
           var wasOpen = item.classList.contains("is-open");
-          document.querySelectorAll(".proj-cat-item.is-open").forEach(function (openItem) {
-            openItem.classList.remove("is-open");
-          });
+          closeAllDropdowns();
           if (hasDropdown && !wasOpen) {
             item.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        } else {
+          closeAllDropdowns();
+          // Release :focus-within on mouse click so desktop dropdown does not stay stuck open
+          if (e.detail > 0 && btn.blur) {
+            btn.blur();
           }
         }
       });
@@ -256,9 +246,7 @@
         if (activeBtn && parentBtn && activeBtn.getAttribute("data-filter") !== "all" && activeBtn.getAttribute("data-filter") !== parentBtn.getAttribute("data-filter")) {
           applyFilter("all");
         }
-        document.querySelectorAll(".proj-cat-item.is-open").forEach(function (openItem) {
-          openItem.classList.remove("is-open");
-        });
+        closeAllDropdowns();
         if (document.activeElement && document.activeElement.blur) {
           document.activeElement.blur();
         }
@@ -267,9 +255,16 @@
 
     document.addEventListener("click", function (e) {
       if (!e.target.closest || !e.target.closest(".proj-menu-bar")) {
-        document.querySelectorAll(".proj-cat-item.is-open").forEach(function (openItem) {
-          openItem.classList.remove("is-open");
-        });
+        closeAllDropdowns();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAllDropdowns();
+        if (document.activeElement && document.activeElement.closest && document.activeElement.closest(".proj-menu-bar") && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
       }
     });
   }
@@ -364,6 +359,19 @@
       }
     };
 
+    var setBackgroundInert = function (state) {
+      document.querySelectorAll("header.site-header, main, footer.site-footer").forEach(function (el) {
+        if ("inert" in el) {
+          el.inert = state;
+        }
+        if (state) {
+          el.setAttribute("aria-hidden", "true");
+        } else {
+          el.removeAttribute("aria-hidden");
+        }
+      });
+    };
+
     var openLightbox = function (img) {
       var list = getVisibleImages();
       var idx = list.indexOf(img);
@@ -371,12 +379,14 @@
       lastFocused = document.activeElement;
       showAt(idx, false);
       lightbox.classList.add("is-open");
+      setBackgroundInert(true);
       document.body.style.overflow = "hidden";
       lbClose.focus();
     };
 
     var closeLightbox = function () {
       lightbox.classList.remove("is-open");
+      setBackgroundInert(false);
       document.body.style.overflow = "";
       if (lastFocused && typeof lastFocused.focus === "function") {
         lastFocused.focus();

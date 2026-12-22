@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=14">
+  <link rel="stylesheet" href="css/styles.css?v=15">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -31,7 +31,7 @@
     <nav class="site-nav" aria-label="Main navigation">
       <a class="nav-brand" href="index.html">Valentin <span>LILLIÉ</span></a>
       <div class="nav-links" id="primary-nav">
-        <a class="nav-link active" href="engineering.html">Engineering &amp; Projects</a>
+        <a class="nav-link active" href="engineering.html" aria-current="page">Engineering &amp; Projects</a>
         <a class="nav-link" href="mobility.html">International Mobility</a>
         <a class="nav-link" href="sustainability.html">Sustainability</a>
         <a class="nav-link" href="career.html">Career</a>
@@ -255,6 +255,7 @@
           playsinline
           preload="metadata"
           poster="assets/video/0e0eb8af32845c9bf2114b96b6611c6b.jpg"
+          aria-label="Rubik's Cube mechanical solver demonstration video"
         >
           <source src="assets/video/ab96f104a7a527b538cda668b3b6822e.mp4" type="video/mp4">
           Your browser does not support HTML5 video.
@@ -333,7 +334,7 @@
 
           <ul class="clean-list">
             <li><strong>French Robotics Cup 2027 (In progress):</strong> Team leadership and full mechanical design of the main robot — T8 lead-screw elevator, pneumatic suction gripper, Venturi ejector, and solenoid valves.</li>
-            <li><strong>7Robot CDFR Project Management Web App:</strong> Custom internal organization tool for the 2026–2027 French Robotics Cup (Kanban board, deadlines, monthly calendar, per-member task tracking, and member/board preview modes — task titles blurred below for competition confidentiality).</li>
+            <li><strong>7Robot CDFR Project Management Web App:</strong> Custom internal organization tool I built for the club to coordinate the 2026–2027 French Robotics Cup (Kanban board, deadlines, monthly calendar, per-member task tracking, and member/board preview modes — task titles blurred below for competition confidentiality).</li>
             <li><strong>R2D2 × UNIVERSEH (Sept 2026 – Present):</strong> Coordination of a multi-year life-size autonomous speaking R2D2 robot funded by UNIVERSEH and Toulouse INP.</li>
           </ul>
 
@@ -358,7 +359,7 @@
           rel="noopener noreferrer"
           aria-label="7Robot Club Website"
         >
-          <img src="assets/media/75c66b3ec0baae6c6052f64a9cd4f3c2.png" alt="7Robot Club logo" loading="lazy" decoding="async" width="316" height="223">
+          <img src="assets/media/7robot/7robot-logo-2026-2027.svg" alt="7Robot Club logo" loading="lazy" decoding="async" width="320" height="200">
         </a>
       </div>
 
@@ -426,6 +427,7 @@
             playsinline
             preload="none"
             poster="assets/media/robot2027/robot2027-gripper-proto.jpg"
+            aria-label="2027 Main Robot lift and rotation bench test video"
           >
             <source src="assets/video/robot2027/robot2027-lift-rotate.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -440,6 +442,7 @@
             playsinline
             preload="none"
             poster="assets/media/robot2027/robot2027-cad-full.jpg"
+            aria-label="2027 Main Robot T8 elevator and hub rotation test video"
           >
             <source src="assets/video/robot2027/robot2027-elevator-rotation.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -458,7 +461,7 @@
           <figcaption>Pneumatic module CAD (pump, solenoid valve &amp; pressure sensor)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg" alt="3D-printed pneumatic module with 4.5V mini pump, solenoid valve, and pressure sensor" loading="lazy" decoding="async" width="918" height="2040">
+          <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg?v=2" alt="3D-printed pneumatic module with 4.5V mini pump, solenoid valve, and pressure sensor" loading="lazy" decoding="async" width="1428" height="918">
           <figcaption>Assembled 3D-printed pneumatic module (4.5V pump, solenoid valve &amp; pressure sensor)</figcaption>
         </figure>
       </div>
@@ -478,7 +481,7 @@
       <span class="section-label">French Robotics Cup 2026 · 7Robot · Sept 2025 – May 2026</span>
       <h2 class="card-title">“PAMI Ninja” — Autonomous Secondary Robot</h2>
       <p class="body-text">
-        As mechanical lead for our autonomous secondary robot (<em>Petit Actionneur Mobile Indépendant</em>), I designed the complete mechanical structure, the central rack-and-pinion linear elevator rail, and the dual vacuum suction gripper, working closely with the electronics and software teams to integrate our custom circular 7Robot PCB.
+        As mechanical lead for our autonomous secondary robot (<em>Petit Actionneur Mobile Indépendant</em>), I designed the complete mechanical structure, the central rack-and-pinion linear elevator rail, and the dual vacuum suction gripper, and wrote the <strong>RP2040</strong> match firmware — integrating our hardware with the custom circular 7Robot PCB designed by the club’s electronics team.
       </p>
 
       <div class="result-highlight">
@@ -504,6 +507,7 @@
             playsinline
             preload="none"
             poster="assets/media/ninja/ninja-final-front.jpg"
+            aria-label="PAMI Ninja autonomous navigation and vacuum pickup test video"
           >
             <source src="assets/video/ninja/ninja-autonomous-pickup.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -518,6 +522,7 @@
             playsinline
             preload="none"
             poster="assets/media/ninja/ninja-prototype.jpg"
+            aria-label="PAMI Ninja linear elevator rail bench test video"
           >
             <source src="assets/video/ninja/ninja-elevator-test.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
@@ -648,7 +653,7 @@
       </div>
 
       <figure class="media-figure tipe-gui-figure" style="margin-top: 20px;">
-        <video class="robot2027-video" controls playsinline preload="metadata">
+        <video class="robot2027-video" controls playsinline preload="metadata" aria-label="ESP32-C6 soft-mobility LED and FFT audio-reactive demonstration video">
           <source src="assets/video/led/led-mobility-fft.mp4#t=0.5" type="video/mp4">
           Your browser does not support HTML5 video.
         </video>
@@ -734,7 +739,7 @@
       </div>
 
       <figure class="media-figure tipe-gui-figure" style="margin-top: 20px;">
-        <video class="robot2027-video" controls playsinline preload="metadata">
+        <video class="robot2027-video" controls playsinline preload="metadata" aria-label="12V multi-zone LED spatial 3D wave demonstration video">
           <source src="assets/video/led/led-automotive-3d.mp4#t=0.5" type="video/mp4">
           Your browser does not support HTML5 video.
         </video>
@@ -1053,7 +1058,7 @@
       </div>
 
       <div class="project-actions">
-        <a class="btn btn-primary" href="assets/docs/n7/Rapport_POO_Cpp_Circuits.pdf" target="_blank" rel="noopener noreferrer">View Project Report PDF →</a>
+        <a class="btn btn-primary" href="assets/docs/n7/Rapport_POO_Cpp_Circuits.pdf" target="_blank" rel="noopener noreferrer">View Project Report PDF (FR) →</a>
       </div>
     </article>
 
@@ -1062,7 +1067,7 @@
       <span class="section-label">Semester S6 · ENSEEIHT 3EA (Connected Objects) · 2025 – 2026</span>
       <h2 class="card-title">Photoplethysmography (PPG) Heart-Rate Sensor Chain</h2>
       <p class="body-text">
-        In a team of four, we designed, routed, soldered, and experimentally validated a complete biomedical photoplethysmography (PPG) acquisition chain — the optical principle used in smartwatches to measure heart rate without an ECG.
+        In a team of four, we designed, routed, soldered, and experimentally validated a complete biomedical photoplethysmography (PPG) acquisition chain — the optical principle used in smartwatches to measure heart rate without an ECG. My contribution covered analog amplifier PCB layout and soldering, Arduino/oscilloscope bench integration, and MATLAB spectral signal processing.
       </p>
       <ul class="clean-list">
         <li><strong>Optical &amp; Analog Front-End:</strong> LED emitter and photodiode receiver, custom-routed analog amplification PCB (gain 4.73 / 13.5 dB, buffer and differential pair), and analog filtering validated against circuit simulations.</li>
@@ -1088,7 +1093,7 @@
           <figcaption>Keysight MSOX3014T — 8-bit digital logic capture (D0–D7)</figcaption>
         </figure>
         <figure class="media-figure">
-          <video controls playsinline preload="none" poster="assets/media/ppg/ppg-oscilloscope-digital.jpg">
+          <video controls playsinline preload="none" poster="assets/media/ppg/ppg-oscilloscope-digital.jpg" aria-label="Single-slope ADC live oscilloscope validation video">
             <source src="assets/video/ppg/ppg-adc-test.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
@@ -1223,14 +1228,14 @@
     <div class="footer-inner">
       <span>Valentin LILLIÉ — ENSEEIHT (3EA), Toulouse · <a class="inline-link" href="mailto:valentin.lillie@etu.toulouse-inp.fr">valentin.lillie@etu.toulouse-inp.fr</a></span>
       <div class="footer-links">
-        <a href="assets/cv/CV_Valentin_Lillie_FR.pdf?v=3" target="_blank" rel="noopener noreferrer">CV Français</a>
         <a href="assets/cv/CV_Valentin_Lillie_EN.pdf?v=3" target="_blank" rel="noopener noreferrer">CV English</a>
+        <a href="assets/cv/CV_Valentin_Lillie_FR.pdf?v=3" target="_blank" rel="noopener noreferrer">CV Français</a>
         <a href="https://github.com/valentinlillie" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/valentin-lillie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://www.strava.com/athletes/142114989" target="_blank" rel="noopener noreferrer">Strava</a>
       </div>
     </div>
   </footer>
-  <script src="js/main.js?v=7" defer></script>
+  <script src="js/main.js?v=8" defer></script>
 </body>
 </html>

@@ -6,6 +6,8 @@
   <title>Présentation Orale PPP — Valentin Lillié (ENSEEIHT 3EA · IATI – TSE)</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -18,7 +20,7 @@
       --border: #d7e4f2;
       --brand: #004aad;
       --brand-dark: #00357d;
-      --accent: #0ea5e9;
+      --accent: #0369a1;
       --accent-green: #0f766e;
       --ink: #111827;
       --ink-2: #475569;
@@ -38,6 +40,7 @@
       --brand: #1d63c6;
       --brand-dark: #0f3b7d;
       --accent: #38bdf8;
+      --accent-green: #2dd4bf;
       --ink: #f8fafc;
       --ink-2: #cbd5e1;
       --ink-muted: #94a3b8;
@@ -116,8 +119,7 @@
       font-family: var(--font-m);
       font-size: 13px;
       font-weight: 700;
-      color: var(--ink-muted);
-      opacity: 0.75;
+      color: var(--ink-2);
     }
 
     /* Decorative Minimalist Geometric Accents */
@@ -534,8 +536,16 @@
     }
 
     .p-node--branch {
+      appearance: none;
+      width: 100%;
+      font: inherit;
       padding: 36px 14px 14px;
       cursor: pointer;
+    }
+
+    .p-node--branch:focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
     }
 
     .p-node[data-plan="b"] { border-color: var(--accent); }
@@ -559,8 +569,8 @@
       justify-content: center;
     }
 
-    .p-node[data-plan="b"] .p-semicircle { background: var(--accent); }
-    .p-node[data-plan="c"] .p-semicircle { background: var(--accent-green); }
+    .p-node[data-plan="b"] .p-semicircle { background: #0369a1; color: #ffffff; }
+    .p-node[data-plan="c"] .p-semicircle { background: #0f766e; color: #ffffff; }
 
     .p-node-title {
       font-family: var(--font-h);
@@ -838,8 +848,19 @@
       font-size: 15.5px;
     }
 
+    .s8-contact a {
+      color: #ffffff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      transition: border-color 0.15s ease;
+    }
+
+    .s8-contact a:hover {
+      border-bottom-color: #ffffff;
+    }
+
     /* ======================================================================
-       TOOLBAR & SPEAKER NOTES (Hors diapositive)
+       TOOLBAR (Hors diapositive)
        ====================================================================== */
     .toolbar {
       position: fixed;
@@ -918,6 +939,33 @@
       text-align: center;
     }
 
+    @media (max-width: 720px) {
+      .deck-viewport {
+        inset: 0 0 88px 0;
+        padding: 8px;
+      }
+      .toolbar {
+        height: auto;
+        min-height: 50px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 8px 10px;
+        gap: 6px 8px;
+      }
+      .tb-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+      }
+      .tb-btn {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+      .tb-counter {
+        font-size: 12px;
+        min-width: 44px;
+      }
+    }
 
     /* ======================================================================
        EXPORT PDF 16:9 STRICT (8 pages propres)
@@ -928,6 +976,25 @@
     }
 
     @media print {
+      :root,
+      html[data-theme="dark"] {
+        --bg-viewport: #ffffff !important;
+        --bg-slide: #ffffff !important;
+        --bg-card: #ffffff !important;
+        --bg-soft: #f2f7fd !important;
+        --border: #d7e4f2 !important;
+        --brand: #004aad !important;
+        --brand-dark: #00357d !important;
+        --accent: #0369a1 !important;
+        --accent-green: #0f766e !important;
+        --ink: #111827 !important;
+        --ink-2: #475569 !important;
+        --ink-muted: #64748b !important;
+        --shadow: 0 12px 32px rgba(15, 35, 66, 0.1) !important;
+      }
+      html[data-theme="dark"] .proj-flow svg path[stroke="#004aad"] {
+        stroke: #004aad !important;
+      }
       html, body {
         width: 1280px !important;
         height: auto !important;
@@ -998,7 +1065,7 @@
           </div>
           <div class="s1-author">
             Valentin Lillié
-            <span>2A 3EA · Toulouse INP – ENSEEIHT</span>
+            <span>2A 3EA · Toulouse INP – ENSEEIHT · Janvier 2027</span>
           </div>
         </div>
         <div class="s1-avatar-wrap">
@@ -1081,7 +1148,7 @@
                   <img class="logo-fit" src="assets/media/7robot/7robot-logo-2026-2027.svg" alt="Nouveau logo du club étudiant 7Robot">
                 </div>
               </div>
-              <div class="p-caption">Président 7Robot<span>Club étudiant · 8<sup>e</sup>/108</span></div>
+              <div class="p-caption">Président 7Robot<span>Club étudiant · 8<sup>e</sup>/108 (CDFR 2026)</span></div>
             </div>
 
             <div class="p-medallion">
@@ -1114,7 +1181,7 @@
             <div class="p-medallion">
               <div class="p-ring">
                 <div class="p-photo">
-                  <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg" alt="Impression 3D et prototypage mécanique">
+                  <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg?v=2" alt="Impression 3D et prototypage mécanique">
                 </div>
               </div>
               <div class="p-caption">Impression 3D<span>Prototypage &amp; SolidWorks</span></div>
@@ -1128,8 +1195,10 @@
             <span class="stack-pill stack-pill--accent">VHDL</span>
             <span class="stack-pill">KiCad</span>
             <span class="stack-pill">SolidWorks</span>
-            <span class="stack-pill">MBTI : INTJ-T (Architecte)</span>
           </div>
+          <p style="margin: 10px 0 0; text-align: center; font-family: var(--font-m); font-size: 13px; color: var(--ink-2);">
+            Outil réflexif MBTI : <strong>INTJ-T (Architecte)</strong> — vision systémique, autonomie &amp; amélioration continue
+          </p>
 
           <span class="snum">03 / 08</span>
         </div>
@@ -1192,21 +1261,21 @@
             <!-- Step 4: PFE -->
             <div class="proj-col">
               <div class="proj-step-label">PFE · Print. 2028</div>
-              <div class="p-node p-node--branch" data-plan="a">
-                <div class="p-semicircle">A</div>
-                <div class="p-node-title">Robotique autonome</div>
-                <div class="p-node-sub">R&amp;D embarquée · Edge AI</div>
-              </div>
-              <div class="p-node p-node--branch" data-plan="b">
-                <div class="p-semicircle">B</div>
-                <div class="p-node-title">Systèmes critiques</div>
-                <div class="p-node-sub">FPGA · Inertiel · Monitoring</div>
-              </div>
-              <div class="p-node p-node--branch" data-plan="c">
-                <div class="p-semicircle">C</div>
-                <div class="p-node-title">PME / DeepTech</div>
-                <div class="p-node-sub">Produit hardware-to-software</div>
-              </div>
+              <button type="button" class="p-node p-node--branch" data-plan="a">
+                <span class="p-semicircle">A</span>
+                <span class="p-node-title" style="display:block;">Robotique autonome</span>
+                <span class="p-node-sub" style="display:block;">R&amp;D embarquée · Edge AI</span>
+              </button>
+              <button type="button" class="p-node p-node--branch" data-plan="b">
+                <span class="p-semicircle">B</span>
+                <span class="p-node-title" style="display:block;">Systèmes critiques</span>
+                <span class="p-node-sub" style="display:block;">FPGA · Inertiel · Monitoring</span>
+              </button>
+              <button type="button" class="p-node p-node--branch" data-plan="c">
+                <span class="p-semicircle">C</span>
+                <span class="p-node-title" style="display:block;">PME / DeepTech</span>
+                <span class="p-node-sub" style="display:block;">Produit hardware-to-software</span>
+              </button>
             </div>
 
             <!-- Parallel 3 -> 3 -->
@@ -1219,21 +1288,21 @@
             <!-- Step 5: 1er poste -->
             <div class="proj-col">
               <div class="proj-step-label">1er poste · 2028+</div>
-              <div class="p-node p-node--branch" data-plan="a">
-                <div class="p-semicircle">A</div>
-                <div class="p-node-title">Ingénieur R&amp;D robotique</div>
-                <div class="p-node-sub">Naïo · Exotec · Shark · LAAS</div>
-              </div>
-              <div class="p-node p-node--branch" data-plan="b">
-                <div class="p-semicircle">B</div>
-                <div class="p-node-title">Ingénieur embarqué critique</div>
-                <div class="p-node-sub">Safran Electronics &amp; Defense</div>
-              </div>
-              <div class="p-node p-node--branch" data-plan="c">
-                <div class="p-semicircle">C</div>
-                <div class="p-node-title">Ingénieur produit H/S</div>
-                <div class="p-node-sub">IoT · Sport-Tech · Scandinavie</div>
-              </div>
+              <button type="button" class="p-node p-node--branch" data-plan="a">
+                <span class="p-semicircle">A</span>
+                <span class="p-node-title" style="display:block;">Ingénieur R&amp;D robotique</span>
+                <span class="p-node-sub" style="display:block;">Naïo · Exotec · Shark · LAAS</span>
+              </button>
+              <button type="button" class="p-node p-node--branch" data-plan="b">
+                <span class="p-semicircle">B</span>
+                <span class="p-node-title" style="display:block;">Ingénieur embarqué critique</span>
+                <span class="p-node-sub" style="display:block;">Safran (E&amp;P · E&amp;D)</span>
+              </button>
+              <button type="button" class="p-node p-node--branch" data-plan="c">
+                <span class="p-semicircle">C</span>
+                <span class="p-node-title" style="display:block;">Ingénieur produit H/S</span>
+                <span class="p-node-sub" style="display:block;">IoT · Sport-Tech · Scandinavie</span>
+              </button>
             </div>
           </div>
 
@@ -1255,7 +1324,7 @@
             <article class="m-card">
               <div class="m-pill">Chef dépt. robotique<br>LAAS-CNRS</div>
               <div class="m-name">Olivier Stasse</div>
-              <div class="m-desc">IA en simulation vs commande classique<br><span style="font-size:14px;color:var(--ink-muted);">Visite de 7Robot au LAAS (10/12/2026)</span></div>
+              <div class="m-desc">IA en simulation vs commande classique : quadrupède adaptatif face aux imprévus<br><span style="font-size:14px;color:var(--ink-2);">Visite de 7Robot au LAAS (10/12/2026)</span></div>
               <span class="m-plan">Confirme le Plan A</span>
             </article>
 
@@ -1424,9 +1493,9 @@
               <h2 class="s8-merci">MERCI</h2>
               <p class="s8-sub">Pour votre attention</p>
               <div class="s8-contact">
-                <div>valentin.lillie@etu.toulouse-inp.fr</div>
-                <div>valentinlillie.github.io/port-folio</div>
-                <div>linkedin.com/in/valentin-lillie · github.com/valentinlillie</div>
+                <div><a href="mailto:valentin.lillie@etu.toulouse-inp.fr">valentin.lillie@etu.toulouse-inp.fr</a></div>
+                <div><a href="https://valentinlillie.github.io/port-folio/" target="_blank" rel="noopener noreferrer">valentinlillie.github.io/port-folio</a></div>
+                <div><a href="https://www.linkedin.com/in/valentin-lillie/" target="_blank" rel="noopener noreferrer">linkedin.com/in/valentin-lillie</a> · <a href="https://github.com/valentinlillie" target="_blank" rel="noopener noreferrer">github.com/valentinlillie</a></div>
               </div>
             </div>
           </div>
@@ -1450,7 +1519,7 @@
     <div class="tb-group">
       <button type="button" class="tb-btn" id="btnTheme" title="Basculer thème clair / sombre">Thème</button>
       <button type="button" class="tb-btn" id="btnFullscreen" title="Plein écran (F)">Plein écran (F)</button>
-      <a class="tb-btn tb-btn--primary" href="assets/ppp/Presentation_PPP_Valentin_Lillie.pdf" download="Presentation_PPP_Valentin_Lillie.pdf" title="Télécharger le PDF 16:9 (8 pages)">Télécharger PDF</a>
+      <a class="tb-btn tb-btn--primary" href="assets/ppp/Presentation_PPP_Valentin_Lillie.pdf?v=2" download="Presentation_PPP_Valentin_Lillie.pdf" title="Télécharger le PDF 16:9 (8 pages)">Télécharger PDF</a>
     </div>
   </nav>
 
@@ -1466,11 +1535,14 @@
       var counter = document.getElementById("slideCounter");
       var progressFill = document.getElementById("progressFill");
 
+      var toolbar = document.querySelector(".toolbar");
+
       function scaleDeck() {
-        var vw = window.innerWidth - 24;
-        var vh = window.innerHeight - 74;
+        var tbH = toolbar ? toolbar.offsetHeight : 50;
+        var vw = window.innerWidth - 20;
+        var vh = window.innerHeight - tbH - 20;
         var scale = Math.min(vw / 1280, vh / 720, 1.35);
-        stage.style.transform = "scale(" + Math.max(scale, 0.25) + ")";
+        stage.style.transform = "scale(" + Math.max(scale, 0.22) + ")";
       }
 
       function showSlide(idx) {
@@ -1486,8 +1558,10 @@
       }
 
       var backBtn = document.getElementById("btnBackPpp");
-      if (backBtn && document.referrer && /\/ppp\.html(?:[?#]|$)/i.test(document.referrer) && !/\/fr\/ppp\.html/i.test(document.referrer)) {
+      var urlLang = new URLSearchParams(window.location.search).get("lang");
+      if (backBtn && (urlLang === "en" || (!urlLang && document.referrer && /\/ppp\.html(?:[?#]|$)/i.test(document.referrer) && !/\/fr\/ppp\.html/i.test(document.referrer)))) {
         backBtn.setAttribute("href", "ppp.html");
+        backBtn.textContent = "← Back to PPP";
       }
 
       document.getElementById("btnPrev").addEventListener("click", function () { showSlide(current - 1); });

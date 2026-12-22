@@ -360,77 +360,6 @@ body.is-leaving .page-container {
   scroll-margin-top: 92px;
 }
 
-.toc-card {
-  padding: 24px 28px;
-  margin-bottom: 36px;
-}
-
-.toc-heading {
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink-muted);
-  margin: 0 0 16px;
-}
-
-.toc-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-.toc-group {
-  background-color: var(--bg-page);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-media);
-  padding: 16px 18px;
-}
-
-.toc-group-title {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--accent-blue);
-  margin: 0 0 10px;
-}
-
-.toc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.toc-list a {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--ink-primary);
-  text-decoration: none;
-  padding: 4px 6px;
-  margin: 0 -6px;
-  border-radius: 6px;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.toc-list a::before {
-  content: "→";
-  color: var(--accent-blue);
-  font-size: 13px;
-  flex-shrink: 0;
-}
-
-.toc-list a:hover {
-  background-color: var(--accent-soft);
-  color: var(--accent-blue);
-}
-
 .category-divider {
   display: flex;
   align-items: center;
@@ -878,18 +807,6 @@ html:not(.js-anim) .signal-wave {
   gap: 12px;
 }
 
-
-.linkedin-pill:hover {
-  background-color: var(--accent-blue-dark);
-  transform: translateY(-1px);
-}
-
-.linkedin-pill img {
-  width: 20px;
-  height: 20px;
-  filter: brightness(0) invert(1);
-}
-
 .hero-profile {
   display: flex;
   flex-direction: column;
@@ -1094,21 +1011,12 @@ html:not(.js-anim) .signal-wave {
   gap: 8px;
 }
 
-.hero-actions--compact .btn,
-.hero-actions--compact .linkedin-pill {
+.hero-actions--compact .btn {
   padding: 8px 13px;
   font-size: 14px;
 }
 
-/* Filter Bar (Engineering Page) */
-.filter-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
+/* Filter Button Base (Engineering Page) */
 .filter-btn {
   appearance: none;
   border: 1.5px solid var(--border-light);
@@ -2008,7 +1916,6 @@ html.js-anim .reveal {
   transition:
     opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 html.js-anim .reveal--scale {
@@ -2028,17 +1935,11 @@ html.js-anim .reveal.is-visible {
   transform: scale(0.98);
 }
 
-.tech-tag {
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+.cv-link-card--full {
+  grid-column: 1 / -1;
 }
 
 @media (hover: hover) {
-  .tech-tag:hover {
-    border-color: var(--accent-blue);
-    color: var(--accent-blue);
-    transform: translateY(-1px);
-  }
-
   .cv-link-card:hover .cv-link-arrow {
     transform: translateX(4px);
   }
@@ -2199,12 +2100,6 @@ html.js-anim .reveal.is-visible {
   border-radius: 50%;
   background-color: #d97706;
   display: inline-block;
-}
-
-.status-badge--ongoing {
-  background-color: var(--accent-soft);
-  color: var(--accent-blue);
-  border: 1px solid var(--border-light);
 }
 
 .project-subtitle {
@@ -2520,6 +2415,16 @@ html.js-anim .reveal.is-visible {
    Responsive Adaptations (Tablet <= 1024px, Mobile/Drawer <= 900px)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
+  .site-nav {
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .nav-link {
+    font-size: 13.8px;
+    padding: 6px 8px;
+  }
+
   .metrics-strip {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2636,8 +2541,7 @@ html.js-anim .reveal.is-visible {
   .ppg-plots-grid,
   .sust-coupe-grid,
   .n7-gallery-3,
-  .n7-gallery-2,
-  .toc-grid {
+  .n7-gallery-2 {
     grid-template-columns: 1fr;
   }
 
