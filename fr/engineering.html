@@ -56,10 +56,10 @@
 
     <!-- Filtres par catégorie -->
     <div class="filter-bar" role="group" aria-label="Filtrer les projets par catégorie">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous les projets (12)</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous les projets (13)</button>
       <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">Club 7Robot (3)</button>
       <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Stage &amp; Perso (2)</button>
-      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">Projets ENSEEIHT (7)</button>
+      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">Projets ENSEEIHT (8)</button>
     </div>
 
     <!-- Sommaire / Accès rapide -->
@@ -87,7 +87,8 @@
           <h2 class="toc-group-title">Projets d’école (ENSEEIHT)</h2>
           <ul class="toc-list">
             <li><a href="#pll-4046">S7 — Boucle à Verrouillage de Phase (PLL 4046 — 300 kHz)</a></li>
-            <li><a href="#fpga-vhdl-freqmetre">S7 — Conception FPGA en VHDL &amp; BE Fréquencemètre (En cours)</a></li>
+            <li><a href="#be-freqmetre-fpga">S7 — BE Fréquencemètre Numérique sur FPGA (VHDL · En cours)</a></li>
+            <li><a href="#tp-vhdl-fpga">S7 — TP Conception Numérique en VHDL (TP 1 à 4)</a></li>
             <li><a href="#pic-microcontroleur">S7 — Systèmes Embarqués PIC18F45K22 (En cours)</a></li>
             <li><a href="#cpp-poo-simulation-circuits">S7 — Simulateur de Circuits Électroniques en C++ (POO)</a></li>
             <li><a href="#latex-overleaf-prism">Rédaction Scientifique &amp; Rapports en LaTeX (Overleaf &amp; Prism)</a></li>
@@ -518,32 +519,59 @@
       </div>
     </article>
 
-    <!-- 2. Conception FPGA en VHDL & BE Fréquencemètre -->
-    <article id="fpga-vhdl-freqmetre" class="card project-anchor" data-category="school">
+    <!-- 2a. BE Fréquencemètre Numérique sur FPGA (VHDL) -->
+    <article id="be-freqmetre-fpga" class="card project-anchor" data-category="school">
       <div class="project-meta-row">
-        <span class="section-label">Semestre S7 · ENSEEIHT 3EA · 2026</span>
-        <span class="status-badge status-badge--progress">En cours · TP 1–4 validés</span>
+        <span class="section-label">Semestre S7 · ENSEEIHT 3EA · Bureau d’Études VHDL · 2026</span>
+        <span class="status-badge status-badge--progress">En cours · Quasi finalisé</span>
       </div>
-      <h2 class="card-title">Conception FPGA en VHDL &amp; BE Fréquencemètre</h2>
-      <p class="project-subtitle">Électronique numérique • Vivado • Carte Digilent Nexys A7 (Artix-7)</p>
+      <h2 class="card-title">BE Fréquencemètre Numérique sur FPGA Artix-7 (VHDL)</h2>
+      <p class="project-subtitle">Traitement numérique sur FPGA • Vivado • Carte Digilent Nexys A7 (Artix-7)</p>
       <p class="body-text">
-        Série de 4 TP fondamentaux sur <strong>FPGA Artix-7</strong> suivie d’un Bureau d’Études dédié à la conception d’un fréquencemètre numérique complet avec acquisition <strong>XADC</strong> et filtrage numérique embarqué.
+        Bureau d’Études dédié à la conception d’un fréquencemètre numérique temps réel complet sur <strong>FPGA Artix-7 (Digilent Nexys A7)</strong>, de l’acquisition analogique via l’IP <strong>XADC</strong> jusqu’au filtrage numérique embarqué, au seuillage et au comptage de fréquence.
       </p>
       <ul class="clean-list">
-        <li><strong>TP 1 à 4 validés sous Vivado :</strong> module d’affichage 7 segments multiplexé à 1 kHz (décodeur BCD, générateur AN, temporisation 1 ms), filtre anti-rebonds (FSM 3 process + compteur 2 ms), multiplieur câblé 8 bits (FSM 1 process) et mémoire RAM simple port générique (<code>GENERIC</code> / <code>numeric_std</code>).</li>
-        <li><strong>BE Fréquencemètre (en cours, quasi finalisé) :</strong> chaîne d’acquisition analogique via l’IP XADC (<code>xadc_wiz_0</code>), implémentation et simulation du filtre numérique passe-haut (<code>filter_hp.vhd</code>), dérivateur (<code>derivative.vhd</code>), détection par seuillage (<code>threshold.vhd</code>) et pilotage DAC.</li>
-        <li>Finalisation du bloc de comptage fréquencemètre (<code>compteur_freqmetre.vhd</code>) et intégration structurelle top-level (<code>top_2.vhd</code>) avec validation par test-benches comportementaux.</li>
+        <li><strong>Acquisition analogique &amp; filtrage numérique (Terminé) :</strong> Interfaçage de l’IP Xilinx XADC (<code>xadc_wiz_0</code>), implémentation et simulation du filtre numérique passe-haut (<code>filter_hp.vhd</code>), du dérivateur (<code>derivative.vhd</code>), de la détection par seuillage (<code>threshold.vhd</code>) et du pilotage DAC.</li>
+        <li><strong>Comptage &amp; intégration top-level (En cours de finalisation) :</strong> Finalisation du bloc de comptage fréquencemètre (<code>compteur_freqmetre.vhd</code>) et de l’intégration structurelle (<code>top_2.vhd</code>) avec validation par test-benches comportementaux sous Vivado.</li>
       </ul>
 
-      <div class="n7-gallery-2">
-        <figure class="media-figure">
-          <img src="../assets/images/n7/vhdl_affichage_multiplexe.png" alt="Schéma d’architecture VHDL de l’affichage 7 segments multiplexé à 1 kHz" loading="lazy" decoding="async" width="515" height="337">
-          <figcaption>TP 1 — Architecture d’affichage 7 segments multiplexé à 1 kHz</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="../assets/images/n7/vhdl_fsm_multiplieur.png" alt="Diagramme de machine d’états (FSM) du multiplieur câblé 8 bits en VHDL" loading="lazy" decoding="async" width="553" height="688">
-          <figcaption>TP 3 — Machine d’états (FSM) du multiplieur câblé 8 bits</figcaption>
-        </figure>
+      <div class="pic-arch-card" role="img" aria-label="Chaîne VHDL du BE Fréquencemètre sur FPGA Artix-7 : XADC vers filter_hp.vhd, derivative.vhd, threshold.vhd, compteur_freqmetre.vhd et top_2.vhd">
+        <svg class="pic-arch-svg" viewBox="0 0 920 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="vhdlArrowFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004aad"/>
+            </marker>
+          </defs>
+          <text x="12" y="19" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">CHAÎNE VHDL DU BE FRÉQUENCEMÈTRE — ARTIX-7 (TOP_2.VHD)</text>
+
+          <rect x="12" y="32" width="152" height="68" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="88" y="58" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Entrée XADC</text>
+          <text x="88" y="79" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">xadc_wiz_0</text>
+
+          <line x1="164" y1="66" x2="188" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+
+          <rect x="192" y="32" width="160" height="68" rx="10" fill="#004aad"/>
+          <text x="272" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Filtre Passe-Haut</text>
+          <text x="272" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">filter_hp.vhd</text>
+
+          <line x1="352" y1="66" x2="376" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+
+          <rect x="380" y="32" width="160" height="68" rx="10" fill="#004aad"/>
+          <text x="460" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Dérivateur</text>
+          <text x="460" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">derivative.vhd</text>
+
+          <line x1="540" y1="66" x2="564" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+
+          <rect x="568" y="32" width="156" height="68" rx="10" fill="#004aad"/>
+          <text x="646" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Seuillage</text>
+          <text x="646" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">threshold.vhd</text>
+
+          <line x1="724" y1="66" x2="748" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+
+          <rect x="752" y="32" width="156" height="68" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="830" y="58" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Fréquencemètre</text>
+          <text x="830" y="79" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.5">compteur + DAC</text>
+        </svg>
       </div>
 
       <div class="tech-tags">
@@ -552,12 +580,57 @@
         <span class="tech-tag">Vivado</span>
         <span class="tech-tag">Nexys A7</span>
         <span class="tech-tag">Filtrage Numérique</span>
-        <span class="tech-tag">FSM</span>
         <span class="tech-tag">XADC</span>
+        <span class="tech-tag">Test-benches</span>
+      </div>
+    </article>
+
+    <!-- 2b. TP Conception Numérique en VHDL (TP 1 à 4) -->
+    <article id="tp-vhdl-fpga" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semestre S7 · ENSEEIHT 3EA · Travaux Pratiques VHDL · 2026</span>
+        <span class="status-badge status-badge--done">Terminé (TP 1–4 validés)</span>
+      </div>
+      <h2 class="card-title">TP Conception Numérique en VHDL sur FPGA Artix-7 (TP 1 à 4)</h2>
+      <p class="project-subtitle">Logique synchrone • Machines d’états (FSM) &amp; Mémoire générique • Vivado / Nexys A7</p>
+      <p class="body-text">
+        Série de 4 TP fondamentaux de conception numérique synchrone codés, simulés, synthétisés et validés sur carte <strong>Digilent Nexys A7 (Artix-7)</strong> en amont du Bureau d’Études Fréquencemètre.
+      </p>
+      <ul class="clean-list">
+        <li><strong>TP 1 — Affichage 7 segments multiplexé :</strong> Contrôleur multiplexé à 1 kHz (décodeur BCD vers 7 segments, générateur d’anodes <code>AN</code> et temporisation 1 ms).</li>
+        <li><strong>TP 2 — Filtre anti-rebonds matériel :</strong> Machine d’états (FSM 3 process) couplée à un compteur 2 ms pour filtrer les rebonds des boutons-poussoirs.</li>
+        <li><strong>TP 3 — Multiplieur câblé 8 bits :</strong> Architecture séquentielle décalage-addition implémentée sous forme de FSM 1 process en VHDL.</li>
+        <li><strong>TP 4 — Mémoire RAM simple port générique :</strong> Bloc mémoire synchrone paramétrable via <code>GENERIC</code> et la bibliothèque standard <code>ieee.numeric_std</code>.</li>
+      </ul>
+
+      <div class="pic-arch-card" role="img" aria-label="Synthèse des 4 TP VHDL validés : affichage 7 segments, anti-rebonds FSM, multiplieur 8 bits FSM et RAM générique">
+        <svg class="pic-arch-svg" viewBox="0 0 920 112" xmlns="http://www.w3.org/2000/svg">
+          <text x="12" y="19" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">MODULES VHDL VALIDÉS SUR CARTE — NEXYS A7 (ARTIX-7)</text>
+
+          <rect x="12" y="30" width="210" height="66" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="117" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">TP 1 · Affichage 7-seg</text>
+          <text x="117" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">Multiplexage 1 kHz · BCD</text>
+
+          <rect x="240" y="30" width="210" height="66" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="345" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">TP 2 · Anti-rebonds</text>
+          <text x="345" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">FSM 3 process · Timer 2 ms</text>
+
+          <rect x="468" y="30" width="210" height="66" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="573" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">TP 3 · Multiplieur 8 bits</text>
+          <text x="573" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">FSM 1 process · Décalage</text>
+
+          <rect x="696" y="30" width="212" height="66" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="802" y="55" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">TP 4 · RAM Générique</text>
+          <text x="802" y="76" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="10.5">GENERIC · numeric_std</text>
+        </svg>
       </div>
 
-      <div class="project-actions">
-        <a class="btn btn-primary" href="../assets/docs/n7/Sujet_TP_VHDL_ENSEEIHT.pdf" target="_blank" rel="noopener noreferrer">Consulter le sujet PDF →</a>
+      <div class="tech-tags">
+        <span class="tech-tag">VHDL</span>
+        <span class="tech-tag">FSM (1 &amp; 3 process)</span>
+        <span class="tech-tag">FPGA Artix-7</span>
+        <span class="tech-tag">Vivado</span>
+        <span class="tech-tag">numeric_std</span>
       </div>
     </article>
 

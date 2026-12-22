@@ -56,10 +56,10 @@
 
     <!-- Category Filter Bar -->
     <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (12)</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (13)</button>
       <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">7Robot Club (3)</button>
       <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Internship &amp; Personal (2)</button>
-      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (7)</button>
+      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (8)</button>
     </div>
 
     <!-- Quick Navigation / Table of Contents -->
@@ -87,7 +87,8 @@
           <h2 class="toc-group-title">School Projects (ENSEEIHT)</h2>
           <ul class="toc-list">
             <li><a href="#pll-4046">S7 — Phase-Locked Loop (PLL 4046 — 300 kHz)</a></li>
-            <li><a href="#fpga-vhdl-freqmetre">S7 — FPGA Design in VHDL &amp; Frequency Meter (In Progress)</a></li>
+            <li><a href="#be-freqmetre-fpga">S7 — FPGA Digital Frequency Meter Project (VHDL · In Progress)</a></li>
+            <li><a href="#tp-vhdl-fpga">S7 — FPGA Digital Design Labs in VHDL (Labs 1–4)</a></li>
             <li><a href="#pic-microcontroleur">S7 — PIC18F45K22 Embedded Systems (In Progress)</a></li>
             <li><a href="#cpp-poo-simulation-circuits">S7 — C++ OOP Electronic Circuit Simulator</a></li>
             <li><a href="#latex-overleaf-prism">Technical Documentation in LaTeX (Overleaf &amp; Prism)</a></li>
@@ -518,32 +519,59 @@
       </div>
     </article>
 
-    <!-- 2. FPGA VHDL & Digital Frequency Meter -->
-    <article id="fpga-vhdl-freqmetre" class="card project-anchor" data-category="school">
+    <!-- 2a. BE Digital Frequency Meter on FPGA (VHDL) -->
+    <article id="be-freqmetre-fpga" class="card project-anchor" data-category="school">
       <div class="project-meta-row">
-        <span class="section-label">Semester S7 · ENSEEIHT 3EA · 2026</span>
-        <span class="status-badge status-badge--progress">In Progress · Labs 1–4 Done</span>
+        <span class="section-label">Semester S7 · ENSEEIHT 3EA · VHDL Design Project (BE) · 2026</span>
+        <span class="status-badge status-badge--progress">In Progress · Nearly Complete</span>
       </div>
-      <h2 class="card-title">FPGA Design in VHDL &amp; Digital Frequency Meter Project</h2>
-      <p class="project-subtitle">Digital Electronics • Vivado • Digilent Nexys A7 (Artix-7)</p>
+      <h2 class="card-title">Digital Frequency Meter on Artix-7 FPGA (VHDL Design Project)</h2>
+      <p class="project-subtitle">FPGA Signal Processing • Vivado • Digilent Nexys A7 (Artix-7)</p>
       <p class="body-text">
-        Series of 4 core VHDL labs on an <strong>Artix-7 FPGA</strong> followed by a design project building a complete digital frequency meter with <strong>XADC</strong> acquisition and embedded digital filtering.
+        Hardware design project (<em>Bureau d’Études</em>) building a complete real-time digital frequency meter on a <strong>Digilent Nexys A7 (Artix-7)</strong> FPGA, from analog signal acquisition via <strong>XADC</strong> through embedded digital filtering and thresholding to frequency counting.
       </p>
       <ul class="clean-list">
-        <li><strong>Completed Labs 1–4 in Vivado:</strong> 1 kHz multiplexed 7-segment display controller, debouncing filter (3-process FSM + 2 ms timer), 8-bit hardware multiplier (1-process FSM), and generic single-port RAM (<code>GENERIC</code> / <code>numeric_std</code>).</li>
-        <li><strong>Frequency Meter Project (nearly complete):</strong> Analog signal acquisition via Xilinx XADC IP (<code>xadc_wiz_0</code>), digital high-pass filter (<code>filter_hp.vhd</code>), differentiator (<code>derivative.vhd</code>), thresholding (<code>threshold.vhd</code>), and DAC interface.</li>
-        <li>Finalizing the frequency counter module (<code>compteur_freqmetre.vhd</code>) and top-level structural integration (<code>top_2.vhd</code>) with behavioral testbench verification.</li>
+        <li><strong>Analog Acquisition &amp; Digital Filtering (Completed):</strong> Interfaced the Xilinx XADC IP (<code>xadc_wiz_0</code>) and implemented and simulated the digital high-pass filter (<code>filter_hp.vhd</code>), differentiator (<code>derivative.vhd</code>), threshold detector (<code>threshold.vhd</code>), and DAC readout interface.</li>
+        <li><strong>Frequency Counter &amp; Top-Level Integration (Finalizing):</strong> Completing the frequency counter block (<code>compteur_freqmetre.vhd</code>) and structural top-level integration (<code>top_2.vhd</code>) with behavioral testbench verification in Vivado.</li>
       </ul>
 
-      <div class="n7-gallery-2">
-        <figure class="media-figure">
-          <img src="assets/images/n7/vhdl_affichage_multiplexe.png" alt="VHDL 1 kHz multiplexed 7-segment display architecture schematic" loading="lazy" decoding="async" width="515" height="337">
-          <figcaption>Lab 1 — 1 kHz multiplexed 7-segment display architecture</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="assets/images/n7/vhdl_fsm_multiplieur.png" alt="VHDL 8-bit hardware multiplier finite state machine diagram" loading="lazy" decoding="async" width="553" height="688">
-          <figcaption>Lab 3 — 8-bit hardware multiplier finite state machine (FSM)</figcaption>
-        </figure>
+      <div class="pic-arch-card" role="img" aria-label="FPGA Digital Frequency Meter VHDL pipeline: XADC to filter_hp.vhd, derivative.vhd, threshold.vhd, compteur_freqmetre.vhd, and top_2.vhd">
+        <svg class="pic-arch-svg" viewBox="0 0 920 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="vhdlArrowEn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004aad"/>
+            </marker>
+          </defs>
+          <text x="12" y="19" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">VHDL FREQUENCY METER PIPELINE — ARTIX-7 (TOP_2.VHD)</text>
+
+          <rect x="12" y="32" width="152" height="68" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="88" y="58" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">XADC Input</text>
+          <text x="88" y="79" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">xadc_wiz_0</text>
+
+          <line x1="164" y1="66" x2="188" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowEn)"/>
+
+          <rect x="192" y="32" width="160" height="68" rx="10" fill="#004aad"/>
+          <text x="272" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">High-Pass Filter</text>
+          <text x="272" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">filter_hp.vhd</text>
+
+          <line x1="352" y1="66" x2="376" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowEn)"/>
+
+          <rect x="380" y="32" width="160" height="68" rx="10" fill="#004aad"/>
+          <text x="460" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Differentiator</text>
+          <text x="460" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">derivative.vhd</text>
+
+          <line x1="540" y1="66" x2="564" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowEn)"/>
+
+          <rect x="568" y="32" width="156" height="68" rx="10" fill="#004aad"/>
+          <text x="646" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Thresholding</text>
+          <text x="646" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">threshold.vhd</text>
+
+          <line x1="724" y1="66" x2="748" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowEn)"/>
+
+          <rect x="752" y="32" width="156" height="68" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="830" y="58" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Freq. Counter</text>
+          <text x="830" y="79" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.5">compteur + DAC</text>
+        </svg>
       </div>
 
       <div class="tech-tags">
@@ -552,12 +580,57 @@
         <span class="tech-tag">Vivado</span>
         <span class="tech-tag">Nexys A7</span>
         <span class="tech-tag">Digital Filtering</span>
-        <span class="tech-tag">FSM</span>
         <span class="tech-tag">XADC</span>
+        <span class="tech-tag">Testbenches</span>
+      </div>
+    </article>
+
+    <!-- 2b. Core VHDL Labs (Labs 1–4) -->
+    <article id="tp-vhdl-fpga" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semester S7 · ENSEEIHT 3EA · Digital Electronics Labs · 2026</span>
+        <span class="status-badge status-badge--done">Completed (Labs 1–4)</span>
+      </div>
+      <h2 class="card-title">FPGA Digital Design Labs in VHDL (Labs 1 to 4)</h2>
+      <p class="project-subtitle">Synchronous Digital Design • FSMs &amp; Generic Memory • Vivado / Nexys A7</p>
+      <p class="body-text">
+        Series of 4 foundational VHDL labs designed, simulated, synthesized, and validated on a <strong>Digilent Nexys A7 (Artix-7)</strong> FPGA prior to the frequency meter design project.
+      </p>
+      <ul class="clean-list">
+        <li><strong>Lab 1 — Multiplexed 7-Segment Display:</strong> 1 kHz multiplexed controller with BCD-to-7-segment decoder, anode selector (<code>AN</code>), and 1 ms clock divider.</li>
+        <li><strong>Lab 2 — Hardware Debouncing Filter:</strong> 3-process finite state machine (FSM) paired with a 2 ms timer to filter mechanical push-button bounce.</li>
+        <li><strong>Lab 3 — 8-Bit Hardware Multiplier:</strong> Shift-and-add sequential multiplier implemented as a 1-process FSM in VHDL.</li>
+        <li><strong>Lab 4 — Generic Single-Port RAM:</strong> Parameterizable synchronous RAM block written with <code>GENERIC</code> parameters and <code>ieee.numeric_std</code>.</li>
+      </ul>
+
+      <div class="pic-arch-card" role="img" aria-label="Overview of the 4 completed VHDL labs: 7-segment display, debouncing FSM, 8-bit multiplier FSM, and generic RAM">
+        <svg class="pic-arch-svg" viewBox="0 0 920 112" xmlns="http://www.w3.org/2000/svg">
+          <text x="12" y="19" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">VALIDATED VHDL MODULES — NEXYS A7 (ARTIX-7)</text>
+
+          <rect x="12" y="30" width="210" height="66" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="117" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Lab 1 · 7-Seg Display</text>
+          <text x="117" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">1 kHz Multiplex · BCD · AN</text>
+
+          <rect x="240" y="30" width="210" height="66" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="345" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Lab 2 · Debouncer</text>
+          <text x="345" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">3-Process FSM · 2 ms Timer</text>
+
+          <rect x="468" y="30" width="210" height="66" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="573" y="55" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Lab 3 · 8-Bit Multiplier</text>
+          <text x="573" y="76" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">1-Process FSM · Shift/Add</text>
+
+          <rect x="696" y="30" width="212" height="66" rx="10" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.6"/>
+          <text x="802" y="55" text-anchor="middle" fill="#0f766e" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Lab 4 · Generic RAM</text>
+          <text x="802" y="76" text-anchor="middle" fill="#115e59" font-family="JetBrains Mono, monospace" font-size="10.5">GENERIC · numeric_std</text>
+        </svg>
       </div>
 
-      <div class="project-actions">
-        <a class="btn btn-primary" href="assets/docs/n7/Sujet_TP_VHDL_ENSEEIHT.pdf" target="_blank" rel="noopener noreferrer">View Lab Subject PDF →</a>
+      <div class="tech-tags">
+        <span class="tech-tag">VHDL</span>
+        <span class="tech-tag">FSM (1 &amp; 3 Processes)</span>
+        <span class="tech-tag">FPGA Artix-7</span>
+        <span class="tech-tag">Vivado</span>
+        <span class="tech-tag">numeric_std</span>
       </div>
     </article>
 
