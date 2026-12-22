@@ -4,23 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering &amp; Projects — Valentin Lillié</title>
-  <meta name="description" content="Engineering projects by Valentin Lillié (ENSEEIHT 3EA, 7Robot): French Robotics Cup robots, LAERO/CNRS MicroMegas KiCad PCB, Rubik’s Cube solver, and PPG sensor.">
+  <meta name="description" content="Engineering projects by Valentin Lillié (ENSEEIHT 3EA): LAERO/CNRS KiCad PCB, 7Robot robotics, ESP32-C6 BLE/FFT LEDs, Artix-7 FPGA VHDL, PLL 4046, PIC18, C++ OOP &amp; PPG.">
   <link rel="canonical" href="https://valentinlillie.github.io/port-folio/engineering.html">
   <link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/engineering.html">
   <link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/engineering.html">
+  <link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/engineering.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Engineering &amp; Projects — Valentin Lillié">
-  <meta property="og:description" content="Engineering projects by Valentin Lillié (ENSEEIHT 3EA, 7Robot): French Robotics Cup robots, LAERO/CNRS MicroMegas KiCad PCB, Rubik’s Cube solver, and PPG sensor.">
+  <meta property="og:description" content="Engineering projects by Valentin Lillié (ENSEEIHT 3EA): LAERO/CNRS KiCad PCB, 7Robot robotics, ESP32-C6 BLE/FFT LEDs, Artix-7 FPGA VHDL, PLL 4046, PIC18, C++ OOP &amp; PPG.">
   <meta property="og:url" content="https://valentinlillie.github.io/port-folio/engineering.html">
   <meta property="og:image" content="https://valentinlillie.github.io/port-folio/assets/media/og-preview.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="shortcut icon" href="assets/images/2d0b56e7e51cf11036ad8734bdb67e2d.png">
-  <link rel="icon" href="assets/images/e53c4bd8da5e491d9ab09e7cf0daf874.png">
-  <link rel="apple-touch-icon" href="assets/images/725b756a69a7d4c235070e51acd85560.png">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=10">
+  <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -56,11 +55,11 @@
 
     <!-- Category Filter Bar -->
     <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (16)</button>
-      <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">7Robot Club (4)</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (15)</button>
       <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Internship &amp; TIPE (2)</button>
+      <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">7Robot Club (4)</button>
       <button type="button" class="filter-btn" data-filter="hardware" aria-pressed="false">Personal Hardware (2)</button>
-      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (8)</button>
+      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (7)</button>
     </div>
 
     <!-- Quick Navigation / Table of Contents -->
@@ -68,20 +67,20 @@
       <p class="toc-heading">Quick Jump — Projects Overview</p>
       <div class="toc-grid">
         <div class="toc-group">
+          <h2 class="toc-group-title">Internship &amp; TIPE</h2>
+          <ul class="toc-list">
+            <li><a href="#laero-internship">LAERO / CNRS — Sensor Platform</a></li>
+            <li><a href="#rubiks-solver">TIPE — Rubik’s Cube Solver</a></li>
+          </ul>
+        </div>
+
+        <div class="toc-group">
           <h2 class="toc-group-title">7Robot Club (ENSEEIHT)</h2>
           <ul class="toc-list">
             <li><a href="#7robot-club">7Robot Presidency &amp; Cup Overview</a></li>
             <li><a href="#robot-2027">Main Robot 2027 (Work in Progress)</a></li>
             <li><a href="#pami-ninja">“PAMI Ninja” — 2026 Edition</a></li>
             <li><a href="#7robot-identity">7Robot Visual Identity, New Logo &amp; Merch (Vector Craft)</a></li>
-          </ul>
-        </div>
-
-        <div class="toc-group">
-          <h2 class="toc-group-title">Internship &amp; TIPE</h2>
-          <ul class="toc-list">
-            <li><a href="#laero-internship">LAERO / CNRS — Sensor Platform</a></li>
-            <li><a href="#rubiks-solver">TIPE — Rubik’s Cube Solver</a></li>
           </ul>
         </div>
 
@@ -101,13 +100,170 @@
             <li><a href="#tp-vhdl-fpga">S7 — FPGA Digital Design Labs in VHDL (Labs 1–4)</a></li>
             <li><a href="#pic-microcontroleur">S7 — PIC18F45K22 Embedded Systems (In Progress)</a></li>
             <li><a href="#cpp-poo-simulation-circuits">S7 — C++ OOP Electronic Circuit Simulator</a></li>
-            <li><a href="#latex-overleaf-prism">Technical Documentation in LaTeX (Overleaf &amp; Prism)</a></li>
             <li><a href="#ppg-sensor">S6 — PPG Heart-Rate Sensor Chain</a></li>
             <li><a href="#be-robot-bob">S5 — “BoB” Mobile Robot (NIOS II / FPGA DE1-SoC)</a></li>
           </ul>
         </div>
       </div>
     </nav>
+
+    <div class="category-divider" data-category="personal">
+      <h2>Internship &amp; TIPE</h2>
+      <a class="back-to-top" href="#top">↑ Top</a>
+    </div>
+
+    <!-- LAERO / CNRS Internship Project -->
+    <article id="laero-internship" class="card project-anchor" data-category="personal">
+      <span class="section-label">Engineering Internship · LAERO / OMP / CNRS · June – July 2026</span>
+      <h2 class="card-title">MicroMegas — Multi-Sensor Environmental Measurement Platform</h2>
+      <p class="body-text">
+        During my 8-week engineering internship at the <strong>Laboratoire d’Aérologie (LAERO — OMP / CNRS)</strong> in Toulouse, I developed an autonomous embedded environmental station designed for field atmospheric measurements.
+      </p>
+      <ul class="clean-list">
+        <li>Designed the schematic and routed a custom <strong>PCB in KiCad</strong> interfacing multiple environmental sensors (CO₂, barometer, GPS, radio/Bluetooth telemetry, microSD logging) with an <strong>Arduino Mega 2560</strong> and dual DC/DC power stages (12V→5V and 5V→3.3V).</li>
+        <li>Implemented embedded acquisition firmware and validated power &amp; sensor bring-up on the bench.</li>
+        <li>Modeled and 3D-printed the modular mechanical chassis in <strong>SolidWorks</strong> (with access hatch, pump mount, and thermal controller) and integrated the full system into a thermally insulated field enclosure.</li>
+      </ul>
+
+      <div class="robot2027-build-gallery" style="margin-top: 20px;">
+        <figure class="media-figure">
+          <img
+            src="assets/media/laero/laero-pcb-bare.jpg?v=2"
+            alt="Custom green KiCad PCB fabricated for LAERO (06/2026) with dual DC/DC stages and sensor/telemetry headers"
+           loading="lazy" decoding="async" width="924" height="918">
+          <figcaption>Custom KiCad PCB (06/2026 LAERO) — Arduino Mega interface &amp; dual DC/DC rails</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img
+            src="assets/media/laero/laero-pcb-mega.jpg?v=2"
+            alt="Populated LAERO PCB with Arduino Mega 2560 R3, microSD module, and XT30 power connectors"
+           loading="lazy" decoding="async" width="755" height="759">
+          <figcaption>Populated carrier board with Arduino Mega 2560 R3 &amp; microSD data logger</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img
+            src="assets/media/laero/laero-pcb-power-test.jpg?v=2"
+            alt="Bench power-up test of the custom LAERO PCB with DC/DC buck converters and thermal controller"
+           loading="lazy" decoding="async" width="590" height="550">
+          <figcaption>Bench power bring-up — dual DC/DC buck converters &amp; sensor bus testing</figcaption>
+        </figure>
+      </div>
+
+      <div class="robot2027-build-gallery" style="margin-top: 18px;">
+        <figure class="media-figure">
+          <img
+            src="assets/media/laero/laero-chassis-assembled.jpg?v=2"
+            alt="3D-printed yellow and black mechanical chassis holding the LAERO PCB, Arduino Mega, RF module, and sampling pump"
+           loading="lazy" decoding="async" width="1054" height="810">
+          <figcaption>3D-printed SolidWorks chassis with PCB, RF telemetry &amp; pump integrated</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img
+            src="assets/media/laero/laero-chassis-open.jpg?v=2"
+            alt="3D-printed LAERO chassis with side access hatch opened showing internal wiring bay"
+           loading="lazy" decoding="async" width="1216" height="797">
+          <figcaption>Modular access hatch opened for battery &amp; harness maintenance</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img
+            src="assets/media/laero/laero-insulated-enclosure.jpg?v=2"
+            alt="Complete LAERO environmental measurement station powered on inside its thermally insulated foil-lined field box"
+           loading="lazy" decoding="async" width="1122" height="918">
+          <figcaption>Complete powered-on station inside its thermally insulated field enclosure</figcaption>
+        </figure>
+      </div>
+
+      <div class="tech-tags" style="margin-top: 22px;">
+        <span class="tech-tag">KiCad (PCB)</span>
+        <span class="tech-tag">SolidWorks (CAD)</span>
+        <span class="tech-tag">Arduino / C++</span>
+        <span class="tech-tag">Environmental Sensors</span>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <a
+          class="btn btn-primary"
+          href="https://laero.omp.eu/2026/12/micromegas/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          More details on LAERO / OMP →
+        </a>
+      </div>
+    </article>
+
+    <!-- TIPE Rubik's Cube Solver -->
+    <article id="rubiks-solver" class="card project-anchor" data-category="personal">
+      <span class="section-label">TIPE · Classe Préparatoire MP · 2024 – 2025</span>
+      <h2 class="card-title">Physical &amp; Multi-Language Rubik’s Cube Solver</h2>
+
+      <div class="tipe-top">
+        <video
+          class="tipe-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="assets/video/0e0eb8af32845c9bf2114b96b6611c6b.jpg"
+        >
+          <source src="assets/video/ab96f104a7a527b538cda668b3b6822e.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+
+        <div>
+          <p class="body-text">
+            As part of my Supervised Personal Work Project (TIPE) in <em>classe préparatoire</em>, I designed a physical Rubik’s Cube solver combining multi-language software, embedded power electronics, and custom mechanics:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Python:</strong> Graphical user interface (GUI) to input the initial color state of the cube.</li>
+            <li><strong>OCaml:</strong> Algebraic data model of the cube and full <strong>Fridrich (CFOP)</strong> solving algorithm (Cross, F2L, OLL, PLL).</li>
+            <li><strong>Arduino (C/C++) &amp; Mechanics:</strong> Stepper motor control through power drivers (12V/24V), custom frame modeled in <strong>Fusion 360</strong>, and mechanically modified Rubik’s Cube shafts.</li>
+          </ul>
+
+          <div class="result-highlight">
+            <strong>Result:</strong> Complete physical resolution of a scrambled Rubik’s Cube in <strong>6 to 7 seconds</strong>.
+          </div>
+
+          <div class="tech-tags">
+            <span class="tech-tag">OCaml</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Arduino (C/C++)</span>
+            <span class="tech-tag">Fusion 360</span>
+            <span class="tech-tag">Stepper Drivers</span>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <a
+              class="btn btn-primary"
+              href="https://www.linkedin.com/feed/update/urn:li:activity:7375602947860168704/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View project post on LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="assets/media/rubiks-gui.jpg" alt="Python GUI and OCaml solver interface for the Rubik's Cube" loading="lazy" decoding="async" width="707" height="399">
+        <figcaption>Python GUI &amp; OCaml Fridrich solver interface (color input, algebraic state &amp; Arduino serial control)</figcaption>
+      </figure>
+
+      <div class="tipe-gallery">
+        <figure class="media-figure">
+          <img src="assets/media/29b89e0a0611969062436884e0930121.jpg" alt="Physical Rubik's Cube solver robot" loading="lazy" decoding="async" width="726" height="799">
+          <figcaption>Physical Rubik’s Cube solver robot</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Elegoo Uno R3 Arduino board wiring" loading="lazy" decoding="async" width="1600" height="720">
+          <figcaption>Arduino Uno controller wiring</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/a71ea84ed1a847a8adab698020aaf1ce.jpg" alt="Stepper motor drivers on breadboard" loading="lazy" decoding="async" width="799" height="718">
+          <figcaption>Stepper motor drivers on breadboard</figcaption>
+        </figure>
+      </div>
+    </article>
 
     <div class="category-divider" data-category="7robot">
       <h2>7Robot Club (ENSEEIHT)</h2>
@@ -141,7 +297,7 @@
 
           <div class="hero-actions" style="margin-top: 20px;">
             <a class="btn btn-primary" href="https://7robot.framer.website/" target="_blank" rel="noopener noreferrer">7Robot Website</a>
-            <a class="btn btn-outline" href="https://www.instagram.com/7robot?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram @7robot</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/7robot/" target="_blank" rel="noopener noreferrer">Instagram @7robot</a>
           </div>
         </div>
 
@@ -392,164 +548,6 @@
       </div>
     </article>
 
-    <div class="category-divider" data-category="personal">
-      <h2>Internship &amp; TIPE</h2>
-      <a class="back-to-top" href="#top">↑ Top</a>
-    </div>
-
-    <!-- LAERO / CNRS Internship Project -->
-    <article id="laero-internship" class="card project-anchor" data-category="personal">
-      <span class="section-label">Engineering Internship · LAERO / OMP / CNRS · June – July 2026</span>
-      <h2 class="card-title">MicroMegas — Multi-Sensor Environmental Measurement Platform</h2>
-      <p class="body-text">
-        During my 8-week engineering internship at the <strong>Laboratoire d’Aérologie (LAERO — OMP / CNRS)</strong> in Toulouse, I developed an autonomous embedded environmental station designed for field atmospheric measurements.
-      </p>
-      <ul class="clean-list">
-        <li>Designed the schematic and routed a custom <strong>PCB in KiCad</strong> interfacing multiple environmental sensors (CO₂, barometer, GPS, radio/Bluetooth telemetry, microSD logging) with an <strong>Arduino Mega 2560</strong> and dual DC/DC power stages (12V→5V and 5V→3.3V).</li>
-        <li>Implemented embedded acquisition firmware and validated power &amp; sensor bring-up on the bench.</li>
-        <li>Modeled and 3D-printed the modular mechanical chassis in <strong>SolidWorks</strong> (with access hatch, pump mount, and thermal controller) and integrated the full system into a thermally insulated field enclosure.</li>
-      </ul>
-
-      <div class="robot2027-build-gallery" style="margin-top: 20px;">
-        <figure class="media-figure">
-          <img
-            src="assets/media/laero/laero-pcb-bare.jpg?v=2"
-            alt="Custom green KiCad PCB fabricated for LAERO (06/2026) with dual DC/DC stages and sensor/telemetry headers"
-           loading="lazy" decoding="async" width="924" height="918">
-          <figcaption>Custom KiCad PCB (06/2026 LAERO) — Arduino Mega interface &amp; dual DC/DC rails</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img
-            src="assets/media/laero/laero-pcb-mega.jpg?v=2"
-            alt="Populated LAERO PCB with Arduino Mega 2560 R3, microSD module, and XT30 power connectors"
-           loading="lazy" decoding="async" width="755" height="759">
-          <figcaption>Populated carrier board with Arduino Mega 2560 R3 &amp; microSD data logger</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img
-            src="assets/media/laero/laero-pcb-power-test.jpg?v=2"
-            alt="Bench power-up test of the custom LAERO PCB with DC/DC buck converters and thermal controller"
-           loading="lazy" decoding="async" width="590" height="550">
-          <figcaption>Bench power bring-up — dual DC/DC buck converters &amp; sensor bus testing</figcaption>
-        </figure>
-      </div>
-
-      <div class="robot2027-build-gallery" style="margin-top: 18px;">
-        <figure class="media-figure">
-          <img
-            src="assets/media/laero/laero-chassis-assembled.jpg?v=2"
-            alt="3D-printed yellow and black mechanical chassis holding the LAERO PCB, Arduino Mega, RF module, and sampling pump"
-           loading="lazy" decoding="async" width="1054" height="810">
-          <figcaption>3D-printed SolidWorks chassis with PCB, RF telemetry &amp; pump integrated</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img
-            src="assets/media/laero/laero-chassis-open.jpg?v=2"
-            alt="3D-printed LAERO chassis with side access hatch opened showing internal wiring bay"
-           loading="lazy" decoding="async" width="1216" height="797">
-          <figcaption>Modular access hatch opened for battery &amp; harness maintenance</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img
-            src="assets/media/laero/laero-insulated-enclosure.jpg?v=2"
-            alt="Complete LAERO environmental measurement station powered on inside its thermally insulated foil-lined field box"
-           loading="lazy" decoding="async" width="1122" height="918">
-          <figcaption>Complete powered-on station inside its thermally insulated field enclosure</figcaption>
-        </figure>
-      </div>
-
-      <div class="tech-tags" style="margin-top: 22px;">
-        <span class="tech-tag">KiCad (PCB)</span>
-        <span class="tech-tag">SolidWorks (CAD)</span>
-        <span class="tech-tag">Arduino / C++</span>
-        <span class="tech-tag">Environmental Sensors</span>
-      </div>
-
-      <div style="margin-top: 20px;">
-        <a
-          class="btn btn-primary"
-          href="https://laero.omp.eu/2026/12/micromegas/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          More details on LAERO / OMP →
-        </a>
-      </div>
-    </article>
-
-    <!-- TIPE Rubik's Cube Solver -->
-    <article id="rubiks-solver" class="card project-anchor" data-category="personal">
-      <span class="section-label">TIPE · Classe Préparatoire MP · 2024 – 2025</span>
-      <h2 class="card-title">Physical &amp; Multi-Language Rubik’s Cube Solver</h2>
-
-      <div class="tipe-top">
-        <video
-          class="tipe-video"
-          controls
-          playsinline
-          preload="metadata"
-          poster="assets/video/0e0eb8af32845c9bf2114b96b6611c6b.jpg"
-        >
-          <source src="assets/video/ab96f104a7a527b538cda668b3b6822e.mp4" type="video/mp4">
-          Your browser does not support HTML5 video.
-        </video>
-
-        <div>
-          <p class="body-text">
-            As part of my Supervised Personal Work Project (TIPE) in <em>classe préparatoire</em>, I designed a physical Rubik’s Cube solver combining multi-language software, embedded power electronics, and custom mechanics:
-          </p>
-          <ul class="clean-list">
-            <li><strong>Python:</strong> Graphical user interface (GUI) to input the initial color state of the cube.</li>
-            <li><strong>OCaml:</strong> Algebraic data model of the cube and full <strong>Fridrich (CFOP)</strong> solving algorithm (Cross, F2L, OLL, PLL).</li>
-            <li><strong>Arduino (C/C++) &amp; Mechanics:</strong> Stepper motor control through power drivers (12V/24V), custom frame modeled in <strong>Fusion 360</strong>, and mechanically modified Rubik’s Cube shafts.</li>
-          </ul>
-
-          <div class="result-highlight">
-            <strong>Result:</strong> Complete physical resolution of a scrambled Rubik’s Cube in <strong>6 to 7 seconds</strong>.
-          </div>
-
-          <div class="tech-tags">
-            <span class="tech-tag">OCaml</span>
-            <span class="tech-tag">Python</span>
-            <span class="tech-tag">Arduino (C/C++)</span>
-            <span class="tech-tag">Fusion 360</span>
-            <span class="tech-tag">Stepper Drivers</span>
-          </div>
-
-          <div style="margin-top: 20px;">
-            <a
-              class="btn btn-primary"
-              href="https://www.linkedin.com/feed/update/urn:li:activity:7375602947860168704/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View project post on LinkedIn
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <figure class="media-figure tipe-gui-figure">
-        <img src="assets/media/rubiks-gui.jpg" alt="Python GUI and OCaml solver interface for the Rubik's Cube" loading="lazy" decoding="async" width="707" height="399">
-        <figcaption>Python GUI &amp; OCaml Fridrich solver interface (color input, algebraic state &amp; Arduino serial control)</figcaption>
-      </figure>
-
-      <div class="tipe-gallery">
-        <figure class="media-figure">
-          <img src="assets/media/29b89e0a0611969062436884e0930121.jpg" alt="Physical Rubik's Cube solver robot" loading="lazy" decoding="async" width="726" height="799">
-          <figcaption>Physical Rubik’s Cube solver robot</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Elegoo Uno R3 Arduino board wiring" loading="lazy" decoding="async" width="1600" height="720">
-          <figcaption>Arduino Uno controller wiring</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="assets/media/a71ea84ed1a847a8adab698020aaf1ce.jpg" alt="Stepper motor drivers on breadboard" loading="lazy" decoding="async" width="799" height="718">
-          <figcaption>Stepper motor drivers on breadboard</figcaption>
-        </figure>
-      </div>
-    </article>
-
     <div class="category-divider" data-category="hardware">
       <h2>Personal Projects &amp; Hardware Prototyping</h2>
       <a class="back-to-top" href="#top">↑ Top</a>
@@ -607,7 +605,7 @@
 
       <figure class="media-figure tipe-gui-figure" style="margin-top: 20px;">
         <video class="robot2027-video" controls playsinline preload="metadata">
-          <source src="assets/video/led/led-mobility-fft.mp4" type="video/mp4">
+          <source src="assets/video/led/led-mobility-fft.mp4#t=0.5" type="video/mp4">
           Your browser does not support HTML5 video.
         </video>
         <figcaption>Live hardware test — autonomous soft-mobility lighting system running real-time FFT audio-reactive mode over BLE</figcaption>
@@ -693,7 +691,7 @@
 
       <figure class="media-figure tipe-gui-figure" style="margin-top: 20px;">
         <video class="robot2027-video" controls playsinline preload="metadata">
-          <source src="assets/video/led/led-automotive-3d.mp4" type="video/mp4">
+          <source src="assets/video/led/led-automotive-3d.mp4#t=0.5" type="video/mp4">
           Your browser does not support HTML5 video.
         </video>
         <figcaption>Live validation on constrained 12 V onboard network — synchronized multi-zone 3D spatial diffusion &amp; audio-reactive bands</figcaption>
@@ -733,16 +731,16 @@
 
       <div class="n7-gallery-3">
         <figure class="media-figure">
-          <img src="assets/images/n7/pll_pcb_layout.png" alt="74HC4046A 300 kHz PLL PCB layout and component placement" loading="lazy" decoding="async" width="476" height="539">
-          <figcaption>74HC4046A PLL PCB layout &amp; component sizing</figcaption>
+          <img src="assets/images/n7/pll_pcb_layout.png" alt="ENSEEIHT pedagogical test board layout for the 74HC4046A 300 kHz PLL lab" loading="lazy" decoding="async" width="476" height="539">
+          <figcaption>ENSEEIHT 74HC4046A pedagogical test board &amp; component sizing</figcaption>
         </figure>
         <figure class="media-figure">
           <img src="assets/images/n7/pll_oscillo_vco.png" alt="Oscilloscope captures and VCO frequency-voltage characterization curve" loading="lazy" decoding="async" width="800" height="1119">
           <figcaption>Oscilloscope captures &amp; VCO characterization (K<sub>0</sub> = 63.18 kHz/V)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/images/n7/pll_xor_caracterisation.png" alt="XOR phase comparator characterization curve and quadrature lock verification" loading="lazy" decoding="async" width="800" height="1105">
-          <figcaption>XOR phase comparator curve (K<sub>d</sub> = 1.663 V/rad) &amp; quadrature lock</figcaption>
+          <img src="assets/images/n7/pll_xor_caracterisation.png" alt="XOR phase comparator characterization curve (Kd = 1.663 V/rad) and linear regression" loading="lazy" decoding="async" width="800" height="1105">
+          <figcaption>XOR phase comparator characterization (K<sub>d</sub> = 1.663 V/rad, R² = 0.9997)</figcaption>
         </figure>
       </div>
 
@@ -751,7 +749,7 @@
         <span class="tech-tag">PLL 74HC4046A</span>
         <span class="tech-tag">Oscilloscope</span>
         <span class="tech-tag">Loop Filtering</span>
-        <span class="tech-tag">Technical Datasheet</span>
+        <span class="tech-tag">LaTeX / TikZ Datasheet</span>
       </div>
 
       <div class="project-actions">
@@ -971,7 +969,7 @@
     <!-- 4. C++ OOP Circuit Simulator -->
     <article id="cpp-poo-simulation-circuits" class="card project-anchor" data-category="school">
       <div class="project-meta-row">
-        <span class="section-label">Semester S7 · ENSEEIHT 3EA · 2026 · Pair: Daniel</span>
+        <span class="section-label">Semester S7 · ENSEEIHT 3EA · 2026 · Pair: Daniel M’BOUYOU</span>
         <span class="status-badge status-badge--done">Completed</span>
       </div>
       <h2 class="card-title">Object-Oriented Electronic Circuit Simulator in C++</h2>
@@ -1007,52 +1005,11 @@
         <span class="tech-tag">Euler / Heun / RK4</span>
         <span class="tech-tag">ODE Simulation</span>
         <span class="tech-tag">MATLAB</span>
+        <span class="tech-tag">LaTeX / TikZ Report</span>
       </div>
 
       <div class="project-actions">
         <a class="btn btn-primary" href="assets/docs/n7/Rapport_POO_Cpp_Circuits.pdf" target="_blank" rel="noopener noreferrer">View Project Report PDF →</a>
-      </div>
-    </article>
-
-    <!-- 5. Technical Documentation in LaTeX -->
-    <article id="latex-overleaf-prism" class="card project-anchor" data-category="school">
-      <div class="project-meta-row">
-        <span class="section-label">ENSEEIHT 3EA · Ongoing Technical Skill</span>
-        <span class="status-badge status-badge--ongoing">Transversal Skill</span>
-      </div>
-      <h2 class="card-title">Technical &amp; Scientific Documentation in LaTeX</h2>
-      <p class="project-subtitle">Overleaf &amp; Prism • Modular Templates, TikZ Diagrams &amp; Technical Datasheets</p>
-      <p class="body-text">
-        Authoring of engineering project reports and industry-style technical datasheets in <strong>LaTeX</strong> (<strong>Overleaf</strong> and <strong>Prism</strong>), featuring custom document classes, TikZ UML/circuit diagrams, and vector graphics.
-      </p>
-      <ul class="clean-list">
-        <li>Modular multi-file architecture (<code>main.tex</code>, separate sections, appendices, custom class files) used across the C++ OOP report and the 300 kHz PLL technical datasheet.</li>
-        <li>Creation of UML class diagrams and electronic schematics directly in <strong>TikZ/LaTeX</strong>, integration of vector PDF plots, and rigorous mathematical typesetting.</li>
-        <li>Collaborative workflow using Overleaf and Prism to produce clean, reproducible, publication-grade engineering deliverables.</li>
-      </ul>
-
-      <div class="n7-gallery-2">
-        <figure class="media-figure">
-          <img src="assets/images/n7/poo_comparaison_methodes.png" alt="Vector plot layout integrated in the LaTeX C++ OOP report" loading="lazy" decoding="async" width="1283" height="427">
-          <figcaption>Vector figure integration — C++ OOP engineering report</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="assets/images/n7/pll_xor_caracterisation.png" alt="Technical datasheet figure layout for the 300 kHz PLL" loading="lazy" decoding="async" width="800" height="1105">
-          <figcaption>Industry-style datasheet formatting — 300 kHz PLL</figcaption>
-        </figure>
-      </div>
-
-      <div class="tech-tags">
-        <span class="tech-tag">LaTeX</span>
-        <span class="tech-tag">Overleaf</span>
-        <span class="tech-tag">Prism</span>
-        <span class="tech-tag">TikZ</span>
-        <span class="tech-tag">Technical Documentation</span>
-      </div>
-
-      <div class="project-actions">
-        <a class="btn btn-primary" href="assets/docs/n7/Rapport_POO_Cpp_Circuits.pdf" target="_blank" rel="noopener noreferrer">View LaTeX Report PDF →</a>
-        <a class="btn btn-outline" href="assets/docs/n7/TP_PLL_Datasheet_300kHz.pdf" target="_blank" rel="noopener noreferrer">View PLL Datasheet PDF →</a>
       </div>
     </article>
 
@@ -1165,23 +1122,44 @@
         <li><strong>Software Part (Deterministic Polling Loop):</strong> Implemented the <em>sensor read → control &amp; safety logic → actuator write</em> loop with Joystick V0 (direct) and V1 (latched direction with hard STOP priority and &lt; 30 cm obstacle safety lockout allowing reverse only), autonomous black-line tracking with differential turning, and leader-follower mode.</li>
       </ul>
 
-      <figure class="media-figure tipe-gui-figure">
-        <img src="assets/images/n7/robot_bob_vue_globale.png" alt="3/4 view of the BoB mobile robot with DE1-SoC FPGA board and ultrasonic sensors" loading="lazy" decoding="async" width="730" height="402">
-        <figcaption>“BoB” 4WD mobile robot — DE1-SoC FPGA board &amp; front ultrasonic sensor array</figcaption>
-      </figure>
+      <div class="pic-arch-card" role="img" aria-label="NIOS II 32-bit memory-mapped hardware architecture on DE1-SoC: 32 KB RAM and combinational address decoder mapping /CS0 to /CS7 peripherals">
+        <svg class="pic-arch-svg" viewBox="0 0 920 132" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="bobArrowEn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#004aad"/>
+            </marker>
+          </defs>
+          <text x="12" y="19" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">NIOS II 32-BIT MEMORY-MAPPED ARCHITECTURE — DE1-SOC (CYCLONE V)</text>
 
-      <div class="n7-gallery-3">
+          <rect x="12" y="32" width="196" height="80" rx="10" fill="#004aad"/>
+          <text x="110" y="61" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">NIOS II Softcore</text>
+          <text x="110" y="83" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">32-bit · C volatile short*</text>
+
+          <line x1="208" y1="72" x2="238" y2="72" stroke="#004aad" stroke-width="2" marker-end="url(#bobArrowEn)"/>
+
+          <rect x="242" y="32" width="210" height="80" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="347" y="61" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Address Decoder</text>
+          <text x="347" y="83" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Quartus · 32 KB RAM + 64B I/O</text>
+
+          <line x1="452" y1="54" x2="484" y2="54" stroke="#004aad" stroke-width="2" marker-end="url(#bobArrowEn)"/>
+          <line x1="452" y1="90" x2="484" y2="90" stroke="#004aad" stroke-width="2" marker-end="url(#bobArrowEn)"/>
+
+          <rect x="488" y="28" width="420" height="40" rx="8" fill="#eef5fc" stroke="#004aad" stroke-width="1.4"/>
+          <text x="698" y="53" text-anchor="middle" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700">/CS0–/CS3 · 7-Seg, 10 LEDs, Line/Joystick, 10 Switches</text>
+
+          <rect x="488" y="76" width="420" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.4"/>
+          <text x="698" y="101" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="700">/CS4–/CS7 · 4WD PWM (10 ms) + 3× SRF05 Ultrasonics</text>
+        </svg>
+      </div>
+
+      <div class="n7-gallery-2">
         <figure class="media-figure">
-          <img src="assets/images/n7/robot_bob_architecture_nios2.png" alt="32-bit NIOS II architecture diagram with address bus, decoder, and 64-byte I/O memory space" loading="lazy" decoding="async" width="1295" height="753">
-          <figcaption>32-bit NIOS II architecture, address decoder &amp; 64-byte I/O map (/CS0–/CS7)</figcaption>
+          <img src="assets/images/n7/robot_bob_vue_globale.png" alt="3/4 view of the BoB mobile robot with FPGA board and ultrasonic sensors" loading="lazy" decoding="async" width="730" height="402">
+          <figcaption>“BoB” 4WD mobile robot platform &amp; front ultrasonic sensor array</figcaption>
         </figure>
         <figure class="media-figure">
           <img src="assets/images/n7/robot_bob_capteurs_ultrasons.png" alt="Front view of the three SRF05 ultrasonic rangefinders mounted on the BoB robot" loading="lazy" decoding="async" width="784" height="519">
           <figcaption>Front view — 3 SRF05 ultrasonic rangefinders (left, center, right)</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="assets/images/n7/robot_bob_vue_dessus_de1soc.png" alt="Top-down view of the DE1-SoC board and 4-wheel-drive chassis of the BoB robot" loading="lazy" decoding="async" width="757" height="740">
-          <figcaption>Top-down view — DE1-SoC Cyclone V board &amp; 4-wheel-drive chassis</figcaption>
         </figure>
       </div>
 

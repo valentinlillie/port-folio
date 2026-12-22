@@ -13,7 +13,7 @@
   --accent-soft: #e6f0fa;
   --ink-primary: #142030;
   --ink-secondary: #435368;
-  --ink-muted: #64748b;
+  --ink-muted: #52637a;
   --max-width: 1020px;
   --radius-card: 16px;
   --radius-media: 12px;
@@ -283,10 +283,6 @@ a.lang-option:focus-visible {
 /* --------------------------------------------------------------------------
    Main Container & Shared Typography
    -------------------------------------------------------------------------- */
-@view-transition {
-  navigation: auto;
-}
-
 @keyframes pageEnter {
   from {
     opacity: 0;
@@ -304,6 +300,7 @@ a.lang-option:focus-visible {
   margin: 0 auto;
   padding: 44px 24px 72px;
   flex: 1;
+  scroll-margin-top: 84px;
   animation: pageEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
   transition: opacity 0.16s ease, transform 0.16s ease;
 }

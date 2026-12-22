@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Présentation Orale PPP — Valentin Lillié (ENSEEIHT 3EA · IATI – TSE)</title>
-  <link rel="shortcut icon" href="assets/images/2d0b56e7e51cf11036ad8734bdb67e2d.png">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -201,7 +202,7 @@
       width: 390px;
       height: 390px;
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--bg-card);
       padding: 16px;
       overflow: hidden;
       box-shadow: 0 20px 55px rgba(15, 35, 66, 0.22);
@@ -1073,10 +1074,10 @@
             <div class="p-medallion">
               <div class="p-ring">
                 <div class="p-photo">
-                  <img class="logo-fit" src="assets/media/75c66b3ec0baae6c6052f64a9cd4f3c2.png" alt="Club étudiant 7Robot">
+                  <img class="logo-fit" src="assets/media/7robot/7robot-logo-2026-2027.svg" alt="Nouveau logo du club étudiant 7Robot">
                 </div>
               </div>
-              <div class="p-caption">Président 7Robot<span>Club étudiant · 8<sup>e</sup>/100+</span></div>
+              <div class="p-caption">Président 7Robot<span>Club étudiant · 8<sup>e</sup>/108</span></div>
             </div>
 
             <div class="p-medallion">
@@ -1100,10 +1101,10 @@
             <div class="p-medallion">
               <div class="p-ring">
                 <div class="p-photo">
-                  <img src="assets/media/ppg/ppg-test-bench.jpg" alt="Conception de banc de test FPGA et oscilloscope">
+                  <img src="assets/media/ppg/ppg-test-bench.jpg" alt="Conception de banc de test Arduino et oscilloscope">
                 </div>
               </div>
-              <div class="p-caption">Bancs de test<span>FPGA · Arduino · Scope</span></div>
+              <div class="p-caption">Bancs de test<span>Arduino · CAN · Scope</span></div>
             </div>
 
             <div class="p-medallion">
@@ -1437,9 +1438,9 @@
   <nav class="toolbar" aria-label="Contrôles de présentation">
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <div class="tb-group">
-      <a class="tb-btn" href="fr/ppp.html">← Retour PPP</a>
+      <a class="tb-btn" id="btnBackPpp" href="fr/ppp.html">← Retour PPP</a>
       <button type="button" class="tb-btn" id="btnPrev" title="Diapositive précédente (←)">← Préc.</button>
-      <span class="tb-counter" id="slideCounter">1 / 8</span>
+      <span class="tb-counter" id="slideCounter" aria-live="polite">1 / 8</span>
       <button type="button" class="tb-btn" id="btnNext" title="Diapositive suivante (→ / Espace)">Suiv. →</button>
     </div>
     <div class="tb-group">
@@ -1471,10 +1472,18 @@
       function showSlide(idx) {
         current = Math.max(0, Math.min(total - 1, idx));
         slides.forEach(function (s, i) {
-          s.classList.toggle("is-active", i === current);
+          var active = i === current;
+          s.classList.toggle("is-active", active);
+          s.setAttribute("aria-hidden", active ? "false" : "true");
+          if ("inert" in s) { s.inert = !active; }
         });
         counter.textContent = (current + 1) + " / " + total;
         progressFill.style.width = (((current + 1) / total) * 100) + "%";
+      }
+
+      var backBtn = document.getElementById("btnBackPpp");
+      if (backBtn && document.referrer && /\/ppp\.html(?:[?#]|$)/i.test(document.referrer) && !/\/fr\/ppp\.html/i.test(document.referrer)) {
+        backBtn.setAttribute("href", "ppp.html");
       }
 
       document.getElementById("btnPrev").addEventListener("click", function () { showSlide(current - 1); });
@@ -1499,6 +1508,8 @@
       });
 
       document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+        if (e.key === " " && e.target && e.target.closest && e.target.closest("button, a")) { return; }
         if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
           e.preventDefault();
           showSlide(current + 1);
