@@ -522,66 +522,68 @@
     <!-- 2a. BE Fréquencemètre Numérique sur FPGA (VHDL) -->
     <article id="be-freqmetre-fpga" class="card project-anchor" data-category="school">
       <div class="project-meta-row">
-        <span class="section-label">Semestre S7 · ENSEEIHT 3EA · Bureau d’Études VHDL · 2026</span>
+        <span class="section-label">Semestre S7 · ENSEEIHT 3EA · Bureau d’Études Électronique Numérique · 2026</span>
         <span class="status-badge status-badge--progress">En cours · Quasi finalisé</span>
       </div>
-      <h2 class="card-title">BE Fréquencemètre Numérique sur FPGA Artix-7 (VHDL)</h2>
-      <p class="project-subtitle">Traitement numérique sur FPGA • Vivado • Carte Digilent Nexys A7 (Artix-7)</p>
+      <h2 class="card-title">Chaîne d’Acquisition &amp; Fréquencemètre de Franges Optiques sur FPGA Artix-7</h2>
+      <p class="project-subtitle">DSP Virgule Fixe sur FPGA • VHDL / Vivado • Digilent Nexys A7 (Artix-7) &amp; Pmod R2R</p>
       <p class="body-text">
-        Bureau d’Études dédié à la conception d’un fréquencemètre numérique temps réel complet sur <strong>FPGA Artix-7 (Digilent Nexys A7)</strong>, de l’acquisition analogique via l’IP <strong>XADC</strong> jusqu’au filtrage numérique embarqué, au seuillage et au comptage de fréquence.
+        Bureau d’Études d’électronique numérique consistant à concevoir une chaîne complète d’acquisition front-end et de traitement numérique en virgule fixe sur <strong>FPGA Artix-7 (Digilent Nexys A7)</strong> pour mesurer et afficher la fréquence de <strong>franges optiques en dents de scie</strong> (rampe lente suivie d’un front raide).
       </p>
       <ul class="clean-list">
-        <li><strong>Acquisition analogique &amp; filtrage numérique (Terminé) :</strong> Interfaçage de l’IP Xilinx XADC (<code>xadc_wiz_0</code>), implémentation et simulation du filtre numérique passe-haut (<code>filter_hp.vhd</code>), du dérivateur (<code>derivative.vhd</code>), de la détection par seuillage (<code>threshold.vhd</code>) et du pilotage DAC.</li>
-        <li><strong>Comptage &amp; intégration top-level (En cours de finalisation) :</strong> Finalisation du bloc de comptage fréquencemètre (<code>compteur_freqmetre.vhd</code>) et de l’intégration structurelle (<code>top_2.vhd</code>) avec validation par test-benches comportementaux sous Vivado.</li>
+        <li><strong>Acquisition XADC 12 bits &amp; validation DAC R2R (Terminé) :</strong> Configuration de l’IP native <strong>XADC</strong> (<code>xadc_wiz_0</code>) en mode DRP / Event (déclenchement <code>convst_in</code>, canal unique <code>Vaux3</code>, <code>DCLK = 100 MHz</code>, échantillonnage à <strong>1 MHz</strong>). Validation de la chaîne via un DAC passif en échelle <strong>Pmod R2R</strong> (test par rampe numérique puis bouclage direct XADC → DAC).</li>
+        <li><strong>Filtre passe-haut 1<sup>er</sup> ordre en virgule fixe (Terminé) :</strong> Discrétisation d’un filtre passe-haut à <strong>f<sub>c</sub> = 10 kHz</strong> depuis le domaine de Laplace par approximation d’Euler (y<sub>k</sub> en fonction de y<sub>k-1</sub>, x<sub>k</sub> et x<sub>k-1</sub>) et implémentation VHDL en virgule fixe (<code>filter_hp.vhd</code>) avec troncatures maîtrisées à F<sub>S</sub> = 1 MHz.</li>
+        <li><strong>Extraction des fronts raides &amp; binarisation (Terminé) :</strong> Implémentation du dérivateur numérique (<code>derivative.vhd</code>) pour accentuer les fronts raides des franges, suivi d’un seuillage automatique (<code>threshold.vhd</code>) générant un signal binaire 1 bit à la fréquence des franges.</li>
+        <li><strong>Fréquencemètre par échantillonnage &amp; affichage auto-calibre (En cours de finalisation) :</strong> Finalisation du fréquencemètre par méthode d’échantillonnage (<code>compteur_freqmetre.vhd</code>) et de l’intégration top-level (<code>top_2.vhd</code>) sur la plage <strong>[100 Hz – 200 kHz]</strong>, rafraîchissement <strong>100 ms</strong> et affichage <strong>4 chiffres significatifs</strong> sur 7 segments avec gestion automatique de l’unité (Hz / kHz) et du point décimal (<code>X.XXX</code>, <code>XX.XX</code>, <code>XXX.X</code>).</li>
       </ul>
 
-      <div class="pic-arch-card" role="img" aria-label="Chaîne VHDL du BE Fréquencemètre sur FPGA Artix-7 : XADC vers filter_hp.vhd, derivative.vhd, threshold.vhd, compteur_freqmetre.vhd et top_2.vhd">
+      <div class="pic-arch-card" role="img" aria-label="Chaîne DSP VHDL sur FPGA Artix-7 : XADC 12 bits 1 MHz vers Filtre passe-haut 10 kHz virgule fixe, Dérivateur et Seuillage, Fréquencemètre 100 Hz à 200 kHz et Affichage 7 segments 4 chiffres">
         <svg class="pic-arch-svg" viewBox="0 0 920 120" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <marker id="vhdlArrowFr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#004aad"/>
             </marker>
           </defs>
-          <text x="12" y="19" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">CHAÎNE VHDL DU BE FRÉQUENCEMÈTRE — ARTIX-7 (TOP_2.VHD)</text>
+          <text x="12" y="19" fill="#004aad" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" letter-spacing="0.04em">CHAÎNE DSP FRANGES OPTIQUES — FPGA ARTIX-7 (TOP_2.VHD)</text>
 
-          <rect x="12" y="32" width="152" height="68" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
-          <text x="88" y="58" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Entrée XADC</text>
-          <text x="88" y="79" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.5">xadc_wiz_0</text>
+          <rect x="12" y="32" width="156" height="68" rx="10" fill="#ffffff" stroke="#004aad" stroke-width="1.6"/>
+          <text x="90" y="57" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">XADC 12 bits</text>
+          <text x="90" y="78" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="10.2">Vaux3 · 1 MHz · DRP</text>
 
-          <line x1="164" y1="66" x2="188" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+          <line x1="168" y1="66" x2="188" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
 
-          <rect x="192" y="32" width="160" height="68" rx="10" fill="#004aad"/>
-          <text x="272" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Filtre Passe-Haut</text>
-          <text x="272" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">filter_hp.vhd</text>
+          <rect x="192" y="32" width="166" height="68" rx="10" fill="#004aad"/>
+          <text x="275" y="57" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Filtre PH (10 kHz)</text>
+          <text x="275" y="78" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">Euler · Virgule fixe</text>
 
-          <line x1="352" y1="66" x2="376" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+          <line x1="358" y1="66" x2="378" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
 
-          <rect x="380" y="32" width="160" height="68" rx="10" fill="#004aad"/>
-          <text x="460" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Dérivateur</text>
-          <text x="460" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">derivative.vhd</text>
+          <rect x="382" y="32" width="166" height="68" rx="10" fill="#004aad"/>
+          <text x="465" y="57" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Dériv. + Seuillage</text>
+          <text x="465" y="78" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">Front raide → 1 bit</text>
 
-          <line x1="540" y1="66" x2="564" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+          <line x1="548" y1="66" x2="568" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
 
-          <rect x="568" y="32" width="156" height="68" rx="10" fill="#004aad"/>
-          <text x="646" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Seuillage</text>
-          <text x="646" y="79" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.5">threshold.vhd</text>
+          <rect x="572" y="32" width="164" height="68" rx="10" fill="#004aad"/>
+          <text x="654" y="57" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Fréquencemètre</text>
+          <text x="654" y="78" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="10.2">100 Hz – 200 kHz</text>
 
-          <line x1="724" y1="66" x2="748" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
+          <line x1="736" y1="66" x2="756" y2="66" stroke="#004aad" stroke-width="2" marker-end="url(#vhdlArrowFr)"/>
 
-          <rect x="752" y="32" width="156" height="68" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
-          <text x="830" y="58" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Fréquencemètre</text>
-          <text x="830" y="79" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.5">compteur + DAC</text>
+          <rect x="760" y="32" width="148" height="68" rx="10" fill="#eef5fc" stroke="#004aad" stroke-width="1.6"/>
+          <text x="834" y="57" text-anchor="middle" fill="#004aad" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">Afficheur 7-seg</text>
+          <text x="834" y="78" text-anchor="middle" fill="#1e3a5f" font-family="JetBrains Mono, monospace" font-size="10.2">4 chiffres · 100 ms</text>
         </svg>
       </div>
 
       <div class="tech-tags">
         <span class="tech-tag">VHDL</span>
         <span class="tech-tag">FPGA Artix-7</span>
+        <span class="tech-tag">XADC (1 MHz)</span>
+        <span class="tech-tag">DAC Pmod R2R</span>
+        <span class="tech-tag">DSP Virgule Fixe</span>
         <span class="tech-tag">Vivado</span>
         <span class="tech-tag">Nexys A7</span>
-        <span class="tech-tag">Filtrage Numérique</span>
-        <span class="tech-tag">XADC</span>
-        <span class="tech-tag">Test-benches</span>
       </div>
     </article>
 
