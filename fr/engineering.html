@@ -56,10 +56,10 @@
 
     <!-- Filtres par catégorie -->
     <div class="filter-bar" role="group" aria-label="Filtrer les projets par catégorie">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous les projets (12)</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous les projets (13)</button>
       <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">Club 7Robot (3)</button>
       <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Stage &amp; Perso (2)</button>
-      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">Projets ENSEEIHT (7)</button>
+      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">Projets ENSEEIHT (8)</button>
     </div>
 
     <!-- Sommaire / Accès rapide -->
@@ -93,6 +93,7 @@
             <li><a href="#cpp-poo-simulation-circuits">S7 — Simulateur de Circuits Électroniques en C++ (POO)</a></li>
             <li><a href="#latex-overleaf-prism">Rédaction Scientifique &amp; Rapports en LaTeX (Overleaf &amp; Prism)</a></li>
             <li><a href="#ppg-sensor">S6 — Chaîne capteur cardiaque PPG</a></li>
+            <li><a href="#be-robot-bob">S5 — BE Robot « BoB » (NIOS II / FPGA DE1-SoC)</a></li>
           </ul>
         </div>
       </div>
@@ -904,6 +905,54 @@
         <span class="tech-tag">Arduino</span>
         <span class="tech-tag">Validation oscilloscope</span>
         <span class="tech-tag">DSP MATLAB</span>
+      </div>
+    </article>
+
+    <!-- BE Robot BoB (Semestre S5) -->
+    <article id="be-robot-bob" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semestre S5 · ENSEEIHT 3EA (1<sup>re</sup> année) · 2025</span>
+        <span class="status-badge status-badge--done">Terminé (1A · Semestre 5)</span>
+      </div>
+      <h2 class="card-title">BE Robot « BoB » — Architecture Matérielle &amp; Pilotage Temps Réel (NIOS II / FPGA)</h2>
+      <p class="project-subtitle">Architecture des calculateurs • Carte DE1-SoC (Cyclone V) • Quartus &amp; C embarqué</p>
+      <p class="body-text">
+        Conception en cycle en V d’un robot mobile 4 roues motrices sur carte <strong>FPGA DE1-SoC</strong> (processeur softcore <strong>NIOS II 32 bits</strong>) : décodage d’adresses matériel sous Quartus, pilotes C bas niveau par accès registres et modes autonomes (joystick, suivi de ligne, évitement d’obstacles par ultrasons).
+      </p>
+      <ul class="clean-list">
+        <li><strong>Partie Hardware (Quartus 17.1 &amp; carte DE1-SoC / Cyclone V) :</strong> Étude de l’architecture du processeur NIOS II 32 bits, mapping mémoire (32 Ko RAM + 64 octets E/S robot découpés en 8 zones de 8 octets <code>/CS0</code> à <code>/CS7</code>), conception des équations logiques de décodage d’adresses serré et validation expérimentale des signaux de sélection à l’oscilloscope sur les <em>test pins</em>.</li>
+        <li><strong>Pilotes C bas niveau (Nios II Eclipse) :</strong> Développement d’une bibliothèque modulaire par pointeurs mémoire <code>volatile short*</code> et masques binaires : afficheurs 7 segments (<code>/CS0</code>), 10 LED rouges (<code>/CS1</code>), capteurs de ligne &amp; joystick (<code>/CS2</code>), 10 switches (<code>/CS3</code>), commande PWM des 4 moteurs CC 2 à 2 sur base de temps 10 ms / impulsions 1–2 ms (<code>/CS4</code>) et 3 télémètres ultrasons SRF05 gauche/centre/droit (<code>/CS5</code> à <code>/CS7</code>).</li>
+        <li><strong>Partie Software (Boucle de scrutation déterministe) :</strong> Architecture <em>lecture capteurs → traitement &amp; sécurité → écriture commandes</em> : pilotage Joystick V0 (direct) et V1 (mémorisation de direction avec priorité absolue au bouton STOP et sécurité obstacle &lt; 30 cm autorisant uniquement la marche arrière), suivi de ligne noire au sol avec braquage différentiel, et mode suiveur de robot maître.</li>
+      </ul>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="../assets/images/n7/robot_bob_vue_globale.png" alt="Vue 3/4 du robot mobile BoB avec carte FPGA DE1-SoC et capteurs ultrasons" loading="lazy" decoding="async" width="730" height="402">
+        <figcaption>Robot mobile 4 roues motrices « BoB » — carte FPGA DE1-SoC &amp; capteurs ultrasons</figcaption>
+      </figure>
+
+      <div class="n7-gallery-3">
+        <figure class="media-figure">
+          <img src="../assets/images/n7/robot_bob_architecture_nios2.png" alt="Schéma d’architecture NIOS II 32 bits avec bus d’adresses, décodeur et zone E/S 64 octets" loading="lazy" decoding="async" width="1295" height="753">
+          <figcaption>Architecture NIOS II 32 bits, décodeur d’adresses &amp; zone E/S 64 octets (/CS0–/CS7)</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/images/n7/robot_bob_capteurs_ultrasons.png" alt="Vue de face des trois capteurs ultrasons SRF05 du robot BoB" loading="lazy" decoding="async" width="784" height="519">
+          <figcaption>Vue de face — 3 capteurs ultrasons SRF05 (gauche, centre, droit)</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/images/n7/robot_bob_vue_dessus_de1soc.png" alt="Vue de dessus de la carte DE1-SoC Cyclone V et des 4 roues motrices du robot BoB" loading="lazy" decoding="async" width="757" height="740">
+          <figcaption>Vue de dessus — carte DE1-SoC (Cyclone V) &amp; châssis 4 roues motrices</figcaption>
+        </figure>
+      </div>
+
+      <div class="tech-tags">
+        <span class="tech-tag">Architecture Calculateurs</span>
+        <span class="tech-tag">NIOS II / FPGA DE1-SoC</span>
+        <span class="tech-tag">Quartus</span>
+        <span class="tech-tag">Décodage d’Adresses</span>
+        <span class="tech-tag">C Embarqué</span>
+        <span class="tech-tag">PWM &amp; Ultrasons SRF05</span>
+        <span class="tech-tag">Cycle en V</span>
       </div>
     </article>
   </main>

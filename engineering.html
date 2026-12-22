@@ -56,10 +56,10 @@
 
     <!-- Category Filter Bar -->
     <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (12)</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (13)</button>
       <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">7Robot Club (3)</button>
       <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Internship &amp; Personal (2)</button>
-      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (7)</button>
+      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (8)</button>
     </div>
 
     <!-- Quick Navigation / Table of Contents -->
@@ -93,6 +93,7 @@
             <li><a href="#cpp-poo-simulation-circuits">S7 — C++ OOP Electronic Circuit Simulator</a></li>
             <li><a href="#latex-overleaf-prism">Technical Documentation in LaTeX (Overleaf &amp; Prism)</a></li>
             <li><a href="#ppg-sensor">S6 — PPG Heart-Rate Sensor Chain</a></li>
+            <li><a href="#be-robot-bob">S5 — “BoB” Mobile Robot (NIOS II / FPGA DE1-SoC)</a></li>
           </ul>
         </div>
       </div>
@@ -904,6 +905,54 @@
         <span class="tech-tag">Arduino</span>
         <span class="tech-tag">Oscilloscope Validation</span>
         <span class="tech-tag">MATLAB DSP</span>
+      </div>
+    </article>
+
+    <!-- BE Robot BoB (Semester S5) -->
+    <article id="be-robot-bob" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semester S5 · ENSEEIHT 3EA (Year 1) · 2025</span>
+        <span class="status-badge status-badge--done">Completed (Year 1 · S5)</span>
+      </div>
+      <h2 class="card-title">“BoB” Mobile Robot Project — Hardware Architecture &amp; Embedded Control (NIOS II / FPGA)</h2>
+      <p class="project-subtitle">Computer Architecture • DE1-SoC Board (Cyclone V) • Quartus &amp; Embedded C</p>
+      <p class="body-text">
+        V-model design of a 4-wheel-drive mobile robot built on a <strong>DE1-SoC FPGA board</strong> (32-bit <strong>NIOS II</strong> softcore processor): hardware address decoding in Quartus, bare-metal C peripheral drivers, and autonomous navigation modes (joystick, line following, ultrasonic obstacle avoidance).
+      </p>
+      <ul class="clean-list">
+        <li><strong>Hardware Part (Quartus 17.1 &amp; DE1-SoC / Cyclone V):</strong> Analyzed the 32-bit NIOS II softcore architecture, designed tight memory-mapped address decoding equations (32 KB on-chip RAM + 64-byte robot I/O space split into 8 zones <code>/CS0</code>–<code>/CS7</code>), implemented the combinational decoder in Quartus, and verified chip-select signals and cycle times on an oscilloscope.</li>
+        <li><strong>Bare-Metal C Peripheral Drivers (Nios II Eclipse):</strong> Built a modular C driver library using memory-mapped <code>volatile short*</code> registers and bitmasks for 7-segment displays (<code>/CS0</code>), 10 red LEDs (<code>/CS1</code>), line-tracking sensors &amp; joystick (<code>/CS2</code>), 10 switches (<code>/CS3</code>), dual-channel PWM motor control (10 ms period, 1–2 ms pulse width, <code>/CS4</code>), and 3 SRF05 ultrasonic rangefinders (<code>/CS5</code>–<code>/CS7</code>).</li>
+        <li><strong>Software Part (Deterministic Polling Loop):</strong> Implemented the <em>sensor read → control &amp; safety logic → actuator write</em> loop with Joystick V0 (direct) and V1 (latched direction with hard STOP priority and &lt; 30 cm obstacle safety lockout allowing reverse only), autonomous black-line tracking with differential turning, and leader-follower mode.</li>
+      </ul>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="assets/images/n7/robot_bob_vue_globale.png" alt="3/4 view of the BoB mobile robot with DE1-SoC FPGA board and ultrasonic sensors" loading="lazy" decoding="async" width="730" height="402">
+        <figcaption>“BoB” 4WD mobile robot — DE1-SoC FPGA board &amp; front ultrasonic sensor array</figcaption>
+      </figure>
+
+      <div class="n7-gallery-3">
+        <figure class="media-figure">
+          <img src="assets/images/n7/robot_bob_architecture_nios2.png" alt="32-bit NIOS II architecture diagram with address bus, decoder, and 64-byte I/O memory space" loading="lazy" decoding="async" width="1295" height="753">
+          <figcaption>32-bit NIOS II architecture, address decoder &amp; 64-byte I/O map (/CS0–/CS7)</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/robot_bob_capteurs_ultrasons.png" alt="Front view of the three SRF05 ultrasonic rangefinders mounted on the BoB robot" loading="lazy" decoding="async" width="784" height="519">
+          <figcaption>Front view — 3 SRF05 ultrasonic rangefinders (left, center, right)</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/robot_bob_vue_dessus_de1soc.png" alt="Top-down view of the DE1-SoC board and 4-wheel-drive chassis of the BoB robot" loading="lazy" decoding="async" width="757" height="740">
+          <figcaption>Top-down view — DE1-SoC Cyclone V board &amp; 4-wheel-drive chassis</figcaption>
+        </figure>
+      </div>
+
+      <div class="tech-tags">
+        <span class="tech-tag">Computer Architecture</span>
+        <span class="tech-tag">NIOS II / FPGA DE1-SoC</span>
+        <span class="tech-tag">Quartus</span>
+        <span class="tech-tag">Address Decoding</span>
+        <span class="tech-tag">Embedded C</span>
+        <span class="tech-tag">PWM &amp; SRF05 Ultrasonics</span>
+        <span class="tech-tag">V-Model Design</span>
       </div>
     </article>
   </main>
