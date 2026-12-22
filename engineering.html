@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=8">
+  <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -56,10 +56,10 @@
 
     <!-- Category Filter Bar -->
     <div class="filter-bar" role="group" aria-label="Filter projects by category">
-      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (7)</button>
+      <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects (12)</button>
       <button type="button" class="filter-btn" data-filter="7robot" aria-pressed="false">7Robot Club (3)</button>
       <button type="button" class="filter-btn" data-filter="personal" aria-pressed="false">Internship &amp; Personal (2)</button>
-      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (2)</button>
+      <button type="button" class="filter-btn" data-filter="school" aria-pressed="false">ENSEEIHT School (7)</button>
     </div>
 
     <!-- Quick Navigation / Table of Contents -->
@@ -86,6 +86,11 @@
         <div class="toc-group">
           <h2 class="toc-group-title">School Projects (ENSEEIHT)</h2>
           <ul class="toc-list">
+            <li><a href="#pll-4046">S7 — Phase-Locked Loop (PLL 4046 — 300 kHz)</a></li>
+            <li><a href="#fpga-vhdl-freqmetre">S7 — FPGA Design in VHDL &amp; Frequency Meter (In Progress)</a></li>
+            <li><a href="#pic-microcontroleur">S7 — PIC18F45K22 Embedded Systems (In Progress)</a></li>
+            <li><a href="#cpp-poo-simulation-circuits">S7 — C++ OOP Electronic Circuit Simulator</a></li>
+            <li><a href="#latex-overleaf-prism">Technical Documentation in LaTeX (Overleaf &amp; Prism)</a></li>
             <li><a href="#ppg-sensor">S6 — PPG Heart-Rate Sensor Chain</a></li>
             <li><a href="#snake-game">S5 — “Snake” Game in C</a></li>
           </ul>
@@ -467,6 +472,239 @@
       <h2>School Projects (ENSEEIHT)</h2>
       <a class="back-to-top" href="#top">↑ Top</a>
     </div>
+
+    <!-- 1. PLL 4046 — 300 kHz -->
+    <article id="pll-4046" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semester S7 · ENSEEIHT 3EA · Dec 2026 · Pair: Fabien Dano</span>
+        <span class="status-badge status-badge--done">Completed (Dec 2026)</span>
+      </div>
+      <h2 class="card-title">Phase-Locked Loop (PLL 4046 — 300 kHz)</h2>
+      <p class="project-subtitle">Analog Electronics • Design, Characterization &amp; Technical Datasheet</p>
+      <p class="body-text">
+        Design, wiring, and full experimental characterization of a <strong>74HC4046A PLL</strong> centered at <strong>300 kHz</strong> (V<sub>dd</sub> = 5 V), documented in a complete English technical datasheet.
+      </p>
+      <ul class="clean-list">
+        <li>Sized the VCO network (R<sub>1</sub>+P<sub>1</sub> = 44.6 kΩ, R<sub>2</sub> = 80.4 kΩ, C<sub>1</sub> = 780 pF) and 1st-order RC loop filter (R<sub>3</sub> = 12 kΩ, C<sub>2</sub> = 68 pF, f<sub>c</sub> = 195 kHz) within 74HC4046A manufacturer limits.</li>
+        <li>Performed open-loop and closed-loop oscilloscope characterization: VCO gain K<sub>0</sub> = 63.18 kHz/V (R² = 0.9987), XOR phase comparator gain K<sub>d</sub> = 1.663 V/rad (R² = 0.9997), and verified quadrature lock at 300 kHz.</li>
+        <li>Derived 2nd-order dynamic model (ξ = 0.697, f<sub>n</sub> = 140.1 kHz), measured lock (Δf<sub>L</sub> ≈ 155 kHz) and capture (Δf<sub>c</sub> ≈ 141 kHz) ranges, and analyzed underdamped step response (D<sub>1</sub> = 37.8%, T<sub>pseudo</sub> = 23 µs for 10·C<sub>2</sub>).</li>
+      </ul>
+
+      <div class="n7-gallery-3">
+        <figure class="media-figure">
+          <img src="assets/images/n7/pll_pcb_layout.png" alt="74HC4046A 300 kHz PLL PCB layout and component placement" loading="lazy" decoding="async" width="476" height="539">
+          <figcaption>74HC4046A PLL PCB layout &amp; component sizing</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/pll_oscillo_vco.png" alt="Oscilloscope captures and VCO frequency-voltage characterization curve" loading="lazy" decoding="async" width="800" height="1119">
+          <figcaption>Oscilloscope captures &amp; VCO characterization (K<sub>0</sub> = 63.18 kHz/V)</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/pll_xor_caracterisation.png" alt="XOR phase comparator characterization curve and quadrature lock verification" loading="lazy" decoding="async" width="800" height="1105">
+          <figcaption>XOR phase comparator curve (K<sub>d</sub> = 1.663 V/rad) &amp; quadrature lock</figcaption>
+        </figure>
+      </div>
+
+      <div class="tech-tags">
+        <span class="tech-tag">Analog Electronics</span>
+        <span class="tech-tag">PLL 74HC4046A</span>
+        <span class="tech-tag">Oscilloscope</span>
+        <span class="tech-tag">Loop Filtering</span>
+        <span class="tech-tag">Technical Datasheet</span>
+      </div>
+
+      <div class="project-actions">
+        <a class="btn btn-primary" href="assets/docs/n7/TP_PLL_Datasheet_300kHz.pdf" target="_blank" rel="noopener noreferrer">View Datasheet PDF →</a>
+      </div>
+    </article>
+
+    <!-- 2. FPGA VHDL & Digital Frequency Meter -->
+    <article id="fpga-vhdl-freqmetre" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semester S7 · ENSEEIHT 3EA · 2026</span>
+        <span class="status-badge status-badge--progress">In Progress · Labs 1–4 Done</span>
+      </div>
+      <h2 class="card-title">FPGA Design in VHDL &amp; Digital Frequency Meter Project</h2>
+      <p class="project-subtitle">Digital Electronics • Vivado • Digilent Nexys A7 (Artix-7)</p>
+      <p class="body-text">
+        Series of 4 core VHDL labs on an <strong>Artix-7 FPGA</strong> followed by a design project building a complete digital frequency meter with <strong>XADC</strong> acquisition and embedded digital filtering.
+      </p>
+      <ul class="clean-list">
+        <li><strong>Completed Labs 1–4 in Vivado:</strong> 1 kHz multiplexed 7-segment display controller, debouncing filter (3-process FSM + 2 ms timer), 8-bit hardware multiplier (1-process FSM), and generic single-port RAM (<code>GENERIC</code> / <code>numeric_std</code>).</li>
+        <li><strong>Frequency Meter Project (nearly complete):</strong> Analog signal acquisition via Xilinx XADC IP (<code>xadc_wiz_0</code>), digital high-pass filter (<code>filter_hp.vhd</code>), differentiator (<code>derivative.vhd</code>), thresholding (<code>threshold.vhd</code>), and DAC interface.</li>
+        <li>Finalizing the frequency counter module (<code>compteur_freqmetre.vhd</code>) and top-level structural integration (<code>top_2.vhd</code>) with behavioral testbench verification.</li>
+      </ul>
+
+      <div class="n7-gallery-2">
+        <figure class="media-figure">
+          <img src="assets/images/n7/vhdl_affichage_multiplexe.png" alt="VHDL 1 kHz multiplexed 7-segment display architecture schematic" loading="lazy" decoding="async" width="515" height="337">
+          <figcaption>Lab 1 — 1 kHz multiplexed 7-segment display architecture</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/vhdl_fsm_multiplieur.png" alt="VHDL 8-bit hardware multiplier finite state machine diagram" loading="lazy" decoding="async" width="553" height="688">
+          <figcaption>Lab 3 — 8-bit hardware multiplier finite state machine (FSM)</figcaption>
+        </figure>
+      </div>
+
+      <div class="tech-tags">
+        <span class="tech-tag">VHDL</span>
+        <span class="tech-tag">FPGA Artix-7</span>
+        <span class="tech-tag">Vivado</span>
+        <span class="tech-tag">Nexys A7</span>
+        <span class="tech-tag">Digital Filtering</span>
+        <span class="tech-tag">FSM</span>
+        <span class="tech-tag">XADC</span>
+      </div>
+
+      <div class="project-actions">
+        <a class="btn btn-primary" href="assets/docs/n7/Sujet_TP_VHDL_ENSEEIHT.pdf" target="_blank" rel="noopener noreferrer">View Lab Subject PDF →</a>
+      </div>
+    </article>
+
+    <!-- 3. PIC18F45K22 Embedded Systems -->
+    <article id="pic-microcontroleur" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semester S7 · ENSEEIHT 3EA · 2026</span>
+        <span class="status-badge status-badge--progress">In Progress</span>
+      </div>
+      <h2 class="card-title">Embedded Systems on PIC18F45K22 Microcontroller</h2>
+      <p class="project-subtitle">Low-Level Embedded Programming • Hardware Peripherals &amp; ADC</p>
+      <p class="body-text">
+        Embedded C development on a <strong>PIC18F45K22</strong> microcontroller: low-level hardware register configuration, GPIO control (LED chasers), and analog signal acquisition using the built-in <strong>ADC</strong>.
+      </p>
+      <ul class="clean-list">
+        <li>Hands-on work with the PIC18F45K22 architecture and direct configuration of clock, GPIO (<code>TRIS</code>, <code>LAT</code>, <code>PORT</code>), and interrupt registers.</li>
+        <li>Implementation of LED chaser sequences and hardware timing routines.</li>
+        <li>Configuration and use of the Analog-to-Digital Converter (ADC) for real-time analog voltage acquisition and processing.</li>
+      </ul>
+
+      <div class="pic-arch-card" role="img" aria-label="PIC18F45K22 hardware architecture diagram: Clock & Timers, GPIO LED Chasers, 10-bit ADC, and Interrupts">
+        <svg class="pic-arch-svg" viewBox="0 0 840 164" xmlns="http://www.w3.org/2000/svg">
+          <rect x="295" y="16" width="250" height="132" rx="14" fill="#004aad"/>
+          <text x="420" y="58" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700">PIC18F45K22</text>
+          <text x="420" y="82" text-anchor="middle" fill="#dbeafe" font-family="JetBrains Mono, monospace" font-size="12">8-bit MCU · Embedded C</text>
+          <rect x="335" y="98" width="170" height="32" rx="8" fill="#00357d"/>
+          <text x="420" y="118" text-anchor="middle" fill="#93c5fd" font-family="JetBrains Mono, monospace" font-size="11.5">Direct Register Control</text>
+
+          <line x1="215" y1="48" x2="295" y2="48" stroke="#004aad" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="215" y1="116" x2="295" y2="116" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="545" y1="48" x2="625" y2="48" stroke="#004aad" stroke-width="2" stroke-dasharray="5 4"/>
+          <line x1="545" y1="116" x2="625" y2="116" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="5 4"/>
+
+          <rect x="16" y="18" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="115" y="42" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Clock &amp; Timers</text>
+          <text x="115" y="61" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">Hardware Delays &amp; IRQ</text>
+
+          <rect x="16" y="88" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="115" y="112" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">Analog Input</text>
+          <text x="115" y="131" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">Real-Time Voltage Sampling</text>
+
+          <rect x="625" y="18" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="725" y="42" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">GPIO (TRIS / LAT / PORT)</text>
+          <text x="725" y="61" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">LED Chaser Sequences</text>
+
+          <rect x="625" y="88" width="199" height="58" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="725" y="112" text-anchor="middle" fill="#111827" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="700">10-bit ADC Module</text>
+          <text x="725" y="131" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="11">ADCON · Acquisition &amp; Readout</text>
+        </svg>
+      </div>
+
+      <div class="tech-tags">
+        <span class="tech-tag">Embedded C</span>
+        <span class="tech-tag">PIC18F45K22</span>
+        <span class="tech-tag">ADC</span>
+        <span class="tech-tag">Hardware Registers</span>
+        <span class="tech-tag">Microcontroller</span>
+      </div>
+    </article>
+
+    <!-- 4. C++ OOP Circuit Simulator -->
+    <article id="cpp-poo-simulation-circuits" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">Semester S7 · ENSEEIHT 3EA · 2026 · Pair: Daniel</span>
+        <span class="status-badge status-badge--done">Completed</span>
+      </div>
+      <h2 class="card-title">Object-Oriented Electronic Circuit Simulator in C++</h2>
+      <p class="project-subtitle">C++ Design Project • Class Hierarchy, Polymorphism &amp; ODE Solvers</p>
+      <p class="body-text">
+        Development of a modular time-domain simulator for 1st- and 2nd-order electronic circuits in object-oriented <strong>C++</strong>, combining 5 voltage sources, 4 circuits, and 3 numerical ODE solvers (<strong>Euler</strong>, <strong>Heun</strong>, <strong>RK4</strong>).
+      </p>
+      <ul class="clean-list">
+        <li>Object-oriented architecture with two coupled class hierarchies (<code>sources.h</code> and <code>circuit.h</code>), 3-level inheritance, abstract base classes, and dynamic binding via a polymorphic <code>source* ve</code> pointer.</li>
+        <li>Modeled 5 excitation sources (step, rectangular pulse, square wave, triangle, sine) and 4 circuits: RC low-pass (A), diode RC (B), series RLC (C), and parallel RLC (D) — 20 simulated test cases.</li>
+        <li>Implemented and benchmarked explicit Euler, 2nd-order Heun, and 4th-order Runge-Kutta (RK4) solvers for accuracy and stability, exporting v<sub>e</sub>(t)/v<sub>s</sub>(t) waveforms for MATLAB/Python plotting.</li>
+      </ul>
+
+      <div class="n7-gallery-3">
+        <figure class="media-figure">
+          <img src="assets/images/n7/poo_comparaison_methodes.png" alt="Accuracy and stability comparison between Euler, Heun, and RK4 ODE solvers" loading="lazy" decoding="async" width="1283" height="427">
+          <figcaption>Benchmark comparison — Euler vs. Heun vs. RK4 solvers</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/poo_circuit_C_sinusoidale.png" alt="Series RLC circuit C time-domain response under sinusoidal excitation" loading="lazy" decoding="async" width="614" height="398">
+          <figcaption>Series RLC circuit (C) under sinusoidal excitation</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/poo_courbes_ve_vs.png" alt="Simulated input ve(t) and output vs(t) waveforms across circuit configurations" loading="lazy" decoding="async" width="1679" height="1011">
+          <figcaption>Simulated v<sub>e</sub>(t) / v<sub>s</sub>(t) waveforms across test configurations</figcaption>
+        </figure>
+      </div>
+
+      <div class="tech-tags">
+        <span class="tech-tag">C++</span>
+        <span class="tech-tag">OOP</span>
+        <span class="tech-tag">Polymorphism</span>
+        <span class="tech-tag">Euler / Heun / RK4</span>
+        <span class="tech-tag">ODE Simulation</span>
+        <span class="tech-tag">MATLAB</span>
+      </div>
+
+      <div class="project-actions">
+        <a class="btn btn-primary" href="assets/docs/n7/Rapport_POO_Cpp_Circuits.pdf" target="_blank" rel="noopener noreferrer">View Project Report PDF →</a>
+      </div>
+    </article>
+
+    <!-- 5. Technical Documentation in LaTeX -->
+    <article id="latex-overleaf-prism" class="card project-anchor" data-category="school">
+      <div class="project-meta-row">
+        <span class="section-label">ENSEEIHT 3EA · Ongoing Technical Skill</span>
+        <span class="status-badge status-badge--ongoing">Transversal Skill</span>
+      </div>
+      <h2 class="card-title">Technical &amp; Scientific Documentation in LaTeX</h2>
+      <p class="project-subtitle">Overleaf &amp; Prism • Modular Templates, TikZ Diagrams &amp; Technical Datasheets</p>
+      <p class="body-text">
+        Authoring of engineering project reports and industry-style technical datasheets in <strong>LaTeX</strong> (<strong>Overleaf</strong> and <strong>Prism</strong>), featuring custom document classes, TikZ UML/circuit diagrams, and vector graphics.
+      </p>
+      <ul class="clean-list">
+        <li>Modular multi-file architecture (<code>main.tex</code>, separate sections, appendices, custom class files) used across the C++ OOP report and the 300 kHz PLL technical datasheet.</li>
+        <li>Creation of UML class diagrams and electronic schematics directly in <strong>TikZ/LaTeX</strong>, integration of vector PDF plots, and rigorous mathematical typesetting.</li>
+        <li>Collaborative workflow using Overleaf and Prism to produce clean, reproducible, publication-grade engineering deliverables.</li>
+      </ul>
+
+      <div class="n7-gallery-2">
+        <figure class="media-figure">
+          <img src="assets/images/n7/poo_comparaison_methodes.png" alt="Vector plot layout integrated in the LaTeX C++ OOP report" loading="lazy" decoding="async" width="1283" height="427">
+          <figcaption>Vector figure integration — C++ OOP engineering report</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/images/n7/pll_xor_caracterisation.png" alt="Technical datasheet figure layout for the 300 kHz PLL" loading="lazy" decoding="async" width="800" height="1105">
+          <figcaption>Industry-style datasheet formatting — 300 kHz PLL</figcaption>
+        </figure>
+      </div>
+
+      <div class="tech-tags">
+        <span class="tech-tag">LaTeX</span>
+        <span class="tech-tag">Overleaf</span>
+        <span class="tech-tag">Prism</span>
+        <span class="tech-tag">TikZ</span>
+        <span class="tech-tag">Technical Documentation</span>
+      </div>
+
+      <div class="project-actions">
+        <a class="btn btn-primary" href="assets/docs/n7/Rapport_POO_Cpp_Circuits.pdf" target="_blank" rel="noopener noreferrer">View LaTeX Report PDF →</a>
+        <a class="btn btn-outline" href="assets/docs/n7/TP_PLL_Datasheet_300kHz.pdf" target="_blank" rel="noopener noreferrer">View PLL Datasheet PDF →</a>
+      </div>
+    </article>
 
     <!-- PPG Biomedical Sensor -->
     <article id="ppg-sensor" class="card project-anchor" data-category="school">
