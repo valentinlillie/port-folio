@@ -383,6 +383,56 @@
       font-size: 13.5px;
     }
 
+    .profile-circles--7 {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 8px;
+      flex: 1;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 34px;
+      width: 100%;
+    }
+
+    .profile-circles--7 .p-medallion {
+      gap: 9px;
+      width: 225px;
+      transform: none !important;
+    }
+
+    .profile-circles--7 .p-ring {
+      width: 146px;
+      height: 146px;
+    }
+
+    .profile-circles--7 .p-ring::before {
+      border-width: 7px;
+    }
+
+    .profile-circles--7 .p-photo {
+      width: 122px;
+      height: 122px;
+    }
+
+    .profile-circles--7 .p-photo img.logo-fit {
+      padding: 12px;
+    }
+
+    .profile-circles--7 .p-caption {
+      font-size: 16px;
+    }
+
+    .profile-circles--7 .p-caption span {
+      font-size: 12.8px;
+    }
+
     .stack-strip {
       display: flex;
       align-items: center;
@@ -1141,62 +1191,85 @@
         <div class="pad-slide">
           <h2 class="stitle">Mon Profil</h2>
 
-          <div class="profile-circles profile-circles--5">
-            <div class="p-medallion">
-              <div class="p-ring">
-                <div class="p-photo">
-                  <img class="logo-fit" src="assets/media/7robot/7robot-logo-2026-2027.svg" alt="Nouveau logo du club étudiant 7Robot">
+          <div class="profile-circles--7">
+            <div class="profile-row">
+              <div class="p-medallion">
+                <div class="p-ring">
+                  <div class="p-photo">
+                    <img class="logo-fit" src="assets/media/7robot/7robot-logo-2026-2027.svg" alt="Nouveau logo du club étudiant 7Robot">
+                  </div>
                 </div>
+                <div class="p-caption">Président 7Robot<span>Club étudiant · 8<sup>e</sup>/108 (CDFR 2026)</span></div>
               </div>
-              <div class="p-caption">Président 7Robot<span>Club étudiant · 8<sup>e</sup>/108 (CDFR 2026)</span></div>
+
+              <div class="p-medallion">
+                <div class="p-ring">
+                  <div class="p-photo">
+                    <img src="assets/media/atelier-formation-7robot.jpg" alt="Ateliers de formation robotique" style="object-position: center 42%;">
+                  </div>
+                </div>
+                <div class="p-caption">Ateliers robotique<span>Formations CAO &amp; embarqué</span></div>
+              </div>
+
+              <div class="p-medallion">
+                <div class="p-ring">
+                  <div class="p-photo">
+                    <img src="assets/media/laero/laero-pcb-bare.jpg?v=2" alt="Conception de PCB KiCad">
+                  </div>
+                </div>
+                <div class="p-caption">Conception PCB<span>KiCad · MICROMEGAS</span></div>
+              </div>
+
+              <div class="p-medallion">
+                <div class="p-ring">
+                  <div class="p-photo">
+                    <img src="assets/media/vhdl-be-simu.jpg" alt="Simulation Vivado du filtre passe-haut en VHDL (BE FPGA)">
+                  </div>
+                </div>
+                <div class="p-caption">BE VHDL / FPGA<span>Artix-7 · Filtre HP &amp; Vivado</span></div>
+              </div>
             </div>
 
-            <div class="p-medallion">
-              <div class="p-ring">
-                <div class="p-photo">
-                  <img src="assets/media/atelier-formation-7robot.jpg" alt="Ateliers de formation robotique" style="object-position: center 42%;">
+            <div class="profile-row">
+              <div class="p-medallion">
+                <div class="p-ring">
+                  <div class="p-photo">
+                    <img src="assets/media/robot2027/robot2027-gripper-proto.jpg" alt="Banc de test du préhenseur pneumatique et de l'ascenseur du robot 2027">
+                  </div>
                 </div>
+                <div class="p-caption">Bancs de test<span>RP2040 · Bras &amp; pompes 2027</span></div>
               </div>
-              <div class="p-caption">Ateliers robotique<span>Formations CAO &amp; embarqué</span></div>
-            </div>
 
-            <div class="p-medallion">
-              <div class="p-ring">
-                <div class="p-photo">
-                  <img src="assets/media/laero/laero-pcb-bare.jpg?v=2" alt="Conception de PCB KiCad">
+              <div class="p-medallion">
+                <div class="p-ring">
+                  <div class="p-photo">
+                    <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg?v=2" alt="Impression 3D et prototypage mécanique">
+                  </div>
                 </div>
+                <div class="p-caption">Impression 3D<span>Prototypage &amp; SolidWorks</span></div>
               </div>
-              <div class="p-caption">Conception PCB<span>KiCad · MICROMEGAS</span></div>
-            </div>
 
-            <div class="p-medallion">
-              <div class="p-ring">
-                <div class="p-photo">
-                  <img src="assets/media/robot2027/robot2027-gripper-proto.jpg" alt="Banc de test du préhenseur pneumatique et de l'ascenseur du robot 2027">
+              <div class="p-medallion">
+                <div class="p-ring">
+                  <div class="p-photo">
+                    <img src="assets/media/marathon-cote-indigo.jpg?v=2" alt="Marathon Côte Indigo et Trail des Crêtes Vosgiennes 34 km" style="object-position: center 25%;">
+                  </div>
                 </div>
+                <div class="p-caption">Endurance<span>Marathon 42 km &amp; Trail 34 km</span></div>
               </div>
-              <div class="p-caption">Bancs de test<span>RP2040 · Bras &amp; pompes 2027</span></div>
-            </div>
-
-            <div class="p-medallion">
-              <div class="p-ring">
-                <div class="p-photo">
-                  <img src="assets/media/robot2027/robot2027-pneumatic-real.jpg?v=2" alt="Impression 3D et prototypage mécanique">
-                </div>
-              </div>
-              <div class="p-caption">Impression 3D<span>Prototypage &amp; SolidWorks</span></div>
             </div>
           </div>
 
-          <div class="stack-strip">
+          <div class="stack-strip" style="margin-top: 8px;">
             <span class="stack-pill stack-pill--accent">C</span>
             <span class="stack-pill stack-pill--accent">C++</span>
             <span class="stack-pill stack-pill--accent">Python</span>
-            <span class="stack-pill stack-pill--accent">VHDL</span>
+            <span class="stack-pill stack-pill--accent">VHDL / FPGA</span>
+            <span class="stack-pill">MATLAB</span>
             <span class="stack-pill">KiCad</span>
             <span class="stack-pill">SolidWorks</span>
           </div>
-          <p style="margin: 10px 0 0; text-align: center; font-family: var(--font-m); font-size: 13px; color: var(--ink-2);">
+          <p style="margin: 8px 0 0; text-align: center; font-family: var(--font-m); font-size: 13px; color: var(--ink-2);">
             Outil réflexif MBTI : <strong>INTJ-T (Architecte)</strong> — vision systémique, autonomie &amp; amélioration continue
           </p>
 
@@ -1519,7 +1592,7 @@
     <div class="tb-group">
       <button type="button" class="tb-btn" id="btnTheme" title="Basculer thème clair / sombre">Thème</button>
       <button type="button" class="tb-btn" id="btnFullscreen" title="Plein écran (F)">Plein écran (F)</button>
-      <a class="tb-btn tb-btn--primary" href="assets/ppp/Presentation_PPP_Valentin_Lillie.pdf?v=3" download="Presentation_PPP_Valentin_Lillie.pdf" title="Télécharger le PDF 16:9 (8 pages)">Télécharger PDF</a>
+      <a class="tb-btn tb-btn--primary" href="assets/ppp/Presentation_PPP_Valentin_Lillie.pdf?v=4" download="Presentation_PPP_Valentin_Lillie.pdf" title="Télécharger le PDF 16:9 (8 pages)">Télécharger PDF</a>
     </div>
   </nav>
 
