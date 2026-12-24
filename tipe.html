@@ -320,38 +320,221 @@
       </details>
     </section>
 
-    <!-- Step 2: Python GUI & Computer Vision -->
+    <!-- Step 2: Python Global Orchestration, OpenCV Vision & Serial Control -->
     <section class="card" aria-labelledby="vision-heading">
-      <span class="section-label">Step 2 · Computer Vision &amp; Interface (Python / OpenCV / Tkinter)</span>
-      <h2 id="vision-heading" class="card-title">Annular HSV Color Detection &amp; Interactive Control GUI</h2>
+      <span class="section-label">Step 2 · Global Orchestration, Vision &amp; Control (Python / OpenCV / Tkinter)</span>
+      <h2 id="vision-heading" class="card-title">Python Control Hub (1,265 Lines), Annular HSV Vision &amp; Serial Pipeline</h2>
       <p class="body-text">
-        Because the 6 center caps are drilled to couple onto the stepper shafts, the middle of each center sticker is dark/empty. To handle this cleanly, the OpenCV pipeline samples the 8 outer stickers in a <code>10 px</code> square, while sampling the <strong>center sticker over an annular square ring <code>B₂ \ B₁</code></strong> (between <code>30 px</code> and <code>60 px</code> in L1 norm) matched against dedicated <code>*_mid</code> color references.
+        The entire physical robot is orchestrated by a single master Python script (<code>Interface_recodée.py</code>, <strong>1,265 lines</strong> — <code>tkinter</code>, <code>cv2</code>, <code>numpy</code>, <code>subprocess</code>, <code>pyserial</code>). It manages the live 54-sticker cube state, drives the interactive 2D net GUI, runs real-time OpenCV annular HSV color capture, bridges Windows to the OCaml solver under WSL via 5 pivot text files, and streams moves to the Arduino Uno through a 1-move-ahead pipelined serial loop.
       </p>
-      <ul class="clean-list">
-        <li><strong>1-NN HSV classification:</strong> <code>color_px_cam</code> minimizes Euclidean L2 distance in HSV space (far more robust to lighting shifts than RGB thresholds) after correcting webcam anamorphosis (<code>cv2.resize</code> with <code>fx = 1.4</code>).</li>
-        <li><strong>Live multi-room calibration:</strong> Saved environment presets (<code>Plage Chambre</code>, <code>Plage Lycee</code>) plus an interactive 100-sample calibration mode (<code>creer_nv_plage</code>).</li>
-        <li><strong>Bidirectional Tkinter GUI:</strong> Manual 2D net editing, non-canceling random scrambler (10–20 moves), 24 single-move buttons, and full OCaml ↔ Python state sync.</li>
-      </ul>
-      <div class="ninja-hero-grid">
-        <figure class="media-figure">
-          <img src="assets/media/tipe/tipe-camera-setup.jpg" alt="3D-printed webcam mount and modified Rubik's Cube on alignment stand for color capture" loading="lazy" decoding="async" width="1400" height="951">
-          <figcaption>3D-printed camera rig &amp; cube alignment stand</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="assets/media/tipe/tipe-camera-gui.jpg" alt="Live Python Tkinter GUI with OpenCV webcam feed sampling the 9 stickers of a cube face" loading="lazy" decoding="async" width="1400" height="885">
-          <figcaption>Live Python GUI — OpenCV 9-sticker sampling, OCaml bridge &amp; Arduino controls</figcaption>
-        </figure>
-      </div>
-      <div class="ninja-hero-grid" style="margin-bottom: 0;">
-        <figure class="media-figure">
-          <img src="assets/media/tipe/tipe-camera-annular.png" alt="OpenCV sampling overlay showing the 8 outer squares and the concentric annular square ring B2 minus B1 around the drilled center cap" loading="lazy" decoding="async" width="1200" height="644" style="background:#0f172a; object-fit:contain;">
-          <figcaption>OpenCV sampling masks — concentric annular ring <code>B₂ \ B₁</code> avoiding the drilled center cap</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="assets/media/tipe/tipe-hsv-cylinder.jpg" alt="HSV color cylinder diagram explaining hue, saturation, and value separation" loading="lazy" decoding="async" width="640" height="480" style="background:#ffffff; object-fit:contain;">
-          <figcaption>HSV color space used for 1-NN Euclidean L2 sticker classification</figcaption>
-        </figure>
-      </div>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="assets/media/tipe/tipe-svg-pipeline-en.svg" alt="End-to-end system orchestration diagram from OpenCV capture and Python cube dict through 5 pivot files and WSL OCaml to pipelined Arduino serial actuation" loading="lazy" decoding="async" width="1160" height="330" style="background:#ffffff;">
+        <figcaption>Global end-to-end orchestration pipeline driven by <code>Interface_recodée.py</code> (~2 s software + ~5 s physical = ~7 s total)</figcaption>
+      </figure>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="assets/media/tipe/tipe-py-gui-full.png" alt="Complete Python Tkinter full-screen control interface showing the 2D unfolded cube net, OCaml cube literal, and all four control panels" loading="lazy" decoding="async" width="1400" height="836" style="background:#ffffff;">
+        <figcaption>Full-screen Tkinter control hub — 2D unfolded net (<code>1176×881 px</code>), live OCaml cube literal &amp; 4 control panels (<code>Général</code>, <code>Interface</code>, <code>Caméra</code>, <code>Arduino</code>)</figcaption>
+      </figure>
+
+      <!-- Python Accordion 1: Cube Data Model & Tkinter GUI Architecture -->
+      <details class="algo-details" open>
+        <summary>1. Global Cube State (<code>cube</code> Dict), 2D Tkinter Net &amp; 24 Unitary Controls</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            Every input channel converges onto a single source of truth: a Python dictionary <code>cube[(face, row, col)]</code> mapping 3-tuples across the 6 faces (<code>Bas, Devant, Droite, Derriere, Gauche, Haut</code>) to French color tokens (<code>Blanc, Bleu, Rouge, Vert, Orange, Jaune</code>), paired with bidirectional lookup tables (<code>d_ocaml_to_tk</code> / <code>d_tk_to_ocaml</code>) for the Tkinter <code>Canvas</code> (<code>cote = 90 px</code>, <code>1176×881 px</code>).
+          </p>
+          <ul class="clean-list">
+            <li><strong>Direct 2D net editing:</strong> Left-click (<code>&lt;Button-1&gt;</code> → <code>selectionner_ASC</code>) and right-click (<code>&lt;Button-3&gt;</code> → <code>selectionner_DESC</code>) cycle any sticker through the 6 colors and instantly regenerate the OCaml literal (<code>generetext_dic_ocaml</code>).</li>
+            <li><strong>Toggleable workspace (<code>changer_menu</code>):</strong> Switches between the live OCaml cube text box (<code>E_OCaml</code>, parseable back via <code>affiche_cube</code>) and <strong>24 unitary move buttons</strong> (12 face turns, 6 slices <code>M/S/E</code>, 6 whole-cube rotations <code>X/Y/Z</code>).</li>
+            <li><strong>Anti-cancellation random scrambler (<code>genere_mvts</code>):</strong> Picks 11 to 21 random moves with a <code>while candidat == oppose(ancien)</code> guard preventing redundant backtracks (e.g. <code>R</code> immediately followed by <code>R'</code>).</li>
+          </ul>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="assets/media/tipe/tipe-svg-gui-flow-en.svg" alt="Tkinter event and data-flow architecture showing all four user input paths converging on the central cube dictionary" loading="lazy" decoding="async" width="1120" height="350" style="background:#ffffff;">
+            <figcaption>Tkinter event architecture — all 4 input paths converge on the single <code>cube[(face, row, col)]</code> state</figcaption>
+          </figure>
+          <div class="tipe-photo-grid" style="margin-bottom: 0;">
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-gui-24moves.png" alt="Tkinter menu showing the 24 unitary Rubik's Cube move buttons including face, slice, and whole-cube rotations" loading="lazy" decoding="async" width="1400" height="727">
+              <figcaption>24 unitary move buttons (<code>D..U</code>, <code>M/S/E</code>, <code>X/Y/Z</code>)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-gui-cam-panel.png" alt="Tkinter Camera control panel with camera index selector, lighting profile badge, and calibration buttons" loading="lazy" decoding="async" width="1400" height="1009">
+              <figcaption><code>~ Caméra ~</code> panel &amp; lighting profile switcher</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-gui-ctrl-panel.png" alt="Tkinter General and Arduino control panels with scramble, solve, and serial toggle buttons" loading="lazy" decoding="async" width="1400" height="1335">
+              <figcaption><code>~ Général ~</code> &amp; <code>~ Arduino ~</code> control panels</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-dict-map.png" alt="Diagram mapping a 3x3 cube face to Python dictionary keys (face, row, col) and color strings" loading="lazy" decoding="async" width="742" height="393">
+              <figcaption>3×3 face → Python dict <code>('Devant', i, j)</code></figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Python Accordion 2: 54-Line Serialization & WSL Bridge -->
+      <details class="algo-details">
+        <summary>2. 54-Line Cube Serialization &amp; Windows ↔ WSL OCaml Subprocess Bridge</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            To call the compiled OCaml bytecode cleanly from Windows without spawning a console window, <code>exec_OCaml()</code> runs <code>subprocess.run(["wsl", "ocamlrun", ".../resolution_exe"], creationflags=subprocess.CREATE_NO_WINDOW)</code>. Both runtimes exchange state deterministically through <strong>5 pivot text files</strong> in <code>fichiers_textes/</code>:
+          </p>
+          <ul class="clean-list">
+            <li><strong>54-line row-major serialization (<code>ecrire_cube</code>):</strong> Dumps <code>cube[(f, i, j)]</code> in strict face order <code>Bas → Devant → Droite → Derriere → Gauche → Haut</code> (<code>cube_from_py.txt</code>), reconstructed symmetrically by OCaml’s <code>make_cube_with_txt</code>.</li>
+            <li><strong>Dual-mode dispatch (<code>fonction.txt</code>):</strong> Python writes either <code>"resolution"</code> (runs full CFOP solver → writes <code>mvts_from_ocaml.txt</code>) or <code>"suite_mvt"</code> (applies <code>mvts_from_py.txt</code> → writes updated 54-line <code>cube_from_ocaml.txt</code> to keep the GUI visually synchronized).</li>
+          </ul>
+          <div class="tipe-photo-grid">
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-scan-order.png" alt="Unfolded Rubik's Cube net annotated with row-major scanning arrows showing the 54-line serialization order" loading="lazy" decoding="async" width="1400" height="648">
+              <figcaption>54-line scan order (<code>Bas → Haut</code>, row-major)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-txt-to-ocaml.png" alt="Diagram showing cube_from_py.txt parsed into OCaml face arrays by create_face and make_cube_with_txt" loading="lazy" decoding="async" width="1400" height="882">
+              <figcaption><code>cube_from_py.txt</code> → OCaml <code>make_cube_with_txt</code></figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-schema-oc-py.png" alt="Bidirectional architecture diagram of the 5 pivot text files exchanged between Python and OCaml" loading="lazy" decoding="async" width="553" height="535">
+              <figcaption>Bidirectional 5-file IPC contract (Python ↔ OCaml)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-fonction-dispatch.png" alt="Dispatch diagram of fonction.txt switching OCaml between resolution and suite_mvts modes" loading="lazy" decoding="async" width="664" height="392">
+              <figcaption><code>fonction.txt</code> dispatch (<code>resolution</code> vs <code>suite_mvt</code>)</figcaption>
+            </figure>
+          </div>
+          <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+            <img src="assets/media/tipe/tipe-py-subprocess.png" alt="Diagram of the Python subprocess.run call invoking wsl ocamlrun resolution_exe" loading="lazy" decoding="async" width="714" height="354" style="background:#ffffff; max-height:260px; object-fit:contain;">
+            <figcaption>Silent WSL invocation — <code>subprocess.run(["wsl", "ocamlrun", "resolution_exe"], creationflags=CREATE_NO_WINDOW)</code></figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <!-- Python Accordion 3: OpenCV Annular HSV Vision & 1-NN Classifier -->
+      <details class="algo-details" open>
+        <summary>3. OpenCV Annular HSV Vision (<code>B₂ \ B₁</code>), 1-NN L₂ Classification &amp; Live Calibration</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            Because all 6 center caps are drilled to couple onto the NEMA 17 motor shafts, the middle of each center sticker is dark/empty. <code>lance_video()</code> first corrects webcam horizontal squeeze (<code>cv2.resize</code> with <code>fx = 1.4</code>), overlays a <code>390×390 px</code> 3×3 grid (<code>pas = 130 px</code>), and applies two distinct sampling masks in <code>moyenne_cam()</code>:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Dual sampling geometry:</strong> The 8 outer stickers average a solid <code>21×21</code> square (<strong>441 px</strong>), while the center sticker averages the 4 corner quadrants of the <strong>hollow annular square <code>B₂(60) \ B₁(30)</code></strong> (<code>|i| &gt; 30 and |j| &gt; 30</code> ⇒ <strong>3,600 px</strong>), completely excluding the black 3D-printed socket.</li>
+            <li><strong>1-NN Euclidean (L₂) classifier in 3D HSV (<code>color_px_cam</code>):</strong> Minimizes <code>‖HSV − centroid(c)‖₂</code> against separate outer (<code>color</code>) and center (<code>color_mid</code>) references — far more robust to ambient brightness changes than RGB thresholds.</li>
+            <li><strong>100-frame live calibration (<code>creer_nv_plage</code>):</strong> Captures <code>N = 100</code> frames per color (800 outer + 100 center samples) to build custom room profiles alongside built-in <code>Plage Chambre</code> and <code>Plage Lycee</code> presets; keyboard keys <code>[Any]</code> / <code>[S]</code> / <code>[P]</code> / <code>[Esc]</code> step through all 6 faces (<code>Bas → Haut</code>).</li>
+          </ul>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="assets/media/tipe/tipe-svg-annular-en.svg" alt="Technical diagram of the OpenCV 3x3 sampling grid showing 21x21 outer squares, hollow annular center mask B2 minus B1, 1-NN L2 formula, and 100-frame dual calibration" loading="lazy" decoding="async" width="1120" height="420" style="background:#ffffff;">
+            <figcaption>Exact OpenCV sampling geometry (<code>21×21</code> outer vs <code>B₂(60)\B₁(30)</code> annular center) &amp; 100-frame dual calibration</figcaption>
+          </figure>
+          <div class="ninja-hero-grid">
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-camera-setup.jpg" alt="3D-printed webcam mount and modified Rubik's Cube on alignment stand for color capture" loading="lazy" decoding="async" width="1400" height="951">
+              <figcaption>3D-printed camera rig &amp; cube alignment stand</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-camera-gui.jpg" alt="Live Python Tkinter GUI with OpenCV webcam feed sampling the 9 stickers of a cube face" loading="lazy" decoding="async" width="1400" height="885">
+              <figcaption>Live Python GUI — OpenCV 9-sticker sampling &amp; real-time net update</figcaption>
+            </figure>
+          </div>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="assets/media/tipe/tipe-camera-annular.png" alt="OpenCV sampling overlay showing the 8 outer squares and the concentric annular square ring B2 minus B1 around the drilled center cap" loading="lazy" decoding="async" width="1200" height="644" style="background:#0f172a; object-fit:contain;">
+            <figcaption>Live OpenCV window — 8 outer masks + concentric annular ring <code>B₂ \ B₁</code> avoiding the drilled center cap</figcaption>
+          </figure>
+          <div class="tipe-photo-grid" style="margin-bottom: 0;">
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-hsv-3d-1.png" alt="GeoGebra 3D scatter plot of the 6 calibrated HSV color centroids and an unknown captured sticker point C" loading="lazy" decoding="async" width="1400" height="694">
+              <figcaption>3D HSV centroids (<code>W, B, R, G, O, Y</code>) + sample <code>C</code></figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-hsv-3d-2.png" alt="GeoGebra 3D visualization of Euclidean L2 distance vectors from unknown sticker C to all 6 HSV centroids selecting nearest neighbor Yellow" loading="lazy" decoding="async" width="1400" height="696">
+              <figcaption>1-NN L₂ distance vectors selecting nearest color <code>Y</code></figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-hsv-cylinder.jpg" alt="HSV color cylinder diagram explaining hue, saturation, and value separation" loading="lazy" decoding="async" width="640" height="480">
+              <figcaption>HSV cylinder — separates Hue from lighting (V)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-rgb-cube.png" alt="RGB color cube diagram illustrating why lighting changes shift all three channels simultaneously" loading="lazy" decoding="async" width="1200" height="900">
+              <figcaption>RGB cube (rejected: sensitive to ambient light shifts)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Python Accordion 4: 1-Move-Ahead Pipelined Arduino Serial Protocol -->
+      <details class="algo-details">
+        <summary>4. 1-Move-Ahead Pipelined Serial Protocol (<code>pyserial</code> 9,600 Bd ↔ Arduino UART)</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            Opening <code>serial.Serial('COM3', 9600)</code> triggers an Arduino Uno DTR reset (handled by <code>time.sleep(2)</code> in <code>activate_arduino</code>). Naive send-and-wait serial loops waste milliseconds of USB round-trip latency between every quarter-turn, whereas flooding the port overflows Arduino’s 64-byte hardware RX buffer. <code>send_arduino()</code> solves both with a <strong>1-move-ahead pipeline</strong>:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Zero-idle pre-load:</strong> Move #1 (<code>"R "</code>) is transmitted immediately without waiting; Move #2 (<code>"U' "</code>) is sent right behind it into Arduino’s 64-byte UART RX buffer while motor #1 is physically executing its <code>50 ms</code> turn + <code>20 ms</code> settle.</li>
+            <li><strong>Deterministic ACK pacing:</strong> After each subsequent move, Python blocks on <code>ser.readline()</code> until Arduino replies <code>"0"</code> (move complete), ensuring Move <em>k+1</em> starts instantaneously with zero dead time.</li>
+            <li><strong>Thermal safety shutdown:</strong> The final <code>"end "</code> token tells Arduino to pull <code>enablePin</code> (<code>D13</code>) <code>HIGH</code> (cutting current to all 6 A4988 drivers) and reply <code>"1"</code>.</li>
+          </ul>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="assets/media/tipe/tipe-svg-serial-en.svg" alt="Swimlane timing diagram of the 1-move-ahead pipelined serial protocol between Python, Arduino 64-byte UART RX buffer, and NEMA 17 motors" loading="lazy" decoding="async" width="1120" height="360" style="background:#ffffff;">
+            <figcaption>1-move-ahead UART pipeline timing diagram — zero inter-move USB dead time + safe <code>"end "</code> shutdown</figcaption>
+          </figure>
+          <div class="ninja-hero-grid" style="margin-bottom: 0;">
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-ar-sch.png" alt="Original TIPE slide diagram illustrating Python-to-Arduino serial move streaming and acknowledgment" loading="lazy" decoding="async" width="774" height="224" style="background:#ffffff; object-fit:contain;">
+              <figcaption>Original TIPE serial handshake overview (Python ↔ Arduino)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-py-ar-code.png" alt="Code excerpt of the Python serial transmission loop sending space-delimited cube moves to Arduino" loading="lazy" decoding="async" width="313" height="243" style="background:#ffffff; object-fit:contain;">
+              <figcaption>Serial transmission excerpt from <code>Interface_recodée.py</code></figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Python Accordion 5: Module Architecture & Safety Guards -->
+      <details class="algo-details">
+        <summary>5. Complete Python Module Map (<code>Interface_recodée.py</code>) &amp; Runtime Error Guards</summary>
+        <div class="algo-details-body">
+          <div class="algo-table-wrap">
+            <table class="algo-table" style="margin-bottom: 6px;">
+              <thead>
+                <tr>
+                  <th>Subsystem</th>
+                  <th>Key Functions</th>
+                  <th>Role &amp; Runtime Error Guards</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>2D Net &amp; State</strong></td>
+                  <td><code>cube</code>, <code>selectionner_ASC/DESC</code>, <code>generetext_dic_ocaml</code></td>
+                  <td>54-sticker dict ↔ <code>1176×881 px</code> Tkinter canvas; checks <code>len(Lp) != 54</code> on OCaml import.</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenCV Vision</strong></td>
+                  <td><code>lance_video</code>, <code>moyenne_cam</code>, <code>color_px_cam</code>, <code>creer_nv_plage</code></td>
+                  <td><code>fx=1.4</code> resize, <code>B₂(60)\B₁(30)</code> ring, 1-NN HSV L₂, 100-frame calibration; guards invalid camera index.</td>
+                </tr>
+                <tr>
+                  <td><strong>WSL ↔ OCaml IPC</strong></td>
+                  <td><code>ecrire_cube</code>, <code>exec_OCaml</code>, <code>exec_resol</code>, <code>faire_mvt_interface</code></td>
+                  <td>5 pivot <code>.txt</code> files + silent <code>wsl ocamlrun</code>; catches empty OCaml output on invalid/unsolvable cubes.</td>
+                </tr>
+                <tr>
+                  <td><strong>Arduino Serial</strong></td>
+                  <td><code>activate_arduino</code>, <code>send_arduino</code>, <code>faire_mvt_moteurs</code></td>
+                  <td><code>COM3</code> @ 9,600 Bd, 1-move-ahead ACK loop, <code>"end "</code> coil disable; guards disconnected port.</td>
+                </tr>
+                <tr>
+                  <td><strong>Scrambler &amp; UX</strong></td>
+                  <td><code>genere_mvts</code>, <code>oppose</code>, <code>melange</code>, <code>make_mvt</code></td>
+                  <td>11–21 non-canceling moves + 24 unitary move buttons synced simultaneously on robot &amp; GUI.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Step 3: Mechanical Design, CAD Iterations & Real Fabrication Progress -->

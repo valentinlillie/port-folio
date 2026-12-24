@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" role="img" aria-label="OPENCV VISION: ANNULAR MASK B₂ \ B₁ &amp; 1-NN EUCLIDEAN HSV CLASSIFIER">
+  <rect width="1120" height="420" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0f172a">OPENCV VISION: ANNULAR MASK B₂ \ B₁ &amp; 1-NN EUCLIDEAN HSV CLASSIFIER</text>
+  <text x="26" y="54" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#475569">Anamorphosis correction fx = 1.4 · 390×390 px grid (stride = 130 px) · Bypassing the drilled center motor coupler</text>
+
+  <!-- Left Panel: 3x3 Sticker Grid with Annular Center -->
+  <rect x="24" y="72" width="410" height="328" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="42" y="96" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#004aad">1. Sampling Geometry (moyenne_cam)</text>
+
+  <!-- 3x3 Face Grid (270x270 centered at x=229, y=244, cell=90) -->
+  <g transform="translate(94,110)">
+    <rect x="0" y="0" width="270" height="270" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="90" y1="0" x2="90" y2="270" stroke="#0f172a" stroke-width="2"/>
+    <line x1="180" y1="0" x2="180" y2="270" stroke="#0f172a" stroke-width="2"/>
+    <line x1="0" y1="90" x2="270" y2="90" stroke="#0f172a" stroke-width="2"/>
+    <line x1="0" y1="180" x2="270" y2="180" stroke="#0f172a" stroke-width="2"/>
+
+    <!-- 8 Outer Sampling Squares (21x21) -->
+    <rect x="34" y="34" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+    <rect x="124" y="34" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+    <rect x="214" y="34" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+    <rect x="34" y="124" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+    <rect x="214" y="124" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+    <rect x="34" y="214" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+    <rect x="124" y="214" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+    <rect x="214" y="214" width="22" height="22" fill="#22c55e" fill-opacity="0.35" stroke="#15803d" stroke-width="2"/>
+
+    <!-- Center Sticker: Annular 4-Quadrant B2(60)\B1(30) -->
+    <rect x="97" y="97" width="76" height="76" fill="none" stroke="#004aad" stroke-width="2" stroke-dasharray="4 3"/>
+    <!-- 4 corner quadrants sampled -->
+    <rect x="97" y="97" width="20" height="20" fill="#3b82f6" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect x="153" y="97" width="20" height="20" fill="#3b82f6" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect x="97" y="153" width="20" height="20" fill="#3b82f6" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect x="153" y="153" width="20" height="20" fill="#3b82f6" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.5"/>
+    <!-- Drilled black coupler hole -->
+    <rect x="117" y="117" width="36" height="36" rx="4" fill="#1e293b" stroke="#dc2626" stroke-width="2"/>
+    <circle cx="135" cy="135" r="10" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="135" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#fca5a5">B₁</text>
+
+    <!-- Labels -->
+    <text x="45" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#15803d">21×21</text>
+    <text x="135" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#dc2626">Black 3D coupler</text>
+    <text x="135" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748b">(excluded: |i|,|j| ≤ 30)</text>
+  </g>
+
+  <!-- Right Panel: Equations & Calibration -->
+  <rect x="454" y="72" width="642" height="328" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="474" y="96" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#004aad">2. 1-NN Classification (L₂ Norm in HSV) &amp; Dual Calibration</text>
+
+  <!-- Math Summary Cards -->
+  <rect x="474" y="110" width="602" height="86" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="490" y="132" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#15803d">• 8 outer stickers: solid square [-10, +10]² ⇒ 21×21 = 441 px</text>
+  <text x="490" y="156" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">• 1 center sticker: 4 quadrants B₂(60) \ B₁(30) ⇒ 3,600 px</text>
+  <text x="490" y="180" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">• L₂ Distance: c* = argmin || HSV_measured − centroid(c) ||₂</text>
+
+  <!-- Calibration Box -->
+  <rect x="474" y="210" width="602" height="106" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="490" y="234" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1e3a8a">Live Calibration (creer_nv_plage · N = 100 frames/color)</text>
+  <text x="490" y="258" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#1e293b">• 8 outer stickers × 100 frames = 800 samples → Color centroid</text>
+  <text x="490" y="279" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#1e293b">• 1 center sticker × 100 frames = 100 samples → Color_mid centroid</text>
+  <text x="490" y="300" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#1e293b">• Built-in lighting presets: Plage Chambre &amp; Plage Lycee (1-click switch)</text>
+
+  <!-- Capture Controls Footer -->
+  <rect x="474" y="330" width="602" height="54" rx="8" fill="#0f172a"/>
+  <text x="775" y="352" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8">lance_video(): [Any Key] Capture Face  ·  [S] Next (Bas→Haut)  ·  [P] Prev  ·  [Esc] Quit</text>
+  <text x="775" y="372" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#94a3b8">cv2.cvtColor(frame, COLOR_BGR2HSV)  →  color_px_cam()  →  add_cube()  →  Tkinter Canvas</text>
+</svg>

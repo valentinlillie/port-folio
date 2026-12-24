@@ -320,38 +320,221 @@
       </details>
     </section>
 
-    <!-- Étape 2 : Vision HSV & Interface Python -->
+    <!-- Étape 2 : Orchestration globale Python, Vision OpenCV & Protocole série -->
     <section class="card" aria-labelledby="vision-heading">
-      <span class="section-label">Étape 2 · Vision par ordinateur &amp; Interface (Python / OpenCV / Tkinter)</span>
-      <h2 id="vision-heading" class="card-title">Échantillonnage annulaire HSV &amp; Interface de pilotage</h2>
+      <span class="section-label">Étape 2 · Orchestration globale, Vision &amp; Pilotage (Python / OpenCV / Tkinter)</span>
+      <h2 id="vision-heading" class="card-title">Superviseur Python (1 265 lignes), Vision HSV annulaire &amp; Série pipelinée</h2>
       <p class="body-text">
-        Les 6 caches centraux du cube étant percés pour accueillir les coupleurs moteurs, le milieu exact de chaque facette centrale apparaît noir/vide. Le pipeline OpenCV échantillonne donc les 8 facettes périphériques dans un carré de rayon <code>10 px</code>, mais calcule la moyenne de la <strong>facette centrale sur une couronne carrée <code>B₂ \ B₁</code></strong> (entre <code>30 px</code> et <code>60 px</code> en norme L1), comparée à un jeu de références dédié (<code>*_mid</code>).
+        L’ensemble du robot est orchestré par un script maître Python (<code>Interface_recodée.py</code>, <strong>1 265 lignes</strong> — <code>tkinter</code>, <code>cv2</code>, <code>numpy</code>, <code>subprocess</code>, <code>pyserial</code>). Il maintient l’état vivant des 54 facettes du cube, anime le patron 2D interactif, exécute la capture caméra OpenCV en espace HSV annulaire, assure la passerelle Windows ↔ WSL/OCaml via 5 fichiers texte pivots et pilote l’Arduino Uno par liaison série pipelinée à 1 coup d’avance.
       </p>
-      <ul class="clean-list">
-        <li><strong>Classification 1-NN en HSV :</strong> <code>color_px_cam</code> minimise la distance euclidienne L2 dans l’espace HSV (bien plus robuste aux variations de lumière que des seuils RGB) après correction d’anamorphose webcam (<code>cv2.resize</code> avec <code>fx = 1,4</code>).</li>
-        <li><strong>Calibration multi-salles en direct :</strong> profils sauvegardés (<code>Plage Chambre</code>, <code>Plage Lycee</code>) et mode de calibration sur 100 échantillons par couleur (<code>creer_nv_plage</code>).</li>
-        <li><strong>Interface Tkinter bidirectionnelle :</strong> édition manuelle du patron 2D, mélangeur aléatoire anti-annulation (10–20 coups), 24 boutons unitaires et synchronisation OCaml ↔ Python.</li>
-      </ul>
-      <div class="ninja-hero-grid">
-        <figure class="media-figure">
-          <img src="../assets/media/tipe/tipe-camera-setup.jpg" alt="Support webcam imprimé en 3D et Rubik's Cube modifié posé sur son socle d'alignement" loading="lazy" decoding="async" width="1400" height="951">
-          <figcaption>Banc d’acquisition caméra &amp; socle d’alignement imprimés en 3D</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="../assets/media/tipe/tipe-camera-gui.jpg" alt="Interface Python Tkinter avec retour webcam OpenCV échantillonnant les 9 facettes d'une face du cube" loading="lazy" decoding="async" width="1400" height="885">
-          <figcaption>Interface Python en direct — détection OpenCV, passerelle OCaml &amp; commandes Arduino</figcaption>
-        </figure>
-      </div>
-      <div class="ninja-hero-grid" style="margin-bottom: 0;">
-        <figure class="media-figure">
-          <img src="../assets/media/tipe/tipe-camera-annular.png" alt="Visualisation des masques OpenCV montrant les 8 carrés périphériques et la couronne carrée concentrique B2 privé de B1 autour du centre percé" loading="lazy" decoding="async" width="1200" height="644" style="background:#0f172a; object-fit:contain;">
-          <figcaption>Masques d’échantillonnage OpenCV — couronne concentrique <code>B₂ \ B₁</code> évitant le centre percé</figcaption>
-        </figure>
-        <figure class="media-figure">
-          <img src="../assets/media/tipe/tipe-hsv-cylinder.jpg" alt="Cylindre de l'espace colorimétrique HSV séparant teinte, saturation et luminosité" loading="lazy" decoding="async" width="640" height="480" style="background:#ffffff; object-fit:contain;">
-          <figcaption>Espace HSV utilisé pour la classification au plus proche voisin (norme L2)</figcaption>
-        </figure>
-      </div>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="../assets/media/tipe/tipe-svg-pipeline-fr.svg" alt="Schéma d'orchestration globale de bout en bout : capture OpenCV et dictionnaire cube Python, 5 fichiers pivots et OCaml sous WSL, puis série pipelinée vers Arduino" loading="lazy" decoding="async" width="1160" height="330" style="background:#ffffff;">
+        <figcaption>Orchestration globale de bout en bout pilotée par <code>Interface_recodée.py</code> (~2 s informatique + ~5 s physique = ~7 s au total)</figcaption>
+      </figure>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="../assets/media/tipe/tipe-py-gui-full.png" alt="Interface complète Python Tkinter en plein écran affichant le patron 2D du cube, la représentation OCaml et les quatre panneaux de commande" loading="lazy" decoding="async" width="1400" height="836" style="background:#ffffff;">
+        <figcaption>Interface de supervision Tkinter — patron 2D (<code>1176×881 px</code>), littéral OCaml en direct &amp; 4 panneaux (<code>Général</code>, <code>Interface</code>, <code>Caméra</code>, <code>Arduino</code>)</figcaption>
+      </figure>
+
+      <!-- Accordéon Python 1 : État global du cube & Interface Tkinter -->
+      <details class="algo-details" open>
+        <summary>1. Gestion globale du cube (dictionnaire <code>cube</code>), Patron 2D Tkinter &amp; 24 boutons unitaires</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            Toutes les entrées convergent vers une source de vérité unique : un dictionnaire Python <code>cube[(face, ligne, col)]</code> associant chaque triplet des 6 faces (<code>Bas, Devant, Droite, Derriere, Gauche, Haut</code>) à sa couleur (<code>Blanc, Bleu, Rouge, Vert, Orange, Jaune</code>), relié par deux tables bijectives (<code>d_ocaml_to_tk</code> / <code>d_tk_to_ocaml</code>) au <code>Canvas</code> Tkinter (<code>cote = 90 px</code>, <code>1176×881 px</code>).
+          </p>
+          <ul class="clean-list">
+            <li><strong>Édition directe sur le patron 2D :</strong> Clic gauche (<code>&lt;Button-1&gt;</code> → <code>selectionner_ASC</code>) et clic droit (<code>&lt;Button-3&gt;</code> → <code>selectionner_DESC</code>) font défiler les 6 couleurs sur n’importe quelle facette et régénèrent instantanément le littéral OCaml (<code>generetext_dic_ocaml</code>).</li>
+            <li><strong>Panneau basculable (<code>changer_menu</code>) :</strong> Alterne entre le champ texte du cube OCaml (<code>E_OCaml</code>, ré-importable via <code>affiche_cube</code>) et un pavé de <strong>24 boutons de mouvements unitaires</strong> (12 faces, 6 tranches <code>M/S/E</code>, 6 rotations globales <code>X/Y/Z</code>).</li>
+            <li><strong>Mélangeur aléatoire anti-annulation (<code>genere_mvts</code>) :</strong> Tire entre 11 et 21 mouvements avec la garde <code>while candidat == oppose(ancien)</code> pour interdire tout retour arrière immédiat (ex. <code>R</code> suivi de <code>R'</code>).</li>
+          </ul>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="../assets/media/tipe/tipe-svg-gui-flow-fr.svg" alt="Architecture événementielle Tkinter montrant les quatre voies d'entrée convergeant vers le dictionnaire central cube" loading="lazy" decoding="async" width="1120" height="350" style="background:#ffffff;">
+            <figcaption>Architecture événementielle Tkinter — les 4 voies d’entrée convergent vers l’état unique <code>cube[(face, ligne, col)]</code></figcaption>
+          </figure>
+          <div class="tipe-photo-grid" style="margin-bottom: 0;">
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-gui-24moves.png" alt="Menu Tkinter des 24 boutons de mouvements unitaires du Rubik's Cube : faces, tranches et rotations globales" loading="lazy" decoding="async" width="1400" height="727">
+              <figcaption>Pavé de 24 mouvements unitaires (<code>D..U</code>, <code>M/S/E</code>, <code>X/Y/Z</code>)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-gui-cam-panel.png" alt="Panneau Caméra de l'interface Tkinter avec sélection de webcam, profil d'éclairage actif et calibration" loading="lazy" decoding="async" width="1400" height="1009">
+              <figcaption>Panneau <code>~ Caméra ~</code> &amp; sélecteur de profil lumineux</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-gui-ctrl-panel.png" alt="Panneaux Général et Arduino de l'interface Tkinter avec boutons mélanger, résoudre et activation série" loading="lazy" decoding="async" width="1400" height="1335">
+              <figcaption>Panneaux <code>~ Général ~</code> &amp; <code>~ Arduino ~</code></figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-dict-map.png" alt="Schéma associant une face 3x3 du cube aux clés du dictionnaire Python (face, ligne, colonne)" loading="lazy" decoding="async" width="742" height="393">
+              <figcaption>Face 3×3 → dictionnaire <code>('Devant', i, j)</code></figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordéon Python 2 : Sérialisation 54 lignes & Passerelle WSL -->
+      <details class="algo-details">
+        <summary>2. Sérialisation 54 lignes &amp; Passerelle Windows ↔ OCaml (WSL) par <code>subprocess</code></summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            Pour exécuter le bytecode OCaml depuis Windows sans ouvrir de fenêtre console, <code>exec_OCaml()</code> lance <code>subprocess.run(["wsl", "ocamlrun", ".../resolution_exe"], creationflags=subprocess.CREATE_NO_WINDOW)</code>. Les deux environnements échangent leurs données de manière déterministe via <strong>5 fichiers texte pivots</strong> dans <code>fichiers_textes/</code> :
+          </p>
+          <ul class="clean-list">
+            <li><strong>Sérialisation 54 lignes ligne par ligne (<code>ecrire_cube</code>) :</strong> Écrit <code>cube[(f, i, j)]</code> dans l’ordre strict <code>Bas → Devant → Droite → Derriere → Gauche → Haut</code> (<code>cube_from_py.txt</code>), reconstruit symétriquement par <code>make_cube_with_txt</code> côté OCaml.</li>
+            <li><strong>Aiguillage double mode (<code>fonction.txt</code>) :</strong> Python écrit soit <code>"resolution"</code> (lance le solveur CFOP complet → génère <code>mvts_from_ocaml.txt</code>), soit <code>"suite_mvt"</code> (applique <code>mvts_from_py.txt</code> → renvoie <code>cube_from_ocaml.txt</code> sur 54 lignes pour garder l’interface visuellement synchronisée).</li>
+          </ul>
+          <div class="tipe-photo-grid">
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-scan-order.png" alt="Patron déplié du Rubik's Cube annoté des flèches de parcours des 54 lignes de sérialisation" loading="lazy" decoding="async" width="1400" height="648">
+              <figcaption>Ordre de parcours des 54 lignes (<code>Bas → Haut</code>)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-txt-to-ocaml.png" alt="Schéma de lecture de cube_from_py.txt vers les tableaux OCaml via create_face et make_cube_with_txt" loading="lazy" decoding="async" width="1400" height="882">
+              <figcaption><code>cube_from_py.txt</code> → OCaml <code>make_cube_with_txt</code></figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-schema-oc-py.png" alt="Schéma bidirectionnel des 5 fichiers texte pivots échangés entre Python et OCaml" loading="lazy" decoding="async" width="553" height="535">
+              <figcaption>Contrat IPC bidirectionnel à 5 fichiers (Python ↔ OCaml)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-fonction-dispatch.png" alt="Schéma d'aiguillage de fonction.txt entre les modes resolution et suite_mvts côté OCaml" loading="lazy" decoding="async" width="664" height="392">
+              <figcaption>Aiguillage <code>fonction.txt</code> (<code>resolution</code> vs <code>suite_mvt</code>)</figcaption>
+            </figure>
+          </div>
+          <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+            <img src="../assets/media/tipe/tipe-py-subprocess.png" alt="Schéma de l'appel Python subprocess.run invoquant wsl ocamlrun resolution_exe" loading="lazy" decoding="async" width="714" height="354" style="background:#ffffff; max-height:260px; object-fit:contain;">
+            <figcaption>Appel WSL silencieux — <code>subprocess.run(["wsl", "ocamlrun", "resolution_exe"], creationflags=CREATE_NO_WINDOW)</code></figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <!-- Accordéon Python 3 : Vision HSV annulaire OpenCV & Classifieur 1-NN -->
+      <details class="algo-details" open>
+        <summary>3. Vision OpenCV HSV annulaire (<code>B₂ \ B₁</code>), Classifieur 1-NN L₂ &amp; Calibration en direct</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            Les 6 caches centraux du cube étant percés pour recevoir les coupleurs moteurs NEMA 17, le milieu exact de chaque facette centrale est noir/vide. <code>lance_video()</code> corrige d’abord l’anamorphose webcam (<code>cv2.resize</code> avec <code>fx = 1,4</code>), superpose une grille 3×3 de <code>390×390 px</code> (<code>pas = 130 px</code>), puis applique deux masques distincts dans <code>moyenne_cam()</code> :
+          </p>
+          <ul class="clean-list">
+            <li><strong>Double géométrie d’échantillonnage :</strong> Les 8 facettes externes sont moyennées sur un carré plein <code>21×21</code> (<strong>441 px</strong>), tandis que la facette centrale est échantillonnée sur les 4 quadrants de la <strong>couronne creuse <code>B₂(60) \ B₁(30)</code></strong> (<code>|i| &gt; 30 et |j| &gt; 30</code> ⇒ <strong>3 600 px</strong>), excluant totalement le coupleur noir imprimé en 3D.</li>
+            <li><strong>Classifieur 1-NN euclidien (L₂) en HSV 3D (<code>color_px_cam</code>) :</strong> Minimise <code>‖HSV − centroïde(c)‖₂</code> sur deux jeux de références distincts (<code>couleur</code> pour l’extérieur, <code>couleur_mid</code> pour le centre) — bien plus insensible aux variations de luminosité que l’espace RGB.</li>
+            <li><strong>Calibration 100 images en direct (<code>creer_nv_plage</code>) :</strong> Capture <code>N = 100</code> trames par couleur (800 échantillons externes + 100 centraux) pour créer un profil de salle sur mesure, en plus des profils sauvegardés <code>Plage Chambre</code> et <code>Plage Lycee</code> ; les touches <code>[Toute touche]</code> / <code>[S]</code> / <code>[P]</code> / <code>[Échap]</code> enchaînent les 6 faces (<code>Bas → Haut</code>).</li>
+          </ul>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="../assets/media/tipe/tipe-svg-annular-fr.svg" alt="Schéma technique de la grille OpenCV 3x3 montrant les carrés externes 21x21, la couronne centrale creuse B2 privé de B1, la norme L2 1-NN et la calibration 100 images" loading="lazy" decoding="async" width="1120" height="420" style="background:#ffffff;">
+            <figcaption>Géométrie exacte d’échantillonnage OpenCV (<code>21×21</code> externe vs couronne <code>B₂(60)\B₁(30)</code>) &amp; double calibration sur 100 trames</figcaption>
+          </figure>
+          <div class="ninja-hero-grid">
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-camera-setup.jpg" alt="Support webcam imprimé en 3D et Rubik's Cube modifié posé sur son socle d'alignement" loading="lazy" decoding="async" width="1400" height="951">
+              <figcaption>Banc d’acquisition caméra &amp; socle d’alignement imprimés en 3D</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-camera-gui.jpg" alt="Interface Python Tkinter avec retour webcam OpenCV échantillonnant les 9 facettes d'une face du cube" loading="lazy" decoding="async" width="1400" height="885">
+              <figcaption>Interface Python en direct — détection OpenCV &amp; mise à jour temps réel du patron</figcaption>
+            </figure>
+          </div>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="../assets/media/tipe/tipe-camera-annular.png" alt="Visualisation des masques OpenCV montrant les 8 carrés périphériques et la couronne carrée concentrique B2 privé de B1 autour du centre percé" loading="lazy" decoding="async" width="1200" height="644" style="background:#0f172a; object-fit:contain;">
+            <figcaption>Fenêtre OpenCV en direct — 8 masques périphériques + couronne concentrique <code>B₂ \ B₁</code> évitant le centre percé</figcaption>
+          </figure>
+          <div class="tipe-photo-grid" style="margin-bottom: 0;">
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-hsv-3d-1.png" alt="Nuage de points GeoGebra 3D des 6 centroïdes HSV calibrés et d'une facette inconnue C capturée" loading="lazy" decoding="async" width="1400" height="694">
+              <figcaption>Centroïdes HSV 3D (<code>W, B, R, G, O, Y</code>) + point <code>C</code></figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-hsv-3d-2.png" alt="Visualisation GeoGebra 3D des vecteurs de distance euclidienne L2 entre C et les 6 centroïdes HSV sélectionnant le plus proche voisin Jaune" loading="lazy" decoding="async" width="1400" height="696">
+              <figcaption>Vecteurs L₂ 1-NN identifiant la couleur la plus proche <code>Y</code></figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-hsv-cylinder.jpg" alt="Cylindre de l'espace colorimétrique HSV séparant teinte, saturation et luminosité" loading="lazy" decoding="async" width="640" height="480">
+              <figcaption>Cylindre HSV — sépare la teinte (H) de l’éclairage (V)</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-rgb-cube.png" alt="Cube colorimétrique RGB illustrant la sensibilité simultanée des trois canaux aux variations de lumière" loading="lazy" decoding="async" width="1200" height="900">
+              <figcaption>Cube RGB (écarté : trop sensible aux variations lumineuses)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordéon Python 4 : Protocole série pipeliné à 1 coup d'avance -->
+      <details class="algo-details">
+        <summary>4. Protocole série pipeliné à 1 coup d’avance (<code>pyserial</code> 9 600 Bd ↔ UART Arduino)</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            L’ouverture de <code>serial.Serial('COM3', 9600)</code> déclenche un reset DTR de l’Arduino Uno (absorbé par <code>time.sleep(2)</code> dans <code>activate_arduino</code>). Une boucle naïve « envoi puis attente » perd plusieurs millisecondes d’aller-retour USB entre chaque quart de tour, tandis qu’un envoi en rafale sature le buffer UART RX matériel de 64 octets. <code>send_arduino()</code> résout les deux contraintes par un <strong>pipeline à 1 coup d’avance</strong> :
+          </p>
+          <ul class="clean-list">
+            <li><strong>Pré-chargement sans temps mort :</strong> Le coup #1 (<code>"R "</code>) est envoyé immédiatement sans attendre ; le coup #2 (<code>"U' "</code>) part aussitôt se loger dans le buffer UART RX 64 octets pendant que le moteur #1 exécute ses <code>50 ms</code> de pas + <code>20 ms</code> de stabilisation.</li>
+            <li><strong>Cadencement déterministe par ACK :</strong> À chaque coup suivant, Python bloque sur <code>ser.readline()</code> jusqu’à l’acquittement <code>"0"</code> de l’Arduino, permettant au coup <em>k+1</em> de démarrer instantanément sans latence USB.</li>
+            <li><strong>Coupure thermique en fin de séquence :</strong> Le jeton final <code>"end "</code> commande le passage de <code>enablePin</code> (<code>D13</code>) à <code>HIGH</code> (coupure du courant dans les 6 drivers A4988) et renvoie <code>"1"</code>.</li>
+          </ul>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="../assets/media/tipe/tipe-svg-serial-fr.svg" alt="Chronogramme du protocole série pipeliné à 1 coup d'avance entre Python, le buffer UART RX 64 octets de l'Arduino et les moteurs NEMA 17" loading="lazy" decoding="async" width="1120" height="360" style="background:#ffffff;">
+            <figcaption>Chronogramme du pipeline UART à 1 coup d’avance — 0 ms de temps mort USB + coupure sécurisée sur <code>"end "</code></figcaption>
+          </figure>
+          <div class="ninja-hero-grid" style="margin-bottom: 0;">
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-ar-sch.png" alt="Schéma original TIPE illustrant l'envoi série des mouvements de Python vers Arduino avec acquittement" loading="lazy" decoding="async" width="774" height="224" style="background:#ffffff; object-fit:contain;">
+              <figcaption>Schéma original TIPE de la liaison série Python ↔ Arduino</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="../assets/media/tipe/tipe-py-ar-code.png" alt="Extrait du code Python envoyant les mouvements séparés par des espaces sur le port série Arduino" loading="lazy" decoding="async" width="313" height="243" style="background:#ffffff; object-fit:contain;">
+              <figcaption>Extrait de la boucle d’émission série (<code>Interface_recodée.py</code>)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordéon Python 5 : Cartographie des modules & Sécurités -->
+      <details class="algo-details">
+        <summary>5. Cartographie complète des modules Python (<code>Interface_recodée.py</code>) &amp; Gardes d’erreur</summary>
+        <div class="algo-details-body">
+          <div class="algo-table-wrap">
+            <table class="algo-table" style="margin-bottom: 6px;">
+              <thead>
+                <tr>
+                  <th>Sous-système</th>
+                  <th>Fonctions clés</th>
+                  <th>Rôle &amp; Gardes d’erreur à l’exécution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Patron 2D &amp; État</strong></td>
+                  <td><code>cube</code>, <code>selectionner_ASC/DESC</code>, <code>generetext_dic_ocaml</code></td>
+                  <td>Dictionnaire 54 facettes ↔ canvas Tkinter <code>1176×881 px</code> ; vérifie <code>len(Lp) != 54</code> à l’import OCaml.</td>
+                </tr>
+                <tr>
+                  <td><strong>Vision OpenCV</strong></td>
+                  <td><code>lance_video</code>, <code>moyenne_cam</code>, <code>color_px_cam</code>, <code>creer_nv_plage</code></td>
+                  <td>Redimensionnement <code>fx=1,4</code>, couronne <code>B₂(60)\B₁(30)</code>, 1-NN HSV L₂, calibration 100 trames ; protège l’index webcam.</td>
+                </tr>
+                <tr>
+                  <td><strong>IPC WSL ↔ OCaml</strong></td>
+                  <td><code>ecrire_cube</code>, <code>exec_OCaml</code>, <code>exec_resol</code>, <code>faire_mvt_interface</code></td>
+                  <td>5 fichiers <code>.txt</code> + <code>wsl ocamlrun</code> silencieux ; détecte les sorties vides si le cube est impossible.</td>
+                </tr>
+                <tr>
+                  <td><strong>Série Arduino</strong></td>
+                  <td><code>activate_arduino</code>, <code>send_arduino</code>, <code>faire_mvt_moteurs</code></td>
+                  <td><code>COM3</code> à 9 600 Bd, pipeline 1 coup d’avance, arrêt <code>"end "</code> ; détecte les déconnexions de port COM.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mélangeur &amp; UX</strong></td>
+                  <td><code>genere_mvts</code>, <code>oppose</code>, <code>melange</code>, <code>make_mvt</code></td>
+                  <td>11–21 coups anti-annulation + 24 boutons unitaires synchronisés simultanément sur robot et GUI.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Étape 3 : Conception mécanique & Fabrication chronologique -->

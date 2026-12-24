@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 350" role="img" aria-label="ARCHITECTURE ÉVÉNEMENTIELLE TKINTER — SOURCE DE VÉRITÉ UNIQUE (cube)">
+  <rect width="1120" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="34" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0f172a">ARCHITECTURE ÉVÉNEMENTIELLE TKINTER — SOURCE DE VÉRITÉ UNIQUE (cube)</text>
+  <text x="26" y="54" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#475569">Toutes les entrées utilisateur (clics, 24 boutons, mélangeur, caméra OpenCV) convergent vers le dictionnaire cube[(face, i, j)]</text>
+
+  <!-- Left Inputs (4 boxes) -->
+  <g font-family="Plus Jakarta Sans, Segoe UI, sans-serif">
+    <rect x="24" y="76" width="318" height="54" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="40" y="99" font-size="12.5" font-weight="700" fill="#1d4ed8">Clics 2D Canvas</text>
+    <text x="40" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">&lt;Button-1&gt; / &lt;Button-3&gt; · cycle 6 couleurs</text>
+
+    <rect x="24" y="142" width="318" height="54" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="40" y="165" font-size="12.5" font-weight="700" fill="#1d4ed8">24 Boutons Unitaires</text>
+    <text x="40" y="184" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">D..U, D'..U', M/S/E, X/Y/Z → make_mvt()</text>
+
+    <rect x="24" y="208" width="318" height="54" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="40" y="231" font-size="12.5" font-weight="700" fill="#1d4ed8">Mélangeur Anti-Annul.</text>
+    <text x="40" y="250" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">11–21 coups · while c == oppose(ancien)</text>
+
+    <rect x="24" y="274" width="318" height="54" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="40" y="297" font-size="12.5" font-weight="700" fill="#1d4ed8">Capture OpenCV 6 Faces</text>
+    <text x="40" y="316" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">lance_video() → add_cube() (Bas..Haut)</text>
+  </g>
+
+  <!-- Arrows Left -> Center -->
+  <g stroke="#004aad" stroke-width="2" fill="none">
+    <path d="M 342 103 L 418 178"/>
+    <path d="M 342 169 L 418 192"/>
+    <path d="M 342 235 L 418 212"/>
+    <path d="M 342 301 L 418 228"/>
+  </g>
+
+  <!-- Center Single Source of Truth -->
+  <rect x="418" y="138" width="276" height="128" rx="14" fill="#eff6ff" stroke="#004aad" stroke-width="2.4"/>
+  <text x="556" y="172" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#004aad">ÉTAT CENTRAL : cube</text>
+  <text x="556" y="198" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">dict[(face, row, col)] → Couleur</text>
+  <text x="556" y="220" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#334155">6 faces × 9 = 54 facettes</text>
+  <text x="556" y="246" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#0369a1">d_ocaml_to_tk ↔ d_tk_to_ocaml</text>
+
+  <!-- Arrows Center -> Right -->
+  <g stroke="#15803d" stroke-width="2" fill="none">
+    <path d="M 694 178 L 774 103"/>
+    <path d="M 694 192 L 774 169"/>
+    <path d="M 694 212 L 774 235"/>
+    <path d="M 694 228 L 774 301"/>
+  </g>
+
+  <!-- Right Outputs (4 boxes) -->
+  <g font-family="Plus Jakarta Sans, Segoe UI, sans-serif">
+    <rect x="774" y="76" width="322" height="54" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+    <text x="790" y="99" font-size="12.5" font-weight="700" fill="#15803d">Patron 2D Tkinter</text>
+    <text x="790" y="118" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">1176×881 px · facettes 90×90 px</text>
+
+    <rect x="774" y="142" width="322" height="54" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.6"/>
+    <text x="790" y="165" font-size="12.5" font-weight="700" fill="#15803d">Champ E_OCaml</text>
+    <text x="790" y="184" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">generetext_dic_ocaml() ↔ affiche_cube()</text>
+
+    <rect x="774" y="208" width="322" height="54" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <text x="790" y="231" font-size="12.5" font-weight="700" fill="#b45309">Bridge WSL (5 .txt)</text>
+    <text x="790" y="250" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">ecrire_cube() → resolution / suite_mvt</text>
+
+    <rect x="774" y="274" width="322" height="54" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="1.6"/>
+    <text x="790" y="297" font-size="12.5" font-weight="700" fill="#7e22ce">Série Arduino (COM3)</text>
+    <text x="790" y="316" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#475569">send_arduino() · 9 600 Bd pipeliné</text>
+  </g>
+</svg>
