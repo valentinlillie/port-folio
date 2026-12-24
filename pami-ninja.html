@@ -74,9 +74,9 @@
         <span class="metric-sub">150 mm rail · Feetech STS2032 bus servo</span>
       </div>
       <div class="metric-card">
-        <span class="metric-value">2× Suction</span>
+        <span class="metric-value">4× Suction</span>
         <span class="metric-label">Pneumatic Gripper</span>
-        <span class="metric-sub">27 mm vacuum pumps + mini solenoid valves</span>
+        <span class="metric-sub">2× 27 mm vacuum pumps + solenoid valves</span>
       </div>
       <div class="metric-card">
         <span class="metric-value">RP2040 (C)</span>
@@ -128,24 +128,56 @@
       </p>
       <ul class="clean-list">
         <li><strong>Guided central elevator:</strong> Built around a <strong>150 mm MGN12 linear guide rail</strong> and <strong>MGN12C</strong> carriage block to eliminate lateral play when lifting game elements, driven via a custom 3D-printed / laser-cut <strong>rack-and-pinion</strong> coupled to a <strong>Feetech STS2032</strong> serial bus servo.</li>
-        <li><strong>Dual-suction pneumatic gripper:</strong> Custom front arm (<code>bras_plastoc_2vent</code>) carrying two suction cups fed by <strong>27 mm mini vacuum pumps</strong> and <strong>mini solenoid valves</strong> for fast air release during drop-off.</li>
-        <li><strong>Contact detection &amp; compliance:</strong> Two mechanical limit switches integrated on the gripper detect crate contact (0, 1, or 2 crates captured) so the elevator stops cleanly regardless of minor height tolerances.</li>
-        <li><strong>Hybrid PLA + laser-cut plexiglass structure:</strong> Structural side plates (<code>Plexis_asc_gauche2.DXF</code>, <code>Plexis_asc_droit2.DXF</code>, <code>plexis_bras.DXF</code>) were laser-cut in acrylic for stiffness, while complex mounts, wheels, pump housings, and the ArUco marker holder (<code>haruco.SLDPRT</code>) were 3D printed in PLA.</li>
+        <li><strong>4-cup pneumatic gripper &amp; rear arms:</strong> Front arm housing <strong>4 suction cups</strong> (2 independent pairs) fed by <strong>2× 27 mm mini vacuum pumps</strong> and <strong>mini solenoid valves</strong> for fast air release during drop-off, complemented by <strong>2 rear pivoting arms</strong>.</li>
+        <li><strong>Contact detection &amp; honeycomb base:</strong> Two mechanical limit switches integrated between the suction cups detect crate contact (0, 1, or 2 crates captured), while the bottom chassis plate uses a <strong>honeycomb-lightweighted structure</strong>.</li>
+        <li><strong>Hybrid PLA + laser-cut plexiglass structure:</strong> Structural side plates (<code>Plexis_asc_gauche2.DXF</code>, <code>Plexis_asc_droit2.DXF</code>, <code>plexis_bras.DXF</code>) were laser-cut in acrylic for stiffness, while complex mounts, wheels, embossed 7Robot front shell, E-stop housing, and ArUco marker holder (<code>haruco.SLDPRT</code>) were 3D printed in PLA.</li>
       </ul>
 
       <figure class="media-figure tipe-gui-figure">
         <img src="assets/media/ninja/ninja-svg-mech-en.svg" alt="Mechanical architecture diagram of the PAMI Ninja showing the NEMA 17 drive base, MGN12 150 mm elevator, dual-suction pneumatic gripper, and hybrid fabrication" loading="lazy" decoding="async" width="1120" height="310" style="background:#ffffff;">
-        <figcaption>PAMI Ninja mechanical architecture — differential base, MGN12 rack-and-pinion elevator &amp; dual-suction gripper</figcaption>
+        <figcaption>PAMI Ninja mechanical architecture — differential base, MGN12 rack-and-pinion elevator &amp; pneumatic gripper</figcaption>
       </figure>
 
-      <div class="ninja-hero-grid" style="margin-bottom: 0;">
+      <div class="ninja-hero-grid">
         <figure class="media-figure">
-          <img src="assets/media/ninja/ninja-cad.jpg" alt="SolidWorks 3D CAD assembly of the PAMI Ninja showing the central rack-and-pinion elevator and NEMA 17 drive base" loading="lazy" decoding="async" width="1243" height="942" style="background:#f8fafc; object-fit:contain;">
-          <figcaption>SolidWorks full assembly — central rack-and-pinion tower &amp; compact NEMA 17 base</figcaption>
+          <img src="assets/media/ninja/ninja-sw-iso-solid.jpg" alt="SolidWorks isometric render of the final PAMI Ninja showing the embossed 7Robot front shell, red E-stop, suction cups, and wheels" loading="lazy" decoding="async" width="1016" height="949" style="background:#e9eaec; object-fit:contain;">
+          <figcaption>SolidWorks final assembly — isometric view with embossed 7Robot shell &amp; E-stop</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/ninja/ninja-cad-detail.png" alt="SolidWorks close-up CAD view of the MGN12 linear rail, carriage block, and mounting tolerances" loading="lazy" decoding="async" width="1316" height="1187" style="background:#f8fafc; object-fit:contain;">
-          <figcaption>SolidWorks detail view — MGN12 carriage integration &amp; structural clearances</figcaption>
+          <img src="assets/media/ninja/ninja-sw-iso-xray.jpg" alt="SolidWorks transparent X-ray isometric render revealing the two 27 mm vacuum pumps, solenoid valves, and internal packaging" loading="lazy" decoding="async" width="911" height="915" style="background:#e9eaec; object-fit:contain;">
+          <figcaption>SolidWorks X-ray view — internal packaging of the 2 vacuum pumps &amp; solenoid valves</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="ppg-subsection-title">Detailed SolidWorks Views (X-Ray, Bottom Honeycomb &amp; Sub-Assemblies)</h3>
+      <div class="tipe-photo-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="assets/media/ninja/ninja-sw-side-xray.jpg" alt="SolidWorks side X-ray view showing the MGN12 linear rail, green MGN12C carriage, circular PCB, pump, suction cups, and contact limit switch" loading="lazy" decoding="async" width="1324" height="1138">
+          <figcaption>Side X-ray — MGN12 rail, MGN12C block &amp; contact switch</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/ninja/ninja-sw-bottom.jpg" alt="SolidWorks bottom view showing the honeycomb-lightweighted base plate, drive wheels, four suction cups, and two contact switches" loading="lazy" decoding="async" width="1400" height="883">
+          <figcaption>Bottom view — honeycomb base, 4 suction cups &amp; 2 switches</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/ninja/ninja-sw-top-xray.jpg" alt="SolidWorks top-down X-ray view showing the rack-and-pinion elevator, dual pumps, and circular PCB layout" loading="lazy" decoding="async" width="1400" height="1042">
+          <figcaption>Top X-ray — rack-and-pinion, dual pumps &amp; PCB layout</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/ninja/ninja-sw-rear-arms.jpg" alt="SolidWorks rear close-up showing the two rear pivoting arms, power rocker switches, and DIP switches on the circular PCB" loading="lazy" decoding="async" width="1252" height="953">
+          <figcaption>Rear close-up — 2 pivoting arms, rocker &amp; DIP switches</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/ninja/ninja-sw-top-estop.jpg" alt="SolidWorks upper detail view showing the red emergency stop button and top sensor module" loading="lazy" decoding="async" width="1267" height="1073">
+          <figcaption>Upper detail — emergency stop button &amp; top module</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/ninja/ninja-cad.jpg" alt="Early SolidWorks 3D CAD assembly of the PAMI Ninja showing the central rack-and-pinion elevator and NEMA 17 drive base" loading="lazy" decoding="async" width="1243" height="942">
+          <figcaption>Early CAD — central rack-and-pinion tower &amp; NEMA 17 base</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/ninja/ninja-cad-detail.png" alt="SolidWorks close-up CAD view of the MGN12 linear rail, carriage block, and mounting tolerances" loading="lazy" decoding="async" width="1316" height="1187">
+          <figcaption>Detail view — MGN12 carriage integration &amp; clearances</figcaption>
         </figure>
       </div>
     </section>

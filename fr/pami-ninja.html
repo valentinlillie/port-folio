@@ -74,9 +74,9 @@
         <span class="metric-sub">Rail 150 mm · Servo bus Feetech STS2032</span>
       </div>
       <div class="metric-card">
-        <span class="metric-value">2× Ventouses</span>
+        <span class="metric-value">4× Ventouses</span>
         <span class="metric-label">Préhension pneumatique</span>
-        <span class="metric-sub">Mini-pompes 27 mm + électrovannes</span>
+        <span class="metric-sub">2× mini-pompes 27 mm + électrovannes</span>
       </div>
       <div class="metric-card">
         <span class="metric-value">RP2040 (C)</span>
@@ -128,24 +128,56 @@
       </p>
       <ul class="clean-list">
         <li><strong>Ascenseur central guidé :</strong> Construit autour d’un <strong>rail linéaire MGN12 (150 mm)</strong> et d’un chariot <strong>MGN12C</strong> pour supprimer tout jeu latéral lors du levage, entraîné par un système <strong>pignon / crémaillère</strong> couplé à un servo bus série <strong>Feetech STS2032</strong>.</li>
-        <li><strong>Préhenseur pneumatique double ventouses :</strong> Bras avant sur mesure (<code>bras_plastoc_2vent</code>) portant deux ventouses alimentées par des <strong>mini-pompes 27 mm</strong> et des <strong>mini-électrovannes</strong> assurant une purge d’air rapide à la dépose.</li>
-        <li><strong>Détection de contact :</strong> Deux interrupteurs fins de course intégrés sur le préhenseur détectent le contact des caisses (0, 1 ou 2 caisses saisies) afin d’arrêter la descente proprement malgré les tolérances de hauteur.</li>
-        <li><strong>Fabrication hybride PLA + plexiglas laser :</strong> Les flancs structurels (<code>Plexis_asc_gauche2.DXF</code>, <code>Plexis_asc_droit2.DXF</code>, <code>plexis_bras.DXF</code>) ont été découpés au laser en plexiglas pour la rigidité, tandis que les supports moteurs, roues, capots de pompes et support de balise ArUco (<code>haruco.SLDPRT</code>) ont été imprimés en 3D PLA.</li>
+        <li><strong>Préhenseur 4 ventouses &amp; bras arrière :</strong> Module avant équipé de <strong>4 ventouses</strong> (2 paires indépendantes) alimentées par <strong>2× mini-pompes 27 mm</strong> et des <strong>mini-électrovannes</strong> assurant une purge d’air rapide à la dépose, complété par <strong>2 bras pivotants à l’arrière</strong>.</li>
+        <li><strong>Détection de contact &amp; base nid d’abeille :</strong> Deux interrupteurs fins de course intégrés entre les ventouses détectent le contact des caisses (0, 1 ou 2 caisses saisies), et la plaque inférieure est allégée en <strong>structure nid d’abeille</strong>.</li>
+        <li><strong>Fabrication hybride PLA + plexiglas laser :</strong> Les flancs structurels (<code>Plexis_asc_gauche2.DXF</code>, <code>Plexis_asc_droit2.DXF</code>, <code>plexis_bras.DXF</code>) ont été découpés au laser en plexiglas pour la rigidité, tandis que les supports moteurs, roues, coque avant gravée 7Robot, logement d’arrêt d’urgence et support ArUco (<code>haruco.SLDPRT</code>) ont été imprimés en 3D PLA.</li>
       </ul>
 
       <figure class="media-figure tipe-gui-figure">
-        <img src="../assets/media/ninja/ninja-svg-mech-fr.svg" alt="Schéma d'architecture mécanique du PAMI Ninja : base différentielle NEMA 17, ascenseur MGN12 150 mm, préhenseur pneumatique double ventouses et fabrication hybride" loading="lazy" decoding="async" width="1120" height="310" style="background:#ffffff;">
+        <img src="../assets/media/ninja/ninja-svg-mech-fr.svg" alt="Schéma d'architecture mécanique du PAMI Ninja : base différentielle NEMA 17, ascenseur MGN12 150 mm, préhenseur pneumatique et fabrication hybride" loading="lazy" decoding="async" width="1120" height="310" style="background:#ffffff;">
         <figcaption>Architecture mécanique du PAMI Ninja — base différentielle, ascenseur MGN12 à crémaillère &amp; préhenseur pneumatique</figcaption>
       </figure>
 
-      <div class="ninja-hero-grid" style="margin-bottom: 0;">
+      <div class="ninja-hero-grid">
         <figure class="media-figure">
-          <img src="../assets/media/ninja/ninja-cad.jpg" alt="Assemblage CAO SolidWorks 3D du PAMI Ninja montrant la tour à crémaillère et la base motrice NEMA 17" loading="lazy" decoding="async" width="1243" height="942" style="background:#f8fafc; object-fit:contain;">
-          <figcaption>Assemblage complet SolidWorks — tour à crémaillère &amp; base compacte NEMA 17</figcaption>
+          <img src="../assets/media/ninja/ninja-sw-iso-solid.jpg" alt="Rendu isométrique SolidWorks du PAMI Ninja final montrant la coque gravée 7Robot, l'arrêt d'urgence rouge, les ventouses et les roues" loading="lazy" decoding="async" width="1016" height="949" style="background:#e9eaec; object-fit:contain;">
+          <figcaption>Assemblage final SolidWorks — vue isométrique avec coque gravée 7Robot &amp; arrêt d’urgence</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="../assets/media/ninja/ninja-cad-detail.png" alt="Vue rapprochée CAO SolidWorks du rail linéaire MGN12, du chariot et des jeux de montage" loading="lazy" decoding="async" width="1316" height="1187" style="background:#f8fafc; object-fit:contain;">
-          <figcaption>Vue de détail SolidWorks — intégration du chariot MGN12 et jeux mécaniques</figcaption>
+          <img src="../assets/media/ninja/ninja-sw-iso-xray.jpg" alt="Vue isométrique transparente SolidWorks révélant les deux mini-pompes à vide 27 mm, les électrovannes et l'implantation interne" loading="lazy" decoding="async" width="911" height="915" style="background:#e9eaec; object-fit:contain;">
+          <figcaption>Vue transparente SolidWorks — implantation interne des 2 pompes à vide &amp; électrovannes</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="ppg-subsection-title">Vues détaillées SolidWorks (Transparence, Base nid d’abeille &amp; Sous-ensembles)</h3>
+      <div class="tipe-photo-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-sw-side-xray.jpg" alt="Vue de profil transparente SolidWorks montrant le rail linéaire MGN12, le chariot vert MGN12C, le PCB circulaire, la pompe, les ventouses et le fin de course" loading="lazy" decoding="async" width="1324" height="1138">
+          <figcaption>Profil transparent — rail MGN12, chariot MGN12C &amp; fin de course</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-sw-bottom.jpg" alt="Vue de dessous SolidWorks montrant la base allégée en nid d'abeille, les roues motrices, les quatre ventouses et les deux fins de course" loading="lazy" decoding="async" width="1400" height="883">
+          <figcaption>Vue de dessous — base nid d’abeille, 4 ventouses &amp; 2 capteurs</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-sw-top-xray.jpg" alt="Vue de dessus transparente SolidWorks montrant l'ascenseur à crémaillère, les deux pompes et le PCB circulaire" loading="lazy" decoding="async" width="1400" height="1042">
+          <figcaption>Vue de dessus — crémaillère, 2 pompes &amp; implantation PCB</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-sw-rear-arms.jpg" alt="Gros plan arrière SolidWorks montrant les deux bras pivotants, les interrupteurs d'alimentation et les DIP switches du PCB circulaire" loading="lazy" decoding="async" width="1252" height="953">
+          <figcaption>Gros plan arrière — 2 bras pivotants, interrupteurs &amp; DIP</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-sw-top-estop.jpg" alt="Vue rapprochée supérieure SolidWorks montrant le bouton d'arrêt d'urgence rouge et le module supérieur" loading="lazy" decoding="async" width="1267" height="1073">
+          <figcaption>Détail supérieur — bouton d’arrêt d’urgence &amp; module haut</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-cad.jpg" alt="Premier assemblage CAO 3D SolidWorks du PAMI Ninja montrant la tour à crémaillère et la base motrice NEMA 17" loading="lazy" decoding="async" width="1243" height="942">
+          <figcaption>Première CAO — tour à crémaillère &amp; base compacte NEMA 17</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-cad-detail.png" alt="Vue rapprochée CAO SolidWorks du rail linéaire MGN12, du chariot et des jeux de montage" loading="lazy" decoding="async" width="1316" height="1187">
+          <figcaption>Vue de détail — intégration du chariot MGN12 et jeux</figcaption>
         </figure>
       </div>
     </section>
