@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=18">
+  <link rel="stylesheet" href="css/styles.css?v=20">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -55,16 +55,17 @@
       <p style="margin: 0 0 10px;"><a class="inline-link" href="engineering.html#rubiks-solver">← Back to Engineering &amp; Projects</a></p>
       <span class="section-label">TIPE · CPGE MP · Lycée Claude Gellée, Épinal · 2024 – 2025</span>
       <h1 class="page-title">Mechanical Rubik’s Cube Solver</h1>
-      <p class="page-subtitle">End-to-end visual build log — inter-language data transmission (Python ↔ OCaml ↔ Arduino), 1,919-line Fridrich solver, annular HSV vision, Fusion 360 iterations (v0 → v4), and real hardware assembly. Click any image to zoom.</p>
+      <p class="page-subtitle">End-to-end visual build log — 1,919-line OCaml Fridrich solver, 1,265-line Python/OpenCV/Tkinter hub, Fusion 360 iterations (v0 → v4), KiCad-style 6-stepper schematic, and 75 zoomable visuals.</p>
       <div class="hero-actions" style="margin-top: 18px;">
         <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">View Source Code on GitHub →</a>
         <a class="btn btn-outline" href="#ocaml-algo">OCaml Algorithm ↓</a>
+        <a class="btn btn-outline" href="#python-vision">Python &amp; Vision ↓</a>
         <a class="btn btn-outline" href="#live-demo">Live Demo Video ↓</a>
       </div>
     </div>
 
     <!-- Key Metrics -->
-    <section class="metrics-strip" style="margin-top: 0; margin-bottom: 28px;" aria-label="Project key metrics">
+    <section class="metrics-strip" style="margin-top: 0; margin-bottom: 22px;" aria-label="Project key metrics">
       <div class="metric-card">
         <span class="metric-value">~7 s total</span>
         <span class="metric-label">Complete Resolution</span>
@@ -81,14 +82,27 @@
         <span class="metric-sub">Fusion 360 &amp; PLA 3D printing</span>
       </div>
       <div class="metric-card">
-        <span class="metric-value">1,919 lines</span>
-        <span class="metric-label">OCaml Solver Engine</span>
-        <span class="metric-sub">Color-neutral CFOP + 3-pass compiler</span>
+        <span class="metric-value">3,462 lines</span>
+        <span class="metric-label">Multi-Language Codebase</span>
+        <span class="metric-sub">1,919 OCaml · 1,265 Python · 278 Arduino</span>
       </div>
     </section>
 
+    <!-- Page Table of Contents -->
+    <nav class="tipe-toc" aria-label="Page contents">
+      <span class="tipe-toc-label">Contents</span>
+      <div class="tipe-toc-links">
+        <a class="tipe-toc-link" href="#overview"><span class="tipe-toc-num">00</span> Overview</a>
+        <a class="tipe-toc-link" href="#ocaml-algo"><span class="tipe-toc-num">01</span> OCaml Algorithm</a>
+        <a class="tipe-toc-link" href="#python-vision"><span class="tipe-toc-num">02</span> Python, Vision &amp; Serial</a>
+        <a class="tipe-toc-link" href="#cad-mechanics"><span class="tipe-toc-num">03</span> CAD (v0 → v4) &amp; Build</a>
+        <a class="tipe-toc-link" href="#electronics-kicad"><span class="tipe-toc-num">04</span> Electronics &amp; KiCad</a>
+        <a class="tipe-toc-link" href="#live-demo"><span class="tipe-toc-num">05</span> Results &amp; Video</a>
+      </div>
+    </nav>
+
     <!-- Overview & Official TIPE Problem Statement -->
-    <section class="card" aria-labelledby="overview-heading">
+    <section id="overview" class="card project-anchor" aria-labelledby="overview-heading">
       <span class="section-label">System Overview · Official TIPE Problem Statement</span>
       <h2 id="overview-heading" class="card-title">Inter-Language Data Conversion &amp; Full Mechatronic Chain</h2>
       <div class="result-highlight">
@@ -321,7 +335,7 @@
     </section>
 
     <!-- Step 2: Python Global Orchestration, OpenCV Vision & Serial Control -->
-    <section class="card" aria-labelledby="vision-heading">
+    <section id="python-vision" class="card project-anchor" aria-labelledby="vision-heading">
       <span class="section-label">Step 2 · Global Orchestration, Vision &amp; Control (Python / OpenCV / Tkinter)</span>
       <h2 id="vision-heading" class="card-title">Python Control Hub (1,265 Lines), Annular HSV Vision &amp; Serial Pipeline</h2>
       <p class="body-text">
@@ -538,7 +552,7 @@
     </section>
 
     <!-- Step 3: Mechanical Design, CAD Iterations & Real Fabrication Progress -->
-    <section class="card" aria-labelledby="cad-heading">
+    <section id="cad-mechanics" class="card project-anchor" aria-labelledby="cad-heading">
       <span class="section-label">Step 3 · Mechanical Engineering &amp; Prototyping (Fusion 360)</span>
       <h2 id="cad-heading" class="card-title">5 CAD Iterations (v0 → v4) &amp; Chronological Hardware Build</h2>
       <p class="body-text">
@@ -639,7 +653,7 @@
     </section>
 
     <!-- Step 4: Electronics & Accurate Arduino Control -->
-    <section class="card" aria-labelledby="elec-heading">
+    <section id="electronics-kicad" class="card project-anchor" aria-labelledby="elec-heading">
       <span class="section-label">Step 4 · Power Electronics &amp; Embedded Control (Arduino Uno)</span>
       <h2 id="elec-heading" class="card-title">6× A4988 Drivers, Pin-Sharing Trick &amp; Pipelined Serial Protocol</h2>
       <p class="body-text">
