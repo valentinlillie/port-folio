@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Solveur mécanique de Rubik’s Cube (TIPE) — Valentin Lillié</title>
-  <meta name="description" content="Journal de conception complet du solveur mécanique de Rubik’s Cube de Valentin Lillié (6–7 s) : algorithme Fridrich en OCaml, vision HSV Python, itérations CAO Fusion 360 (v0 à v4) et pilotage 6 moteurs Arduino.">
+  <meta name="description" content="Journal de conception complet du solveur mécanique de Rubik’s Cube de Valentin Lillié (~7 s) : moteur Fridrich OCaml (1 919 lignes), vision HSV annulaire OpenCV, itérations Fusion 360 (v0 à v4) et pilotage 6 moteurs Arduino.">
   <link rel="canonical" href="https://valentinlillie.github.io/port-folio/fr/tipe.html">
   <link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/tipe.html">
   <link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/tipe.html">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Solveur mécanique de Rubik’s Cube (TIPE) — Valentin Lillié">
-  <meta property="og:description" content="Suivi visuel complet d’un robot solveur de Rubik’s Cube (6–7 s) : OCaml, vision HSV Python, itérations Fusion 360 v0–v4 et commande 6× NEMA 17 sur Arduino.">
+  <meta property="og:description" content="Suivi visuel complet d’un robot solveur de Rubik’s Cube (~7 s) : OCaml, vision HSV OpenCV, itérations Fusion 360 v0–v4 et commande 6× NEMA 17 sur Arduino.">
   <meta property="og:url" content="https://valentinlillie.github.io/port-folio/fr/tipe.html">
   <meta property="og:image" content="https://valentinlillie.github.io/port-folio/assets/media/tipe/tipe-overview-triptych.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -55,43 +55,47 @@
       <p style="margin: 0 0 10px;"><a class="inline-link" href="engineering.html#rubiks-solver">← Retour aux Projets &amp; Ingénierie</a></p>
       <span class="section-label">TIPE · CPGE MP · Lycée Claude Gellée, Épinal · 2024 – 2025</span>
       <h1 class="page-title">Solveur mécanique de Rubik’s Cube</h1>
-      <p class="page-subtitle">Journal visuel complet de l’avancement du projet — de l’algorithme OCaml et la vision caméra HSV aux itérations CAO Fusion 360 (v0 → v4), jusqu’au pilotage 6 moteurs et aux résolutions physiques en 6–7 secondes. Cliquez sur n’importe quelle image pour l’agrandir.</p>
+      <p class="page-subtitle">Journal visuel complet du projet — transmission inter-langages (Python ↔ OCaml ↔ Arduino), moteur Fridrich OCaml de 1 919 lignes, vision HSV annulaire, itérations Fusion 360 (v0 → v4) et fabrication réelle. Cliquez sur n’importe quelle image pour l’agrandir.</p>
       <div class="hero-actions" style="margin-top: 18px;">
         <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Voir le code source sur GitHub →</a>
-        <a class="btn btn-outline" href="#live-demo">Aller à la vidéo de démonstration ↓</a>
+        <a class="btn btn-outline" href="#ocaml-algo">Algorithme OCaml ↓</a>
+        <a class="btn btn-outline" href="#live-demo">Vidéo de démo ↓</a>
       </div>
     </div>
 
     <!-- Chiffres clés -->
     <section class="metrics-strip" style="margin-top: 0; margin-bottom: 28px;" aria-label="Chiffres clés du projet">
       <div class="metric-card">
-        <span class="metric-value">6 – 7 s</span>
-        <span class="metric-label">Résolution physique</span>
-        <span class="metric-sub">Du cube mélangé au cube résolu</span>
+        <span class="metric-value">~7 s au total</span>
+        <span class="metric-label">Résolution complète</span>
+        <span class="metric-sub">~2 s informatique (WSL/OCaml) + ~5 s physique</span>
       </div>
       <div class="metric-card">
         <span class="metric-value">6 × NEMA 17</span>
-        <span class="metric-label">Moteurs pas à pas</span>
-        <span class="metric-sub">6× drivers A4988 · Alim. 24 V / 10 A</span>
+        <span class="metric-label">70 ms / quart de tour</span>
+        <span class="metric-sub">50 pas (50 ms) + 20 ms pause · 24 V/10 A</span>
       </div>
       <div class="metric-card">
-        <span class="metric-value">v0 → v4</span>
-        <span class="metric-label">Itérations mécaniques</span>
-        <span class="metric-sub">CAO Fusion 360 &amp; impression 3D PLA</span>
+        <span class="metric-value">5 Versions</span>
+        <span class="metric-label">Itérations CAO (v0 → v4)</span>
+        <span class="metric-sub">Fusion 360 &amp; impression 3D PLA</span>
       </div>
       <div class="metric-card">
-        <span class="metric-value">3 Langages</span>
-        <span class="metric-label">Chaîne complète</span>
-        <span class="metric-sub">OCaml · Python (OpenCV) · C Arduino</span>
+        <span class="metric-value">1 919 lignes</span>
+        <span class="metric-label">Moteur OCaml</span>
+        <span class="metric-sub">CFOP color-neutral + compilateur 3 passes</span>
       </div>
     </section>
 
-    <!-- Vue d'ensemble -->
+    <!-- Vue d'ensemble & Problématique TIPE -->
     <section class="card" aria-labelledby="overview-heading">
-      <span class="section-label">Vue d’ensemble · Architecture complète</span>
-      <h2 id="overview-heading" class="card-title">De la CAO 3D au robot réel et au câblage de puissance</h2>
+      <span class="section-label">Vue d’ensemble · Problématique officielle du TIPE</span>
+      <h2 id="overview-heading" class="card-title">Conversion inter-langages &amp; Chaîne mécatronique complète</h2>
+      <div class="result-highlight">
+        <strong>Problématique du TIPE :</strong> <em>« Problèmes de transmission et de conversion de données entre différents langages afin de concevoir un solveur de Rubik’s Cube. »</em>
+      </div>
       <p class="body-text">
-        L’objectif de ce TIPE individuel (CPGE MP) était de concevoir et réaliser un robot solveur de Rubik’s Cube autonome, rapide et à coût maîtrisé, couvrant toute la chaîne mécatronique : <strong>acquisition caméra HSV (Python) → algorithme de résolution de Fridrich (OCaml) → envoi série → pilotage temps réel de 6 moteurs pas à pas (Arduino Uno + A4988) → châssis imprimé en 3D (Fusion 360)</strong>.
+        Le système fait dialoguer trois environnements très différents : <strong>Python</strong> (acquisition webcam OpenCV + interface Tkinter stockant un dictionnaire <code>cube[(face, i, j)]</code>), <strong>OCaml</strong> (exécutable bytecode lancé via <strong>WSL</strong> manipulant des types algébriques dans un repère centré <code>{-1, 0, +1}</code>), et <strong>C Arduino</strong> (génération d’impulsions temps réel via liaison série USB pipelinée à 9 600 bauds vers 6 moteurs pas à pas NEMA 17 fixes).
       </p>
       <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
         <img src="../assets/media/tipe/tipe-overview-triptych.jpg" alt="Triptyque du solveur : assemblage CAO Fusion 360, robot réel imprimé en 3D à 6 moteurs, et schéma de câblage Arduino Uno avec 6 drivers A4988" width="1800" height="682" fetchpriority="high" decoding="async">
@@ -107,51 +111,52 @@
         Développé intégralement en <strong>OCaml</strong> (<code>resol_mp_2025_final.ml</code>, 1 919 lignes), le solveur associe une représentation algébrique centrée du cube, un moteur <strong>Fridrich (CFOP)</strong> complet avec recherche combinatoire sur les 6 faces de départ, et un <strong>compilateur de mouvements en 3 passes</strong> qui traduit la notation humaine en une séquence optimale de 12 rotations élémentaires pour 6 moteurs fixes.
       </p>
 
-      <!-- Schéma global toujours visible -->
       <figure class="media-figure tipe-gui-figure">
         <img src="../assets/media/tipe/tipe-fridrich-steps.png" alt="Schéma des 4 étapes de la méthode de Fridrich : Croix, F2L, OLL et PLL" loading="lazy" decoding="async" width="1400" height="836">
-        <figcaption>Chaîne globale de résolution Fridrich (CFOP) : Croix (4! = 24 ordres) → F2L → OLL (57 cas) → PLL (21 cas)</figcaption>
+        <figcaption>Chaîne globale de résolution Fridrich (CFOP) : Croix (4! = 24 ordres) → F2L (4! = 24 ordres) → OLL (57 cas) → PLL (21 cas)</figcaption>
       </figure>
 
-      <!-- Accordéon 1 : Coordonnées & Permutations (A2, A3) -->
+      <!-- Accordéon 1 : Coordonnées & Permutations -->
       <details class="algo-details" open>
         <summary>1. Repère 3×3 des faces &amp; Mécanique de rotation (<code>tourne_face</code> + <code>switch_ranges</code>)</summary>
         <div class="algo-details-body">
           <p class="body-text">
-            Chacune des 6 faces (<code>Bas</code>, <code>Haut</code>, <code>Devant</code>, <code>Derriere</code>, <code>Gauche</code>, <code>Droite</code>) stocke un tableau de 9 facettes indexées dans un repère centré <code>{-1, 0, +1} × {-1, 0, +1}</code> (projeté depuis <code>0..2</code>), où <code>(0, 0)</code> désigne toujours le centre fixe. Une rotation complète de 90° (<code>tourne_complet</code>) s’exécute en <strong>O(1)</strong> en deux temps :
+            Chacune des 6 faces (<code>Bas</code>, <code>Haut</code>, <code>Devant</code>, <code>Derriere</code>, <code>Gauche</code>, <code>Droite</code>) stocke un tableau de 9 facettes indexées dans un repère centré <code>{-1, 0, +1} × {-1, 0, +1}</code> (projeté en indice <code>i = 3*(x+1) + y + 1</code>), où <code>(0, 0)</code> désigne toujours le centre fixe. Une rotation complète de 90° (<code>tourne_complet</code>) s’exécute en <strong>O(1)</strong> en deux temps :
           </p>
           <ul class="clean-list">
             <li><strong>Rotation de la face (<code>tourne_face</code>) :</strong> deux cycles disjoints de 4 cases — les 4 coins permutent ensemble et les 4 arêtes permutent ensemble, avec inversion de sens pour <code>Prime</code>.</li>
             <li><strong>Rotation de la couronne adjacente (<code>switch_ranges</code> &amp; <code>couples_oriente</code>) :</strong> échange les quatre bandes de 3 facettes bordant la face tournée, grâce à un indicateur d’orientation (<code>Ligne</code> / <code>Colone</code>) et un sens de parcours (<code>±1</code>) qui gèrent automatiquement les renversements.</li>
           </ul>
-          <div class="ppg-media-grid" style="margin-bottom: 14px;">
+          <div class="ninja-hero-grid">
             <figure class="media-figure">
-              <img src="../assets/media/tipe/tipe-coords-3x3.png" alt="Schéma d'indexation 3x3 des coordonnées d'une face du Rubik's Cube" loading="lazy" decoding="async" width="768" height="603" style="background:#ffffff;">
+              <img src="../assets/media/tipe/tipe-coords-3x3.png" alt="Schéma d'indexation 3x3 des coordonnées d'une face du Rubik's Cube" loading="lazy" decoding="async" width="768" height="603" style="background:#ffffff; object-fit:contain;">
               <figcaption>Indexation <code>(ligne, colonne)</code> sur chaque face 3×3</figcaption>
             </figure>
             <figure class="media-figure">
-              <img src="../assets/media/tipe/tipe-svg-rotation-fr.svg" alt="Schéma vectoriel des 2 cycles de tourne_face et de la couronne 4x3 de switch_ranges" loading="lazy" decoding="async" style="background:#ffffff;">
-              <figcaption>Mécanique exacte de <code>tourne_complet</code> (cycles de face + couronne 4×3)</figcaption>
+              <img src="../assets/media/tipe/tipe-cube-annotated.jpg" alt="Cube réel annoté au marqueur montrant le repère centré -1, 0, +1 sur les facettes" loading="lazy" decoding="async" width="1000" height="1022">
+              <figcaption>Cube physique annoté au marqueur avec le repère centré <code>{-1, 0, +1}</code></figcaption>
             </figure>
           </div>
+          <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+            <img src="../assets/media/tipe/tipe-svg-rotation-fr.svg" alt="Schéma vectoriel des 2 cycles de tourne_face et de la couronne 4x3 de switch_ranges" loading="lazy" decoding="async" width="920" height="350" style="background:#ffffff;">
+            <figcaption>Mécanique exacte de <code>tourne_complet</code> (deux cycles de 4 cases + couronne adjacente 4×3)</figcaption>
+          </figure>
         </div>
       </details>
 
-      <!-- Accordéon 2 : Repérage Coins/Arêtes & Formule coord_of_edge (B5, B6) -->
+      <!-- Accordéon 2 : Repérage Coins/Arêtes & Formules fermées -->
       <details class="algo-details">
-        <summary>2. Repérage des coins/arêtes &amp; Formule algébrique <code>coord_of_edge</code></summary>
+        <summary>2. Repérage des coins/arêtes &amp; Formules algébriques (<code>coord_of_corner</code> &amp; <code>coord_of_edge</code>)</summary>
         <div class="algo-details-body">
           <p class="body-text">
-            Pour retrouver n’importe quel coin (<code>recup_corner_demande</code>) ou n’importe quelle arête (<code>recup_edge_demande</code>) sur le cube sans coder des dizaines de tables à la main, j’ai d’abord posé sur papier la correspondance des coordonnées centrées pour les 8 coins et les 12 arêtes.
-          </p>
-          <p class="body-text">
-            Pour les arêtes, en triant les deux faces par priorité d’axe (<code>Bas|Haut → 0</code>, <code>Devant|Derriere → 1</code>, <code>Gauche|Droite → 2</code>) en <code>(e1', e2')</code> puis en codant chaque axe dans <code>{-1, 0, +1}</code> via <code>aux1</code> (Bas/Haut), <code>aux2</code> (Derriere/Devant) et <code>aux3</code> (Droite/Gauche), les <strong>24 coordonnées orientées d’arêtes</strong> se réduisent à 4 équations fermées :
+            Pour retrouver n’importe quel coin (<code>recup_corner_demande</code>) ou n’importe quelle arête (<code>recup_edge_demande</code>) sur le cube sans coder des dizaines de tables à la main, j’ai posé sur papier la disjonction des 8 coins et des 12 arêtes avant de la condenser en formules fermées en triant les faces par priorité d’axe (<code>Bas|Haut → 0</code>, <code>Devant|Derriere → 1</code>, <code>Gauche|Droite → 2</code>) :
           </p>
           <div class="algo-formula-box">
-            a = aux1(e1') * aux2(e2')<br>
-            b = aux3(e2') * (aux1(e1')² − aux2(e1'))<br>
-            c = aux1(e1')<br>
-            d = aux3(e2') * aux2(e1')   ⇒   face e1' en (a, b)  &amp;  face e2' en (c, d)
+            <strong>Coins (<code>coord_of_corner</code>) :</strong> codage ±1 via <code>coeff_of_face</code> (Bas|Derriere|Droite → +1, autres → −1) ⇒ (ne1, ne2, ne3)<br>
+            ⇒ [| (ne1*ne2, ne3) ; (ne1, −ne2*ne3) ; (ne1, ne2*ne3) |]<br><br>
+            <strong>Arêtes (<code>coord_of_edge</code>) :</strong> codage de (e1', e2') via <code>aux1</code> (Bas/Haut), <code>aux2</code> (Derriere/Devant), <code>aux3</code> (Droite/Gauche)<br>
+            a = aux1(e1') * aux2(e2') &nbsp;·&nbsp; b = aux3(e2') * (aux1(e1')² − aux2(e1')) &nbsp;·&nbsp; c = aux1(e1') &nbsp;·&nbsp; d = aux3(e2') * aux2(e1')<br>
+            ⇒ face e1' en (a, b) &amp; face e2' en (c, d)
           </div>
           <div class="ninja-hero-grid" style="margin-bottom: 0;">
             <figure class="media-figure">
@@ -166,15 +171,15 @@
         </div>
       </details>
 
-      <!-- Accordéon 3 : Les 4 étapes Fridrich en détail (C7, C8, C9, C10, C11) -->
+      <!-- Accordéon 3 : Les 4 étapes Fridrich en détail -->
       <details class="algo-details">
-        <summary>3. Détail des 4 étapes Fridrich (CFOP) — Croix (4!), F2L, OLL (57) &amp; PLL (21)</summary>
+        <summary>3. Détail des 4 étapes Fridrich (CFOP) — Croix (4!), F2L (4!), OLL (57) &amp; PLL (21)</summary>
         <div class="algo-details-body">
           <div class="skills-grid" style="margin-top: 10px;">
             <div class="skill-group">
               <h3>Croix (<code>make_cross</code>) — 4! = 24 permutations</h3>
               <p class="body-text" style="font-size: 14.5px; margin-bottom: 10px;">
-                Pour chacune des 6 faces, <code>permut</code> génère les <strong>4! = 24 ordres d’insertion</strong> possibles des 4 arêtes afin de retenir la croix la plus courte avant de figer la première face.
+                <code>set_down</code> place tour à tour chacune des 6 faces en bas, puis <code>permut</code> teste les <strong>4! = 24 ordres d’insertion</strong> des 4 arêtes (table de 24 cas dans <code>set_1_edge</code>), en comparant les branches selon leur <strong>longueur compilée <code>nbr_mvt</code></strong>.
               </p>
               <figure class="media-figure" style="margin: 0;">
                 <img src="../assets/media/tipe/tipe-frid-cross.png" alt="Schéma de l'étape Croix avec 4! = 24 permutations d'arêtes" loading="lazy" decoding="async" width="1200" height="575" style="background:#ffffff;">
@@ -182,9 +187,9 @@
             </div>
 
             <div class="skill-group">
-              <h3>F2L (<code>make_F2L</code>) — Arbre de décision en 2 cas</h3>
+              <h3>F2L (<code>make_F2L</code>) — 4! = 24 ordres &amp; 48 cas</h3>
               <p class="body-text" style="font-size: 14.5px; margin-bottom: 10px;">
-                Chaque emplacement teste si le coin est déjà bien placé : si oui, <code>set_edge_wcs</code> insère directement l’arête ; sinon <code>set_corner_HautDevDr</code> + <code>set_edge_wcns</code> forment et insèrent la paire coin-arête sur le meilleur ordre des 4 emplacements.
+                Explore aussi les <strong>4! = 24 ordres</strong> des 4 emplacements (<code>permut [[]; [Y;Y]; [Y']; [Y]]</code>) évalués par <code>nbr_mvt</code>. Par emplacement : si le coin est déjà posé, <code>set_edge_wcs</code> insère directement l’arête ; sinon <code>set_edge_wcns</code> traite 3 orientations coin × 16 positions d’arête (<strong>48 cas</strong>, avec remontée récursive de la couronne médiane).
               </p>
               <figure class="media-figure" style="margin: 0;">
                 <img src="../assets/media/tipe/tipe-frid-f2l.png" alt="Schéma de l'étape F2L (deux premières couronnes)" loading="lazy" decoding="async" width="1157" height="572" style="background:#ffffff;">
@@ -213,13 +218,13 @@
           </div>
 
           <figure class="media-figure tipe-gui-figure" style="margin: 18px 0 0;">
-            <img src="../assets/media/tipe/tipe-svg-optim-fr.svg" alt="Schéma vectoriel du filtrage hiérarchique OLL et de la recherche multi-faces sur 6 faces" loading="lazy" decoding="async" style="background:#ffffff;">
+            <img src="../assets/media/tipe/tipe-svg-optim-fr.svg" alt="Schéma vectoriel du filtrage hiérarchique OLL et de la recherche multi-faces sur 6 faces" loading="lazy" decoding="async" width="920" height="300" style="background:#ffffff;">
             <figcaption>Filtrage hiérarchique OLL (gauche) &amp; optimisation <em>color-neutral</em> sur les 6 faces dans <code>resolution</code> (droite)</figcaption>
           </figure>
         </div>
       </details>
 
-      <!-- Accordéon 4 : Compilateur 3 passes (D12, D13, D14, D15) -->
+      <!-- Accordéon 4 : Compilateur 3 passes -->
       <details class="algo-details" open>
         <summary>4. Compilateur de mouvements en 3 passes (<code>basics_mvt_of_lst</code>) — Vers les 6 moteurs fixes</summary>
         <div class="algo-details-body">
@@ -227,93 +232,106 @@
             Un robot physique à 6 moteurs fixes ne peut ni faire pivoter le cube entier dans l’espace (<code>X, Y, Z</code>), ni tourner une tranche centrale (<code>M, E, S</code>) directement. Le compilateur OCaml traduit et compacte donc toute suite Fridrich en une séquence minimale de 12 rotations élémentaires :
           </p>
           <figure class="media-figure tipe-gui-figure">
-            <img src="../assets/media/tipe/tipe-svg-compiler-fr.svg" alt="Schéma vectoriel du compilateur OCaml en 3 passes avec exemple concret réduisant 7 mouvements en 2" loading="lazy" decoding="async" style="background:#ffffff;">
+            <img src="../assets/media/tipe/tipe-svg-compiler-fr.svg" alt="Schéma vectoriel du compilateur OCaml en 3 passes avec exemple concret réduisant 7 mouvements en 2" loading="lazy" decoding="async" width="920" height="320" style="background:#ffffff;">
             <figcaption>Pipeline de compilation en 3 passes (<code>retire_tranche</code> → <code>lst_without_xyz</code> → <code>compact</code>) avec trace concrète</figcaption>
           </figure>
 
-          <table class="algo-table">
-            <thead>
-              <tr>
-                <th>Passe</th>
-                <th>Fonction OCaml</th>
-                <th>Règle de transformation exacte</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Passe 1 — Tranches</strong></td>
-                <td><code>retire_tranche</code></td>
-                <td><code>M → [X'; R; L']</code> · <code>M' → [X; R'; L]</code> · <code>E → [Y'; U; D']</code> · <code>S → [Z; F'; B]</code></td>
-              </tr>
-              <tr>
-                <td><strong>Passe 2 — Repère</strong></td>
-                <td><code>lst_without_xyz</code> &amp; <code>mvt_robot_of_mvt</code></td>
-                <td>Accumule les rotations <code>X/Y/Z</code> et projette chaque mouvement suivant dans le repère fixe des 6 moteurs.</td>
-              </tr>
-              <tr>
-                <td><strong>Passe 3 — Compaction</strong></td>
-                <td><code>sub_RL_FB_DU</code> &amp; <code>compact</code></td>
-                <td>Regroupe les axes opposés commutatifs (<code>{R,L}</code>, <code>{F,B}</code>, <code>{U,D}</code>), annule les paires inverses (<code>R + R' → ∅</code>) et réduit les triplets (<code>3×R → R'</code>).</td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="algo-table-wrap">
+            <table class="algo-table">
+              <thead>
+                <tr>
+                  <th>Passe</th>
+                  <th>Fonction OCaml</th>
+                  <th>Règle de transformation exacte</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Passe 1 — Tranches</strong></td>
+                  <td><code>retire_tranche</code></td>
+                  <td><code>M → [X'; R; L']</code> · <code>M' → [X; R'; L]</code> · <code>E → [Y'; U; D']</code> · <code>S → [Z; F'; B]</code></td>
+                </tr>
+                <tr>
+                  <td><strong>Passe 2 — Repère</strong></td>
+                  <td><code>lst_without_xyz</code> &amp; <code>mvt_robot_of_mvt</code></td>
+                  <td>Applique les permutations bijectives (<code>xp/yp/zp_translate</code>) en ordre inverse pour projeter chaque mouvement dans le repère fixe des 6 moteurs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Passe 3 — Compaction</strong></td>
+                  <td><code>sub_RL_FB_DU</code> &amp; <code>compact</code></td>
+                  <td>Regroupe les axes opposés commutatifs (<code>{R,L}</code>, <code>{F,B}</code>, <code>{U,D}</code>), annule les paires inverses (<code>R + R' → ∅</code>) et réduit les triplets (<code>3×R → R'</code>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </details>
 
-      <!-- Accordéon 5 : Complexité & Performances (E16) -->
+      <!-- Accordéon 5 : Passerelle inter-langages & Complexité -->
       <details class="algo-details">
-        <summary>5. Analyse de complexité &amp; Bornes pratiques (TIPE)</summary>
+        <summary>5. Passerelle Python ↔ OCaml (WSL) ↔ Arduino &amp; Analyse de complexité</summary>
         <div class="algo-details-body">
           <p class="body-text">
-            L’analyse de complexité établie pour la soutenance du TIPE garantit un temps de calcul de l’ordre de la milliseconde, permettant à <code>resolution</code> de résoudre le cube <strong>6 fois</strong> (une par face de départ) pour ne conserver que la séquence la plus courte :
+            Python lance l’exécutable bytecode OCaml depuis Windows via <strong>WSL</strong> (<code>subprocess.run(["wsl", "ocamlrun", "resolution_exe"])</code>) et échange les données via <strong>5 fichiers texte pivots</strong> (<code>cube_from_py.txt</code> sur 54 lignes, <code>cube_from_ocaml.txt</code>, <code>mvts_from_py.txt</code>, <code>mvts_from_ocaml.txt</code> et le sélecteur <code>fonction.txt</code> pour <code>resolution</code> ou <code>suite_mvt</code>). Le calcul OCaml pur ne prend que quelques millisecondes (pire cas <code>n<sub>m</sub> ≤ 185 ⇒ 185² = 34 225</code> opérations), tandis que le démarrage WSL + I/O fichiers + rafraîchissement GUI expliquent les ~2 s de phase informatique avant les ~5 s d’exécution physique.
           </p>
-          <table class="algo-table" style="margin-bottom: 6px;">
-            <thead>
-              <tr>
-                <th>Module / Fonction</th>
-                <th>Complexité</th>
-                <th>Borne pratique</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Rotations élémentaires de face / cube</td>
-                <td><code>O(1)</code></td>
-                <td>Nombre fixe d’échanges sur tableaux de 9 cases</td>
-              </tr>
-              <tr>
-                <td><code>suite_mvt</code>, <code>write_mvt</code>, <code>take_lst_mvt</code></td>
-                <td><code>O(n<sub>m</sub>)</code></td>
-                <td>Linéaire en le nombre de mouvements <code>n<sub>m</sub> ≤ 185</code></td>
-              </tr>
-              <tr>
-                <td><code>make_OLL</code> (57) &amp; <code>make_PLL</code> (21)</td>
-                <td><code>O(1)</code></td>
-                <td>Table bornée + au plus 4 rotations <code>U</code></td>
-              </tr>
-              <tr>
-                <td><code>permut</code> (ordres Croix / F2L)</td>
-                <td><code>O(k · k!)</code></td>
-                <td>Fixé à <code>k = 4</code> ⇒ exactement 24 permutations</td>
-              </tr>
-              <tr>
-                <td><code>compact</code>, <code>make_cross</code>, <code>make_F2L</code>, <code>resolution</code></td>
-                <td><code>O(n<sub>m</sub>²)</code></td>
-                <td>Pire cas <code>185² = 34 225</code> opérations (quasi instantané)</td>
-              </tr>
-            </tbody>
-          </table>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="../assets/media/tipe/tipe-schema-transfert.png" alt="Schéma de transfert de données entre l'interface Python, les 5 fichiers texte pivots, le solveur OCaml sous WSL et la liaison série Arduino" loading="lazy" decoding="async" width="794" height="535" style="background:#ffffff; max-height:380px; object-fit:contain;">
+            <figcaption>Passerelle inter-langages — Python ↔ 5 fichiers <code>.txt</code> + WSL <code>ocamlrun</code> ↔ liaison série Arduino</figcaption>
+          </figure>
+          <div class="algo-table-wrap">
+            <table class="algo-table" style="margin-bottom: 6px;">
+              <thead>
+                <tr>
+                  <th>Module / Fonction</th>
+                  <th>Complexité</th>
+                  <th>Borne pratique</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Rotations élémentaires de face / cube</td>
+                  <td><code>O(1)</code></td>
+                  <td>Nombre fixe d’échanges sur tableaux de 9 cases</td>
+                </tr>
+                <tr>
+                  <td><code>suite_mvt</code>, <code>write_mvt</code>, <code>take_lst_mvt</code></td>
+                  <td><code>O(n<sub>m</sub>)</code></td>
+                  <td>Linéaire en le nombre de mouvements <code>n<sub>m</sub> ≤ 185</code></td>
+                </tr>
+                <tr>
+                  <td><code>make_OLL</code> (57) &amp; <code>make_PLL</code> (21)</td>
+                  <td><code>O(1)</code></td>
+                  <td>Table bornée + au plus 4 rotations <code>U</code></td>
+                </tr>
+                <tr>
+                  <td><code>permut</code> (ordres Croix / F2L)</td>
+                  <td><code>O(k · k!)</code></td>
+                  <td>Fixé à <code>k = 4</code> ⇒ exactement 24 permutations</td>
+                </tr>
+                <tr>
+                  <td><code>compact</code>, <code>make_cross</code>, <code>make_F2L</code>, <code>resolution</code></td>
+                  <td><code>O(n<sub>m</sub>²)</code></td>
+                  <td>Pire cas <code>185² = 34 225</code> opérations (quelques ms en OCaml)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </details>
     </section>
 
     <!-- Étape 2 : Vision HSV & Interface Python -->
     <section class="card" aria-labelledby="vision-heading">
-      <span class="section-label">Étape 2 · Vision par ordinateur &amp; Interface (Python / OpenCV)</span>
-      <h2 id="vision-heading" class="card-title">Détection des couleurs en HSV &amp; Interface de pilotage</h2>
+      <span class="section-label">Étape 2 · Vision par ordinateur &amp; Interface (Python / OpenCV / Tkinter)</span>
+      <h2 id="vision-heading" class="card-title">Échantillonnage annulaire HSV &amp; Interface de pilotage</h2>
       <p class="body-text">
-        Pour relever rapidement l’état du cube avant de le placer dans le robot, j’ai développé une <strong>interface graphique Python</strong> couplée à une webcam montée sur un support imprimé en 3D. Les couleurs des 9 facettes sont détectées dans l’espace <strong>HSV</strong> (Teinte, Saturation, Valeur) plutôt qu’en RGB, ce qui rend la reconnaissance beaucoup plus fiable face aux variations d’éclairage, avec des plages de calibration configurables en direct.
+        Les 6 caches centraux du cube étant percés pour accueillir les coupleurs moteurs, le milieu exact de chaque facette centrale apparaît noir/vide. Le pipeline OpenCV échantillonne donc les 8 facettes périphériques dans un carré de rayon <code>10 px</code>, mais calcule la moyenne de la <strong>facette centrale sur une couronne carrée <code>B₂ \ B₁</code></strong> (entre <code>30 px</code> et <code>60 px</code> en norme L1), comparée à un jeu de références dédié (<code>*_mid</code>).
       </p>
+      <ul class="clean-list">
+        <li><strong>Classification 1-NN en HSV :</strong> <code>color_px_cam</code> minimise la distance euclidienne L2 dans l’espace HSV (bien plus robuste aux variations de lumière que des seuils RGB) après correction d’anamorphose webcam (<code>cv2.resize</code> avec <code>fx = 1,4</code>).</li>
+        <li><strong>Calibration multi-salles en direct :</strong> profils sauvegardés (<code>Plage Chambre</code>, <code>Plage Lycee</code>) et mode de calibration sur 100 échantillons par couleur (<code>creer_nv_plage</code>).</li>
+        <li><strong>Interface Tkinter bidirectionnelle :</strong> édition manuelle du patron 2D, mélangeur aléatoire anti-annulation (10–20 coups), 24 boutons unitaires et synchronisation OCaml ↔ Python.</li>
+      </ul>
       <div class="ninja-hero-grid">
         <figure class="media-figure">
           <img src="../assets/media/tipe/tipe-camera-setup.jpg" alt="Support webcam imprimé en 3D et Rubik's Cube modifié posé sur son socle d'alignement" loading="lazy" decoding="async" width="1400" height="951">
@@ -324,27 +342,27 @@
           <figcaption>Interface Python en direct — détection OpenCV, passerelle OCaml &amp; commandes Arduino</figcaption>
         </figure>
       </div>
-      <div class="ppg-media-grid" style="margin-bottom: 0;">
+      <div class="ninja-hero-grid" style="margin-bottom: 0;">
         <figure class="media-figure">
-          <img src="../assets/media/tipe/tipe-hsv-cylinder.jpg" alt="Cylindre de l'espace colorimétrique HSV séparant teinte, saturation et luminosité" loading="lazy" decoding="async" width="640" height="480" style="background:#ffffff;">
-          <figcaption>Espace colorimétrique HSV utilisé pour isoler les teintes indépendamment de la luminosité</figcaption>
+          <img src="../assets/media/tipe/tipe-camera-annular.png" alt="Visualisation des masques OpenCV montrant les 8 carrés périphériques et la couronne carrée concentrique B2 privé de B1 autour du centre percé" loading="lazy" decoding="async" width="1200" height="678">
+          <figcaption>Masques d’échantillonnage OpenCV — couronne concentrique <code>B₂ \ B₁</code> évitant le centre percé</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="../assets/media/rubiks-gui.jpg" alt="Patron 2D du Rubik's Cube et séquence OCaml affichés dans l'interface Python" loading="lazy" decoding="async" width="707" height="399">
-          <figcaption>Vérification sur patron 2D, génération de la suite de mouvements &amp; envoi série Arduino</figcaption>
+          <img src="../assets/media/tipe/tipe-hsv-cylinder.jpg" alt="Cylindre de l'espace colorimétrique HSV séparant teinte, saturation et luminosité" loading="lazy" decoding="async" width="640" height="480" style="background:#ffffff; object-fit:contain;">
+          <figcaption>Espace HSV utilisé pour la classification au plus proche voisin (norme L2)</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Étape 3 : Conception mécanique & Itérations CAO -->
+    <!-- Étape 3 : Conception mécanique & Fabrication chronologique -->
     <section class="card" aria-labelledby="cad-heading">
       <span class="section-label">Étape 3 · Conception mécanique &amp; Prototypage (Fusion 360)</span>
-      <h2 id="cad-heading" class="card-title">Évolution itérative des pièces (v0 → v4) &amp; Châssis complet</h2>
+      <h2 id="cad-heading" class="card-title">5 itérations CAO (v0 → v4) &amp; Chronologie de fabrication</h2>
       <p class="body-text">
-        Pour entraîner les 6 faces directement sans pinces lentes, les 6 caches centraux du cube ont été remplacés par des coupleurs sur mesure fixés aux axes des moteurs NEMA 17. Obtenir le bon jeu mécanique, transmettre le couple sans casse et garantir l’alignement axial a nécessité <strong>quatre versions successives (v0 → v4)</strong> sous Fusion 360, testées et ajustées par impression 3D PLA.
+        Pour entraîner les 6 faces directement sans pinces lentes, les 6 caches centraux du cube ont été remplacés par des coupleurs sur mesure montés sur les axes des moteurs NEMA 17. Ajuster les tolérances, la tenue au couple et l’alignement axial a demandé <strong>cinq versions successives (v0 → v4)</strong> sous Fusion 360 (4 jalons clés illustrés ci-dessous), validées par impression 3D PLA jusqu’à tenir ~14 coups/seconde sans blocage.
       </p>
 
-      <h3 class="ppg-subsection-title" style="margin-top: 18px;">Itérations de la pièce centrale (v0 → v4)</h3>
+      <h3 class="ppg-subsection-title" style="margin-top: 18px;">Itérations de la pièce centrale (v0, v1, v3, v4)</h3>
       <div class="metrics-strip" style="margin-top: 12px; margin-bottom: 24px;">
         <figure class="media-figure">
           <img src="../assets/media/tipe/tipe-center-v0.png" alt="Itération CAO v0 de la pièce centrale sous Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
@@ -365,7 +383,7 @@
       </div>
 
       <h3 class="ppg-subsection-title">Châssis modulaire imprimé en 3D &amp; Vue éclatée</h3>
-      <div class="ninja-hero-grid" style="margin-bottom: 0;">
+      <div class="ninja-hero-grid">
         <figure class="media-figure">
           <img src="../assets/media/tipe/tipe-cad-exploded.png" alt="Vue éclatée CAO Fusion 360 des 4 pièces structurelles du châssis du solveur" loading="lazy" decoding="async" width="1600" height="938" style="background:#ffffff; object-fit:contain;">
           <figcaption>Vue éclatée Fusion 360 — berceau supérieur, 4× supports latéraux, bague octogonale et base</figcaption>
@@ -375,31 +393,63 @@
           <figcaption>Éclaté matériel réel — châssis PLA, cube modifié, coupleurs et moteur pas à pas NEMA 17</figcaption>
         </figure>
       </div>
+
+      <h3 class="ppg-subsection-title">Avancement réel de la fabrication (Juillet 2024 → Mars 2025)</h3>
+      <div class="tipe-progress-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-prog-couplers.jpg" alt="Rubik's Cube modifié équipé de ses embouts centraux imprimés en 3D" loading="lazy" decoding="async" width="1000" height="1185">
+          <figcaption>1. Cube modifié &amp; embouts centraux 3D</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-prog-mounts.jpg" alt="Premiers prototypes imprimés en 3D des supports moteurs NEMA 17" loading="lazy" decoding="async" width="1000" height="783">
+          <figcaption>2. Premiers prototypes de supports moteurs</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-prog-printing.jpg" alt="Impression 3D en cours de la base octogonale du châssis" loading="lazy" decoding="async" width="1000" height="945">
+          <figcaption>3. Impression 3D de la base octogonale</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-prog-fittest.jpg" alt="Premier essai d'assemblage partiel de la base, des moteurs et du cube" loading="lazy" decoding="async" width="1000" height="1429">
+          <figcaption>4. Premier essai d’assemblage (base + moteurs)</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-prog-1motor.jpg" alt="Banc de test à un seul moteur validant le câblage A4988 et Arduino avant passage à 6 moteurs" loading="lazy" decoding="async" width="1000" height="714">
+          <figcaption>5. Banc de validation 1 moteur avant passage à 6</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-prog-nocube.jpg" alt="Châssis 6 moteurs entièrement assemblé vu sans le cube, montrant les 6 coupleurs en prise directe" loading="lazy" decoding="async" width="1000" height="1856">
+          <figcaption>6. Châssis final 6 moteurs (axes en prise directe)</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- Étape 4 : Électronique & Commande Arduino -->
+    <!-- Étape 4 : Électronique & Commande Arduino exacte -->
     <section class="card" aria-labelledby="elec-heading">
       <span class="section-label">Étape 4 · Électronique de puissance &amp; Commande (Arduino Uno)</span>
-      <h2 id="elec-heading" class="card-title">6× Drivers A4988, Alimentation 24 V &amp; Firmware série</h2>
+      <h2 id="elec-heading" class="card-title">6× Drivers A4988, Partage de broches &amp; Protocole série pipeliné</h2>
       <p class="body-text">
-        Une carte <strong>Arduino Uno</strong> reçoit la chaîne de mouvements via liaison série USB et génère les impulsions <code>STEP</code> et <code>DIR</code> vers six drivers <strong>A4988</strong> alimentés par une alimentation <strong>24 V / 10 A</strong>. Le réglage précis des temporisations d’impulsions évite tout blocage mécanique malgré les fortes accélérations lors des rotations 90° et 180°.
+        Piloter 6 moteurs sur une <strong>Arduino Uno</strong> (broches 0–1 réservées à l’UART USB) ne laisse que 12 broches numériques (2 à 13) pour 6× <code>STEP</code>, 6× <code>DIR</code> et <code>ENABLE</code>. Les rotations étant strictement séquentielles, <code>moteurs_final.ino</code> <strong>partage la broche 3 entre <code>D_dirPin</code> et <code>F_dirPin</code></strong>, et mutualise <strong><code>enablePin = 13</code></strong> sur les 6 drivers A4988 (remis à <code>HIGH</code> sur <code>"end"</code> pour couper le courant et éviter la surchauffe).
       </p>
+      <ul class="clean-list">
+        <li><strong>Temporisation exacte des pas :</strong> NEMA 17 en pas entiers (200 pas/tour ⇒ <strong>50 pas pour 90°</strong>) avec <code>delaystep = 500 µs</code> par demi-période (<strong>50 ms</strong> par rotation) + <code>delayrotation = 20 ms</code> de stabilisation ⇒ <strong>70 ms par quart de tour</strong> (~14 coups/s).</li>
+        <li><strong>Série pipelinée à 1 coup d’avance (9 600 bauds) :</strong> Python envoie les mouvements séparés par un espace (<code>"R "</code>, <code>"U' "</code>, …, <code>"end "</code>), pré-charge 2 coups puis attend l’acquittement Arduino (<code>Serial.println(0)</code> par mouvement, <code>1</code> sur <code>"end"</code>) pour masquer la latence USB sans saturer le buffer série.</li>
+      </ul>
       <figure class="media-figure tipe-gui-figure">
         <img src="../assets/media/tipe/tipe-wiring-diagram.png" alt="Schéma électrique complet : alimentation 24V 10A, brochage du driver A4988 et câblage des 6 moteurs sur Arduino Uno" loading="lazy" decoding="async" width="1600" height="581" style="background:#ffffff;">
         <figcaption>Architecture électrique — Alimentation 24 V / 10 A, brochage A4988 &amp; câblage complet des 6 moteurs</figcaption>
       </figure>
-      <div class="tipe-gallery" style="margin-bottom: 0;">
+      <div class="tipe-progress-grid" style="margin-bottom: 0;">
         <figure class="media-figure">
           <img src="../assets/media/tipe/tipe-breadboard-6drivers.jpg" alt="Câblage réel sur breadboard des six drivers A4988 équipés de dissipateurs thermiques" loading="lazy" decoding="async" width="1400" height="505">
-          <figcaption>6× drivers A4988 avec dissipateurs câblés sur breadboard</figcaption>
+          <figcaption>6× drivers A4988 avec dissipateurs sur breadboard</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="../assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Carte Arduino Uno R3 reliée aux drivers moteurs" loading="lazy" decoding="async" width="1600" height="720">
-          <figcaption>Contrôleur Arduino Uno &amp; faisceau de commande STEP/DIR</figcaption>
+          <img src="../assets/media/tipe/tipe-prog-psu.jpg" alt="Alimentation de puissance 24V 10A reliée aux 6 drivers moteurs" loading="lazy" decoding="async" width="1000" height="1594">
+          <figcaption>Alimentation 24 V / 10 A &amp; distribution puissance</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="../assets/media/tipe/tipe-stepper-anim.gif" alt="Animation illustrant le fonctionnement pas à pas d'un moteur bipolaire" loading="lazy" decoding="async" style="background:#ffffff; object-fit:contain;">
-          <figcaption>Principe du moteur pas à pas (indexation précise 90° / 180°)</figcaption>
+          <img src="../assets/media/tipe/tipe-stepper-anim.gif" alt="Animation illustrant le fonctionnement pas à pas d'un moteur bipolaire" loading="lazy" decoding="async" width="505" height="512" style="background:#ffffff; object-fit:contain;">
+          <figcaption>Principe moteur pas à pas (50 pas = 90° exacts)</figcaption>
         </figure>
       </div>
     </section>
@@ -407,14 +457,14 @@
     <!-- Étape 5 : Résultat final & Vidéo -->
     <section id="live-demo" class="card project-anchor" aria-labelledby="demo-heading">
       <span class="section-label">Étape 5 · Validation expérimentale &amp; Démonstration</span>
-      <h2 id="demo-heading" class="card-title">Résolution physique complète en 6 à 7 secondes</h2>
+      <h2 id="demo-heading" class="card-title">Résolution complète en ~7 secondes (~2 s informatique + ~5 s physique)</h2>
       <p class="body-text">
-        Une fois assemblé et calibré, le robot exécute de bout en bout les séquences Fridrich depuis n’importe quel mélange valide en <strong>6 à 7 secondes</strong>.
+        Une fois assemblé et calibré, l’ensemble de la chaîne résout de bout en bout n’importe quel mélange valide en <strong>~7 secondes au total</strong> (~2 s pour la phase informatique WSL/OCaml/GUI + ~5 s d’exécution physique sur les 6 moteurs).
       </p>
 
       <figure class="media-figure tipe-gui-figure">
         <img src="../assets/media/tipe/tipe-solving-sequence.jpg" alt="Séquence photo en 3 temps : cube mélangé, rotation rapide en cours et Rubik's Cube résolu dans le robot" loading="lazy" decoding="async" width="1600" height="725">
-        <figcaption>Séquence de résolution réelle — État mélangé → Rotations rapides → Cube résolu (6–7 s)</figcaption>
+        <figcaption>Séquence de résolution réelle — État mélangé → 70 ms/coup → Cube résolu (~5 s physique)</figcaption>
       </figure>
 
       <div class="tipe-top" style="margin-bottom: 0;">
@@ -432,9 +482,9 @@
         <div>
           <h3 class="ppg-subsection-title" style="margin-top: 0;">Bilan &amp; Code source</h3>
           <ul class="clean-list">
-            <li><strong>Autonomie complète :</strong> Chaîne intégrale de la perception visuelle jusqu’à l’actionnement mécanique sans intervention manuelle pendant la résolution.</li>
-            <li><strong>Démarche itérative :</strong> Quatre versions CAO et un réglage fin des rampes moteur ont permis d’éliminer les blocages mécaniques.</li>
-            <li><strong>Code ouvert :</strong> Solveur OCaml, interface Python et firmware Arduino disponibles sur GitHub.</li>
+            <li><strong>Autonomie complète :</strong> Chaîne intégrale de la perception HSV annulaire jusqu’à l’actionnement 6 axes sans intervention manuelle.</li>
+            <li><strong>Démarche d’ingénierie :</strong> Cinq versions CAO (v0 → v4), partage de broches sur Arduino Uno et compilateur 3 passes pour éliminer blocages et rotations inutiles.</li>
+            <li><strong>Code ouvert :</strong> Solveur OCaml, interface Python OpenCV et firmware Arduino disponibles sur GitHub.</li>
           </ul>
           <div class="hero-actions" style="margin-top: 20px;">
             <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Ouvrir le dépôt GitHub →</a>

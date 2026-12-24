@@ -30,7 +30,7 @@
   <line x1="672" y1="108" x2="704" y2="108" stroke="#004aad" stroke-width="2.4" marker-end="url(#arr)"/>
 
   <rect x="708" y="56" width="188" height="104" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
-  <text x="802" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">PASSE 3 · sub_RL_FB_DU + compact</text>
+  <text x="802" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">PASSE 3 · compact</text>
   <text x="802" y="110" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">R+R'→∅ · 3×R→R'</text>
   <text x="802" y="134" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11.5" fill="#334155">Axes commutatifs {RL}{FB}{UD}</text>
 

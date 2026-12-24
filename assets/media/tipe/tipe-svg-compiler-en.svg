@@ -10,27 +10,27 @@
   <!-- 4 Pipeline Boxes -->
   <rect x="24" y="56" width="188" height="104" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
   <text x="118" y="82" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#475569">INPUT (Fridrich Notation)</text>
-  <text x="118" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">24 mouvements</text>
+  <text x="118" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">24 moves</text>
   <text x="118" y="132" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#64748b">Slices M/E/S + Rotations X/Y/Z</text>
 
   <line x1="212" y1="108" x2="244" y2="108" stroke="#004aad" stroke-width="2.4" marker-end="url(#arr)"/>
 
   <rect x="248" y="56" width="194" height="104" rx="12" fill="#eaf3fc" stroke="#004aad" stroke-width="2"/>
-  <text x="345" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#004aad">PASSE 1 · retire_tranche</text>
+  <text x="345" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#004aad">PASS 1 · retire_tranche</text>
   <text x="345" y="110" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">M → [X'; R; L']</text>
   <text x="345" y="134" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#334155">Expands M, E, S</text>
 
   <line x1="442" y1="108" x2="474" y2="108" stroke="#004aad" stroke-width="2.4" marker-end="url(#arr)"/>
 
   <rect x="478" y="56" width="194" height="104" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
-  <text x="575" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">PASSE 2 · lst_without_xyz</text>
+  <text x="575" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">PASS 2 · lst_without_xyz</text>
   <text x="575" y="110" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Maps X/Y/Z → 6 faces</text>
   <text x="575" y="134" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#334155">Fixed 6-motor frame</text>
 
   <line x1="672" y1="108" x2="704" y2="108" stroke="#004aad" stroke-width="2.4" marker-end="url(#arr)"/>
 
   <rect x="708" y="56" width="188" height="104" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
-  <text x="802" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">PASSE 3 · sub_RL_FB_DU + compact</text>
+  <text x="802" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">PASS 3 · compact</text>
   <text x="802" y="110" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">R+R'→∅ · 3×R→R'</text>
   <text x="802" y="134" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11.5" fill="#334155">Commuting axes {RL}{FB}{UD}</text>
 

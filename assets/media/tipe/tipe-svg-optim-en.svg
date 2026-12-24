@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-label="Multi-Face Optimization (resolution) & OLL Pruning (57 cases → O(1))">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-label="Multi-Face Optimization (resolution) &amp; OLL Pruning (57 cases → O(1))">
   <defs>
     <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 1 L10 5 L0 9 z" fill="#004aad"/>
     </marker>
   </defs>
   <rect width="920" height="300" rx="14" fill="#f8fbff" stroke="#d7e4f2" stroke-width="1.5"/>
-  <text x="460" y="32" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Multi-Face Optimization (resolution) & OLL Pruning (57 cases → O(1))</text>
+  <text x="460" y="32" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16.5" font-weight="700" fill="#0f172a">Multi-Face Optimization (resolution) &amp; OLL Pruning (57 cases → O(1))</text>
 
   <!-- LEFT: OLL Pruning -->
   <rect x="24" y="50" width="420" height="230" rx="12" fill="#ffffff" stroke="#d7e4f2" stroke-width="1.2"/>
