@@ -675,7 +675,7 @@
       position: relative;
       z-index: 2;
       height: 100%;
-      padding: 64px 72px;
+      padding: 60px 52px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -683,31 +683,35 @@
 
     .s5-cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-bottom: 54px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 52px;
     }
 
     .m-card {
       background: var(--bg-card);
       border: 3px solid var(--accent);
       border-radius: 22px;
-      padding: 28px 24px 30px;
+      padding: 24px 18px 26px;
       text-align: center;
       box-shadow: 0 18px 40px rgba(15, 35, 66, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .m-pill {
       background: var(--brand);
       color: #ffffff;
       border-radius: 999px;
-      padding: 10px 22px;
+      padding: 10px 14px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: var(--font-h);
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 700;
       line-height: 1.25;
       width: 100%;
@@ -715,15 +719,15 @@
 
     .m-name {
       font-family: var(--font-h);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       color: var(--ink);
       margin-top: 4px;
     }
 
     .m-desc {
-      font-size: 17px;
-      line-height: 1.4;
+      font-size: 15.5px;
+      line-height: 1.42;
       color: var(--ink-2);
     }
 
@@ -1376,7 +1380,7 @@
               <button type="button" class="p-node p-node--branch" data-plan="a">
                 <span class="p-semicircle">A</span>
                 <span class="p-node-title" style="display:block;">Ingénieur R&amp;D robotique</span>
-                <span class="p-node-sub" style="display:block;">Naïo · Exotec · Shark · LAAS</span>
+                <span class="p-node-sub" style="display:block;">Exotec · Naïo · LAAS-CNRS</span>
               </button>
               <button type="button" class="p-node p-node--branch" data-plan="b">
                 <span class="p-semicircle">B</span>
@@ -1385,8 +1389,8 @@
               </button>
               <button type="button" class="p-node p-node--branch" data-plan="c">
                 <span class="p-semicircle">C</span>
-                <span class="p-node-title" style="display:block;">Ingénieur produit H/S</span>
-                <span class="p-node-sub" style="display:block;">IoT · Sport-Tech · Scandinavie</span>
+                <span class="p-node-title" style="display:block;">Ingénieur produit embarqué</span>
+                <span class="p-node-sub" style="display:block;">General Robotics · DeepTech · IoT</span>
               </button>
             </div>
           </div>
@@ -1409,19 +1413,25 @@
             <article class="m-card">
               <div class="m-pill">Chef dépt. robotique<br>LAAS-CNRS</div>
               <div class="m-name">Olivier Stasse</div>
-              <div class="m-desc">IA en simulation vs commande classique : quadrupède adaptatif face aux imprévus<br><span style="font-size:14px;color:var(--ink-2);">Visite de 7Robot au LAAS (10/12/2026)</span></div>
+              <div class="m-desc">Visite de 7Robot au LAAS<br>(10/12/2026)</div>
             </article>
 
             <article class="m-card">
               <div class="m-pill">Senior Technical Coordinator<br>Safran Electrical &amp; Power</div>
               <div class="m-name">Régis Forfert</div>
-              <div class="m-desc">FPGA critiques, inertiel &amp; Health Monitoring<br><span style="font-size:14px;color:var(--ink-2);">Atelier CV organisé par l’ENSEEIHT (25/11/2026)</span></div>
+              <div class="m-desc">Atelier CV organisé par l’ENSEEIHT<br>(25/11/2026)</div>
             </article>
 
             <article class="m-card">
-              <div class="m-pill">Électronique &amp; Instrumentation<br>LAERO / CNRS</div>
+              <div class="m-pill">Électronique &amp; Capteurs<br>LAERO / CNRS</div>
               <div class="m-name">Patrice Médina</div>
-              <div class="m-desc">Drone BOREAL · FPGA Artix-7 VHDL<br><span style="font-size:14px;color:var(--ink-2);">Stage de 1<sup>re</sup> année au LAERO (Été 2026)</span></div>
+              <div class="m-desc">Stage de 1<sup>re</sup> année au LAERO<br>(Été 2026)</div>
+            </article>
+
+            <article class="m-card">
+              <div class="m-pill">Co-fondateur &amp; CEO<br>General Robotics</div>
+              <div class="m-name">Cédric Loubiat</div>
+              <div class="m-desc">Visite au local 7Robot<br>(Sept. 2026)</div>
             </article>
           </div>
         </div>
@@ -1601,7 +1611,7 @@
     <div class="tb-group">
       <button type="button" class="tb-btn" id="btnTheme" title="Basculer thème clair / sombre">Thème</button>
       <button type="button" class="tb-btn" id="btnFullscreen" title="Plein écran (F)">Plein écran (F)</button>
-      <a class="tb-btn tb-btn--primary" href="assets/ppp/Presentation_PPP_Valentin_Lillie.pdf?v=7" download="Presentation_PPP_Valentin_Lillie.pdf" title="Télécharger le PDF 16:9 (8 pages)">Télécharger PDF</a>
+      <a class="tb-btn tb-btn--primary" href="assets/ppp/Presentation_PPP_Valentin_Lillie.pdf?v=8" download="Presentation_PPP_Valentin_Lillie.pdf" title="Télécharger le PDF 16:9 (8 pages)">Télécharger PDF</a>
     </div>
   </nav>
 
