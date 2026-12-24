@@ -77,7 +77,12 @@ body {
   flex-direction: column;
 }
 
-img,
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 video {
   max-width: 100%;
   display: block;
@@ -2076,6 +2081,13 @@ html.js-anim .reveal.is-visible {
 .tipe-photo-grid figcaption {
   font-size: 12.5px;
   line-height: 1.4;
+}
+
+.skill-group .media-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-media);
+  border: 1px solid var(--border-light);
 }
 
 .tipe-kicad-figure img {
