@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solveur mécanique de Rubik’s Cube (TIPE) — Valentin Lillié</title>
+  <meta name="description" content="Journal de conception complet du solveur mécanique de Rubik’s Cube de Valentin Lillié (6–7 s) : algorithme Fridrich en OCaml, vision HSV Python, itérations CAO Fusion 360 (v0 à v4) et pilotage 6 moteurs Arduino.">
+  <link rel="canonical" href="https://valentinlillie.github.io/port-folio/fr/tipe.html">
+  <link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/tipe.html">
+  <link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/tipe.html">
+  <link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/tipe.html">
+  <meta property="og:site_name" content="Valentin Lillié">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Solveur mécanique de Rubik’s Cube (TIPE) — Valentin Lillié">
+  <meta property="og:description" content="Suivi visuel complet d’un robot solveur de Rubik’s Cube (6–7 s) : OCaml, vision HSV Python, itérations Fusion 360 v0–v4 et commande 6× NEMA 17 sur Arduino.">
+  <meta property="og:url" content="https://valentinlillie.github.io/port-folio/fr/tipe.html">
+  <meta property="og:image" content="https://valentinlillie.github.io/port-folio/assets/media/tipe/tipe-overview-triptych.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/images/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=15">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="nav-brand" href="index.html">Valentin <span>LILLIÉ</span></a>
+      <div class="nav-links" id="primary-nav">
+        <a class="nav-link active" href="engineering.html" aria-current="page">Projets &amp; Ingénierie</a>
+        <a class="nav-link" href="mobility.html">Mobilité</a>
+        <a class="nav-link" href="sustainability.html">Engagement</a>
+        <a class="nav-link" href="career.html">Parcours &amp; CV</a>
+        <a class="nav-link" href="ppp.html">PPP</a>
+        <a class="nav-link" href="sport.html">Sport</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Sélecteur de langue">
+          <a class="lang-option" href="../tipe.html" lang="en" hreflang="en" title="Switch to English"><svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="11"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.5"/></svg><span>EN</span></a>
+          <span class="lang-option active" aria-current="true" title="Langue actuelle : Français"><svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="20" height="36" fill="#002395"/><rect x="20" width="20" height="36" fill="#fff"/><rect x="40" width="20" height="36" fill="#ED2939"/></svg><span>FR</span></span>
+        </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu de navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-container">
+    <div class="page-intro">
+      <p style="margin: 0 0 10px;"><a class="inline-link" href="engineering.html#rubiks-solver">← Retour aux Projets &amp; Ingénierie</a></p>
+      <span class="section-label">TIPE · CPGE MP · Lycée Claude Gellée, Épinal · 2024 – 2025</span>
+      <h1 class="page-title">Solveur mécanique de Rubik’s Cube</h1>
+      <p class="page-subtitle">Journal visuel complet de l’avancement du projet — de l’algorithme OCaml et la vision caméra HSV aux itérations CAO Fusion 360 (v0 → v4), jusqu’au pilotage 6 moteurs et aux résolutions physiques en 6–7 secondes. Cliquez sur n’importe quelle image pour l’agrandir.</p>
+      <div class="hero-actions" style="margin-top: 18px;">
+        <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Voir le code source sur GitHub →</a>
+        <a class="btn btn-outline" href="#live-demo">Aller à la vidéo de démonstration ↓</a>
+      </div>
+    </div>
+
+    <!-- Chiffres clés -->
+    <section class="metrics-strip" style="margin-top: 0; margin-bottom: 28px;" aria-label="Chiffres clés du projet">
+      <div class="metric-card">
+        <span class="metric-value">6 – 7 s</span>
+        <span class="metric-label">Résolution physique</span>
+        <span class="metric-sub">Du cube mélangé au cube résolu</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">6 × NEMA 17</span>
+        <span class="metric-label">Moteurs pas à pas</span>
+        <span class="metric-sub">6× drivers A4988 · Alim. 24 V / 10 A</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">v0 → v4</span>
+        <span class="metric-label">Itérations mécaniques</span>
+        <span class="metric-sub">CAO Fusion 360 &amp; impression 3D PLA</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">3 Langages</span>
+        <span class="metric-label">Chaîne complète</span>
+        <span class="metric-sub">OCaml · Python (OpenCV) · C Arduino</span>
+      </div>
+    </section>
+
+    <!-- Vue d'ensemble -->
+    <section class="card" aria-labelledby="overview-heading">
+      <span class="section-label">Vue d’ensemble · Architecture complète</span>
+      <h2 id="overview-heading" class="card-title">De la CAO 3D au robot réel et au câblage de puissance</h2>
+      <p class="body-text">
+        L’objectif de ce TIPE individuel (CPGE MP) était de concevoir et réaliser un robot solveur de Rubik’s Cube autonome, rapide et à coût maîtrisé, couvrant toute la chaîne mécatronique : <strong>acquisition caméra HSV (Python) → algorithme de résolution de Fridrich (OCaml) → envoi série → pilotage temps réel de 6 moteurs pas à pas (Arduino Uno + A4988) → châssis imprimé en 3D (Fusion 360)</strong>.
+      </p>
+      <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+        <img src="../assets/media/tipe/tipe-overview-triptych.jpg" alt="Triptyque du solveur : assemblage CAO Fusion 360, robot réel imprimé en 3D à 6 moteurs, et schéma de câblage Arduino Uno avec 6 drivers A4988" width="1800" height="682" fetchpriority="high" decoding="async">
+        <figcaption>Vue d’ensemble — Assemblage CAO Fusion 360 (gauche), robot assemblé à 6 moteurs (centre) et schéma électrique Arduino + 6× A4988 (droite)</figcaption>
+      </figure>
+    </section>
+
+    <!-- Étape 1 : Algorithme OCaml -->
+    <section class="card" aria-labelledby="algo-heading">
+      <span class="section-label">Étape 1 · Cœur algorithmique (OCaml)</span>
+      <h2 id="algo-heading" class="card-title">Modélisation du cube &amp; Méthode de Fridrich (CFOP)</h2>
+      <p class="body-text">
+        L’état du Rubik’s Cube est modélisé algébriquement en <strong>OCaml</strong> (couleurs, positions et orientations des arêtes et des coins), puis résolu par une implémentation complète de la <strong>méthode de Fridrich (CFOP)</strong> : Croix blanche, deux premières couronnes (F2L), orientation de la dernière face (OLL) et permutation finale (PLL). La séquence obtenue est ensuite simplifiée (fusion des rotations consécutives redondantes) avant d’être transmise au contrôleur Python.
+      </p>
+      <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+        <img src="../assets/media/tipe/tipe-fridrich-steps.png" alt="Schéma des 4 étapes de la méthode de Fridrich : Croix, F2L, OLL et PLL" loading="lazy" decoding="async" width="1400" height="836">
+        <figcaption>Étapes de la méthode de Fridrich (CFOP) implémentées en OCaml : Croix → F2L → OLL → PLL</figcaption>
+      </figure>
+    </section>
+
+    <!-- Étape 2 : Vision HSV & Interface Python -->
+    <section class="card" aria-labelledby="vision-heading">
+      <span class="section-label">Étape 2 · Vision par ordinateur &amp; Interface (Python / OpenCV)</span>
+      <h2 id="vision-heading" class="card-title">Détection des couleurs en HSV &amp; Interface de pilotage</h2>
+      <p class="body-text">
+        Pour relever rapidement l’état du cube avant de le placer dans le robot, j’ai développé une <strong>interface graphique Python</strong> couplée à une webcam montée sur un support imprimé en 3D. Les couleurs des 9 facettes sont détectées dans l’espace <strong>HSV</strong> (Teinte, Saturation, Valeur) plutôt qu’en RGB, ce qui rend la reconnaissance beaucoup plus fiable face aux variations d’éclairage, avec des plages de calibration configurables en direct.
+      </p>
+      <div class="ninja-hero-grid">
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-camera-setup.jpg" alt="Support webcam imprimé en 3D et Rubik's Cube modifié posé sur son socle d'alignement" loading="lazy" decoding="async" width="1400" height="951">
+          <figcaption>Banc d’acquisition caméra &amp; socle d’alignement imprimés en 3D</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-camera-gui.jpg" alt="Interface Python Tkinter avec retour webcam OpenCV échantillonnant les 9 facettes d'une face du cube" loading="lazy" decoding="async" width="1400" height="885">
+          <figcaption>Interface Python en direct — détection OpenCV, passerelle OCaml &amp; commandes Arduino</figcaption>
+        </figure>
+      </div>
+      <div class="ppg-media-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-hsv-cylinder.jpg" alt="Cylindre de l'espace colorimétrique HSV séparant teinte, saturation et luminosité" loading="lazy" decoding="async" width="640" height="480" style="background:#ffffff;">
+          <figcaption>Espace colorimétrique HSV utilisé pour isoler les teintes indépendamment de la luminosité</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/rubiks-gui.jpg" alt="Patron 2D du Rubik's Cube et séquence OCaml affichés dans l'interface Python" loading="lazy" decoding="async" width="707" height="399">
+          <figcaption>Vérification sur patron 2D, génération de la suite de mouvements &amp; envoi série Arduino</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Étape 3 : Conception mécanique & Itérations CAO -->
+    <section class="card" aria-labelledby="cad-heading">
+      <span class="section-label">Étape 3 · Conception mécanique &amp; Prototypage (Fusion 360)</span>
+      <h2 id="cad-heading" class="card-title">Évolution itérative des pièces (v0 → v4) &amp; Châssis complet</h2>
+      <p class="body-text">
+        Pour entraîner les 6 faces directement sans pinces lentes, les 6 caches centraux du cube ont été remplacés par des coupleurs sur mesure fixés aux axes des moteurs NEMA 17. Obtenir le bon jeu mécanique, transmettre le couple sans casse et garantir l’alignement axial a nécessité <strong>quatre versions successives (v0 → v4)</strong> sous Fusion 360, testées et ajustées par impression 3D PLA.
+      </p>
+
+      <h3 class="ppg-subsection-title" style="margin-top: 18px;">Itérations de la pièce centrale (v0 → v4)</h3>
+      <div class="metrics-strip" style="margin-top: 12px; margin-bottom: 24px;">
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-center-v0.png" alt="Itération CAO v0 de la pièce centrale sous Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v0</strong> — Premier prototype d’emboîtement</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-center-v1.png" alt="Itération CAO v1 de la pièce centrale sous Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v1</strong> — Base renforcée &amp; centrage d’axe</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-center-v3.png" alt="Itération CAO v3 de la pièce centrale sous Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v3</strong> — Tenue au couple &amp; jeu optimisé</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-center-v4.png" alt="Version finale CAO v4 de la pièce centrale sous Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v4 (Finale)</strong> — Entraînement rapide fiable</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="ppg-subsection-title">Châssis modulaire imprimé en 3D &amp; Vue éclatée</h3>
+      <div class="ninja-hero-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-cad-exploded.png" alt="Vue éclatée CAO Fusion 360 des 4 pièces structurelles du châssis du solveur" loading="lazy" decoding="async" width="1600" height="938" style="background:#ffffff; object-fit:contain;">
+          <figcaption>Vue éclatée Fusion 360 — berceau supérieur, 4× supports latéraux, bague octogonale et base</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-hardware-exploded.jpg" alt="Vue éclatée réelle du châssis imprimé en 3D, du cube modifié, des coupleurs et d'un moteur pas à pas NEMA 17" loading="lazy" decoding="async" width="1600" height="1122">
+          <figcaption>Éclaté matériel réel — châssis PLA, cube modifié, coupleurs et moteur pas à pas NEMA 17</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Étape 4 : Électronique & Commande Arduino -->
+    <section class="card" aria-labelledby="elec-heading">
+      <span class="section-label">Étape 4 · Électronique de puissance &amp; Commande (Arduino Uno)</span>
+      <h2 id="elec-heading" class="card-title">6× Drivers A4988, Alimentation 24 V &amp; Firmware série</h2>
+      <p class="body-text">
+        Une carte <strong>Arduino Uno</strong> reçoit la chaîne de mouvements via liaison série USB et génère les impulsions <code>STEP</code> et <code>DIR</code> vers six drivers <strong>A4988</strong> alimentés par une alimentation <strong>24 V / 10 A</strong>. Le réglage précis des temporisations d’impulsions évite tout blocage mécanique malgré les fortes accélérations lors des rotations 90° et 180°.
+      </p>
+      <figure class="media-figure tipe-gui-figure">
+        <img src="../assets/media/tipe/tipe-wiring-diagram.png" alt="Schéma électrique complet : alimentation 24V 10A, brochage du driver A4988 et câblage des 6 moteurs sur Arduino Uno" loading="lazy" decoding="async" width="1600" height="581" style="background:#ffffff;">
+        <figcaption>Architecture électrique — Alimentation 24 V / 10 A, brochage A4988 &amp; câblage complet des 6 moteurs</figcaption>
+      </figure>
+      <div class="tipe-gallery" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-breadboard-6drivers.jpg" alt="Câblage réel sur breadboard des six drivers A4988 équipés de dissipateurs thermiques" loading="lazy" decoding="async" width="1400" height="505">
+          <figcaption>6× drivers A4988 avec dissipateurs câblés sur breadboard</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Carte Arduino Uno R3 reliée aux drivers moteurs" loading="lazy" decoding="async" width="1600" height="720">
+          <figcaption>Contrôleur Arduino Uno &amp; faisceau de commande STEP/DIR</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/tipe/tipe-stepper-anim.gif" alt="Animation illustrant le fonctionnement pas à pas d'un moteur bipolaire" loading="lazy" decoding="async" style="background:#ffffff; object-fit:contain;">
+          <figcaption>Principe du moteur pas à pas (indexation précise 90° / 180°)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Étape 5 : Résultat final & Vidéo -->
+    <section id="live-demo" class="card project-anchor" aria-labelledby="demo-heading">
+      <span class="section-label">Étape 5 · Validation expérimentale &amp; Démonstration</span>
+      <h2 id="demo-heading" class="card-title">Résolution physique complète en 6 à 7 secondes</h2>
+      <p class="body-text">
+        Une fois assemblé et calibré, le robot exécute de bout en bout les séquences Fridrich depuis n’importe quel mélange valide en <strong>6 à 7 secondes</strong>.
+      </p>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="../assets/media/tipe/tipe-solving-sequence.jpg" alt="Séquence photo en 3 temps : cube mélangé, rotation rapide en cours et Rubik's Cube résolu dans le robot" loading="lazy" decoding="async" width="1600" height="725">
+        <figcaption>Séquence de résolution réelle — État mélangé → Rotations rapides → Cube résolu (6–7 s)</figcaption>
+      </figure>
+
+      <div class="tipe-top" style="margin-bottom: 0;">
+        <video
+          class="tipe-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="../assets/video/0e0eb8af32845c9bf2114b96b6611c6b.jpg"
+          aria-label="Vidéo de démonstration complète du robot solveur mécanique de Rubik's Cube"
+        >
+          <source src="../assets/video/ab96f104a7a527b538cda668b3b6822e.mp4" type="video/mp4">
+          Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+        </video>
+        <div>
+          <h3 class="ppg-subsection-title" style="margin-top: 0;">Bilan &amp; Code source</h3>
+          <ul class="clean-list">
+            <li><strong>Autonomie complète :</strong> Chaîne intégrale de la perception visuelle jusqu’à l’actionnement mécanique sans intervention manuelle pendant la résolution.</li>
+            <li><strong>Démarche itérative :</strong> Quatre versions CAO et un réglage fin des rampes moteur ont permis d’éliminer les blocages mécaniques.</li>
+            <li><strong>Code ouvert :</strong> Solveur OCaml, interface Python et firmware Arduino disponibles sur GitHub.</li>
+          </ul>
+          <div class="hero-actions" style="margin-top: 20px;">
+            <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Ouvrir le dépôt GitHub →</a>
+            <a class="btn btn-outline" href="engineering.html">Voir les 15 projets →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Valentin LILLIÉ — ENSEEIHT (3EA), Toulouse · <a class="inline-link" href="mailto:valentin.lillie@etu.toulouse-inp.fr">valentin.lillie@etu.toulouse-inp.fr</a></span>
+      <div class="footer-links">
+        <a href="../assets/cv/CV_Valentin_Lillie_FR.pdf?v=4" target="_blank" rel="noopener noreferrer">CV Français</a>
+        <a href="../assets/cv/CV_Valentin_Lillie_EN.pdf?v=4" target="_blank" rel="noopener noreferrer">CV English</a>
+        <a href="https://github.com/valentinlillie" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/valentin-lillie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.strava.com/athletes/142114989" target="_blank" rel="noopener noreferrer">Strava</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=8" defer></script>
+</body>
+</html>

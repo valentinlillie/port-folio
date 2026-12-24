@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubik’s Cube Mechanical Solver (TIPE) — Valentin Lillié</title>
+  <meta name="description" content="Complete engineering build log of Valentin Lillié’s autonomous Rubik’s Cube solver (6–7 s): OCaml Fridrich algorithm, Python HSV computer vision, Fusion 360 CAD iterations (v0–v4), and 6-stepper Arduino control.">
+  <link rel="canonical" href="https://valentinlillie.github.io/port-folio/tipe.html">
+  <link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/tipe.html">
+  <link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/tipe.html">
+  <link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/tipe.html">
+  <meta property="og:site_name" content="Valentin Lillié">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Rubik’s Cube Mechanical Solver (TIPE) — Valentin Lillié">
+  <meta property="og:description" content="Visual build log of an autonomous mechanical Rubik’s Cube solver (6–7 s): OCaml, Python HSV vision, Fusion 360 v0–v4 iterations, and 6× NEMA 17 Arduino control.">
+  <meta property="og:url" content="https://valentinlillie.github.io/port-folio/tipe.html">
+  <meta property="og:image" content="https://valentinlillie.github.io/port-folio/assets/media/tipe/tipe-overview-triptych.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/images/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="assets/images/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=15">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-brand" href="index.html">Valentin <span>LILLIÉ</span></a>
+      <div class="nav-links" id="primary-nav">
+        <a class="nav-link active" href="engineering.html" aria-current="page">Engineering &amp; Projects</a>
+        <a class="nav-link" href="mobility.html">International Mobility</a>
+        <a class="nav-link" href="sustainability.html">Sustainability</a>
+        <a class="nav-link" href="career.html">Career</a>
+        <a class="nav-link" href="ppp.html">PPP</a>
+        <a class="nav-link" href="sport.html">Sport</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <span class="lang-option active" aria-current="true" title="Current language: English"><svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" fill="#012169"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#fff" stroke-width="7"/><path d="M0,0 L60,36 M60,0 L0,36" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V36 M0,18 H60" stroke="#fff" stroke-width="11"/><path d="M30,0 V36 M0,18 H60" stroke="#C8102E" stroke-width="6.5"/></svg><span>EN</span></span>
+          <a class="lang-option" href="fr/tipe.html" lang="fr" hreflang="fr" title="Passer en français"><svg class="lang-flag" viewBox="0 0 60 36" aria-hidden="true"><rect width="20" height="36" fill="#002395"/><rect x="20" width="20" height="36" fill="#fff"/><rect x="40" width="20" height="36" fill="#ED2939"/></svg><span>FR</span></a>
+        </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-container">
+    <div class="page-intro">
+      <p style="margin: 0 0 10px;"><a class="inline-link" href="engineering.html#rubiks-solver">← Back to Engineering &amp; Projects</a></p>
+      <span class="section-label">TIPE · CPGE MP · Lycée Claude Gellée, Épinal · 2024 – 2025</span>
+      <h1 class="page-title">Mechanical Rubik’s Cube Solver</h1>
+      <p class="page-subtitle">End-to-end visual build log — from OCaml solving algorithms and HSV camera detection to Fusion 360 CAD iterations (v0 → v4), 6-axis stepper control, and 6–7 second physical resolutions. Click any image to zoom.</p>
+      <div class="hero-actions" style="margin-top: 18px;">
+        <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">View Source Code on GitHub →</a>
+        <a class="btn btn-outline" href="#live-demo">Jump to Live Demo Video ↓</a>
+      </div>
+    </div>
+
+    <!-- Key Metrics -->
+    <section class="metrics-strip" style="margin-top: 0; margin-bottom: 28px;" aria-label="Project key metrics">
+      <div class="metric-card">
+        <span class="metric-value">6 – 7 s</span>
+        <span class="metric-label">Full Physical Solve</span>
+        <span class="metric-sub">From scrambled state to solved cube</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">6 × NEMA 17</span>
+        <span class="metric-label">Direct-Drive Steppers</span>
+        <span class="metric-sub">6× A4988 drivers · 24 V / 10 A PSU</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">v0 → v4</span>
+        <span class="metric-label">Mechanical Iterations</span>
+        <span class="metric-sub">Fusion 360 CAD &amp; PLA 3D printing</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">3 Languages</span>
+        <span class="metric-label">Full-Stack Pipeline</span>
+        <span class="metric-sub">OCaml · Python (OpenCV) · Arduino C</span>
+      </div>
+    </section>
+
+    <!-- Overview Triptych -->
+    <section class="card" aria-labelledby="overview-heading">
+      <span class="section-label">System Overview · Hardware-to-Software Architecture</span>
+      <h2 id="overview-heading" class="card-title">From 3D CAD to Real Robot &amp; Power Wiring</h2>
+      <p class="body-text">
+        The objective of this individual CPGE MP research project (TIPE) was to design and build an autonomous, low-cost, high-speed mechanical solver covering the entire mechatronic chain: <strong>HSV camera acquisition (Python) → Fridrich solving algorithm (OCaml) → Serial move streaming → 6-motor real-time actuation (Arduino Uno + A4988) → 3D-printed direct-drive frame (Fusion 360)</strong>.
+      </p>
+      <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+        <img src="assets/media/tipe/tipe-overview-triptych.jpg" alt="Overview triptych: Fusion 360 3D CAD assembly, real 3D-printed 6-stepper robot, and Arduino Uno 6x A4988 wiring schematic" width="1800" height="682" fetchpriority="high" decoding="async">
+        <figcaption>System overview — Fusion 360 3D CAD assembly (left), assembled 6-stepper robot (center), and Arduino Uno + 6× A4988 schematic (right)</figcaption>
+      </figure>
+    </section>
+
+    <!-- Step 1: OCaml Algorithm -->
+    <section class="card" aria-labelledby="algo-heading">
+      <span class="section-label">Step 1 · Algorithmic Core (OCaml)</span>
+      <h2 id="algo-heading" class="card-title">Cube Modeling &amp; Fridrich (CFOP) Solving Engine</h2>
+      <p class="body-text">
+        The cube state is modeled algebraically in <strong>OCaml</strong> (tracking face colors, edge/corner positions and orientations) and solved using a custom implementation of the <strong>Fridrich (CFOP) method</strong>: white Cross, First Two Layers (F2L), Orientation of the Last Layer (OLL), and Permutation of the Last Layer (PLL). The resulting sequence is automatically simplified (canceling redundant consecutive rotations) before being exported to the Python controller.
+      </p>
+      <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+        <img src="assets/media/tipe/tipe-fridrich-steps.png" alt="Fridrich CFOP solving pipeline diagram: Cross, F2L, OLL, and PLL stages" loading="lazy" decoding="async" width="1400" height="836">
+        <figcaption>Fridrich (CFOP) solving stages implemented in OCaml: Cross → F2L → OLL → PLL</figcaption>
+      </figure>
+    </section>
+
+    <!-- Step 2: Python GUI & Computer Vision -->
+    <section class="card" aria-labelledby="vision-heading">
+      <span class="section-label">Step 2 · Computer Vision &amp; Interface (Python / OpenCV)</span>
+      <h2 id="vision-heading" class="card-title">HSV Color Detection &amp; Interactive Control GUI</h2>
+      <p class="body-text">
+        To capture the scrambled state quickly and reliably before inserting the cube into the robot, I built a <strong>Python GUI</strong> integrating live webcam acquisition on a 3D-printed alignment stand. Sticker colors are classified in the <strong>HSV color space</strong> (Hue, Saturation, Value) rather than RGB, making detection far more robust to ambient lighting changes, with custom calibration presets directly selectable from the interface.
+      </p>
+      <div class="ninja-hero-grid">
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-camera-setup.jpg" alt="3D-printed webcam mount and modified Rubik's Cube on alignment stand for color capture" loading="lazy" decoding="async" width="1400" height="951">
+          <figcaption>3D-printed camera rig &amp; cube alignment stand</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-camera-gui.jpg" alt="Live Python Tkinter GUI with OpenCV webcam feed sampling the 9 stickers of a cube face" loading="lazy" decoding="async" width="1400" height="885">
+          <figcaption>Live Python GUI — OpenCV 9-sticker sampling, OCaml bridge &amp; Arduino controls</figcaption>
+        </figure>
+      </div>
+      <div class="ppg-media-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-hsv-cylinder.jpg" alt="HSV color cylinder diagram explaining hue, saturation, and value separation" loading="lazy" decoding="async" width="640" height="480" style="background:#ffffff;">
+          <figcaption>HSV color space separation used to isolate sticker hues despite lighting variations</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/rubiks-gui.jpg" alt="Unfolded Rubik's Cube state representation and OCaml output in the Python GUI" loading="lazy" decoding="async" width="707" height="399">
+          <figcaption>Unfolded 2D cube verification, move generation &amp; serial dispatch to Arduino</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Step 3: Mechanical Design & CAD Iterations -->
+    <section class="card" aria-labelledby="cad-heading">
+      <span class="section-label">Step 3 · Mechanical Engineering &amp; Prototyping (Fusion 360)</span>
+      <h2 id="cad-heading" class="card-title">Iterative Design Evolution (v0 → v4) &amp; Direct-Drive Frame</h2>
+      <p class="body-text">
+        Driving all 6 faces simultaneously without slow mechanical grippers required modifying the cube’s 6 center caps to couple directly onto NEMA 17 stepper shafts. Getting the tolerances, torque transmission, and axial alignment right took <strong>four major mechanical iterations (v0 → v4)</strong> in Fusion 360 — progressively reinforcing the coupler walls, optimizing printability, and eliminating play during fast 90° and 180° turns.
+      </p>
+
+      <h3 class="ppg-subsection-title" style="margin-top: 18px;">Center-Piece Coupler Iterations (v0 → v4)</h3>
+      <div class="metrics-strip" style="margin-top: 12px; margin-bottom: 24px;">
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-center-v0.png" alt="Center-piece coupler CAD iteration v0 in Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v0</strong> — First circular socket prototype</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-center-v1.png" alt="Center-piece coupler CAD iteration v1 in Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v1</strong> — Reinforced base &amp; shaft fit</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-center-v3.png" alt="Center-piece coupler CAD iteration v3 in Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v3</strong> — Improved torque &amp; clearance</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-center-v4.png" alt="Final center-piece coupler CAD iteration v4 in Fusion 360" loading="lazy" decoding="async" width="256" height="256" style="background:#f8fafc; object-fit:contain; height:170px;">
+          <figcaption><strong>v4 (Final)</strong> — Reliable high-speed drive</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="ppg-subsection-title">Modular 3D-Printed Frame &amp; Exploded Assembly</h3>
+      <div class="ninja-hero-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-cad-exploded.png" alt="Exploded Fusion 360 CAD breakdown of the 4 structural parts of the Rubik's Cube solver frame" loading="lazy" decoding="async" width="1600" height="938" style="background:#ffffff; object-fit:contain;">
+          <figcaption>Exploded Fusion 360 CAD — top cradle, 4× side motor mounts, octagonal base ring &amp; bottom cradle</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-hardware-exploded.jpg" alt="Real-world exploded view of the 3D-printed frame, modified cube centers, couplers, and NEMA 17 stepper motor" loading="lazy" decoding="async" width="1600" height="1122">
+          <figcaption>Real exploded hardware — PLA chassis, modified cube centers, couplers &amp; NEMA 17 stepper</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Step 4: Electronics & Arduino Control -->
+    <section class="card" aria-labelledby="elec-heading">
+      <span class="section-label">Step 4 · Power Electronics &amp; Embedded Control (Arduino Uno)</span>
+      <h2 id="elec-heading" class="card-title">6× A4988 Stepper Drivers, 24 V Power &amp; Serial Firmware</h2>
+      <p class="body-text">
+        An <strong>Arduino Uno</strong> receives the optimized move string over USB serial and generates precise <code>STEP</code> and <code>DIR</code> pulse trains for six <strong>A4988</strong> stepper drivers powered by a <strong>24 V / 10 A</strong> power supply. Opposite faces can even be actuated cleanly with tuned pulse timing so the cube never jams despite high acceleration.
+      </p>
+      <figure class="media-figure tipe-gui-figure">
+        <img src="assets/media/tipe/tipe-wiring-diagram.png" alt="Full electrical schematic showing 24V 10A power supply, A4988 pinout, and 6-motor Arduino Uno wiring" loading="lazy" decoding="async" width="1600" height="581" style="background:#ffffff;">
+        <figcaption>Electrical architecture — 24 V / 10 A supply, A4988 driver pinout &amp; full 6-stepper Arduino Uno wiring</figcaption>
+      </figure>
+      <div class="tipe-gallery" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-breadboard-6drivers.jpg" alt="Real breadboard wiring with six A4988 stepper drivers and heatsinks" loading="lazy" decoding="async" width="1400" height="505">
+          <figcaption>6× A4988 drivers with heatsinks wired on breadboard</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Arduino Uno R3 controller wired to the stepper drivers" loading="lazy" decoding="async" width="1600" height="720">
+          <figcaption>Arduino Uno controller &amp; STEP/DIR signal harness</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="assets/media/tipe/tipe-stepper-anim.gif" alt="Animation illustrating bipolar stepper motor electromagnetic stepping principle" loading="lazy" decoding="async" style="background:#ffffff; object-fit:contain;">
+          <figcaption>Stepper motor actuation principle (precise 90° / 180° indexing)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Step 5: Final Results & Live Demo -->
+    <section id="live-demo" class="card project-anchor" aria-labelledby="demo-heading">
+      <span class="section-label">Step 5 · Experimental Validation &amp; Live Demonstration</span>
+      <h2 id="demo-heading" class="card-title">Complete Physical Resolution in 6 – 7 Seconds</h2>
+      <p class="body-text">
+        Once assembled and tuned, the solver reliably executes complete Fridrich sequences from any valid scrambled configuration in <strong>6 to 7 seconds</strong>.
+      </p>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="assets/media/tipe/tipe-solving-sequence.jpg" alt="Three-step photo sequence showing the scrambled cube, high-speed rotation blur, and solved Rubik's Cube inside the robot" loading="lazy" decoding="async" width="1600" height="725">
+        <figcaption>Physical resolution sequence — Scrambled state → High-speed stepper actuation → Solved cube (6–7 s)</figcaption>
+      </figure>
+
+      <div class="tipe-top" style="margin-bottom: 0;">
+        <video
+          class="tipe-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="assets/video/0e0eb8af32845c9bf2114b96b6611c6b.jpg"
+          aria-label="Full live demonstration of the mechanical Rubik's Cube solver"
+        >
+          <source src="assets/video/ab96f104a7a527b538cda668b3b6822e.mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+        <div>
+          <h3 class="ppg-subsection-title" style="margin-top: 0;">Key Takeaways &amp; Source Code</h3>
+          <ul class="clean-list">
+            <li><strong>Complete autonomy:</strong> End-to-end chain from visual perception to physical actuation without manual intervention during solving.</li>
+            <li><strong>Engineering iteration:</strong> Four mechanical CAD versions and tuned stepper acceleration profiles eliminated mechanical jams.</li>
+            <li><strong>Open source:</strong> Clean OCaml solver, Python GUI, and Arduino firmware published on GitHub.</li>
+          </ul>
+          <div class="hero-actions" style="margin-top: 20px;">
+            <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Open GitHub Repository →</a>
+            <a class="btn btn-outline" href="engineering.html">All 15 Projects →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Valentin LILLIÉ — ENSEEIHT (3EA), Toulouse · <a class="inline-link" href="mailto:valentin.lillie@etu.toulouse-inp.fr">valentin.lillie@etu.toulouse-inp.fr</a></span>
+      <div class="footer-links">
+        <a href="assets/cv/CV_Valentin_Lillie_EN.pdf?v=4" target="_blank" rel="noopener noreferrer">CV English</a>
+        <a href="assets/cv/CV_Valentin_Lillie_FR.pdf?v=4" target="_blank" rel="noopener noreferrer">CV Français</a>
+        <a href="https://github.com/valentinlillie" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/valentin-lillie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.strava.com/athletes/142114989" target="_blank" rel="noopener noreferrer">Strava</a>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js?v=8" defer></script>
+</body>
+</html>

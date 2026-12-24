@@ -113,4 +113,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/sport.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/sport.html"/>
   </url>
+  <url>
+    <loc>https://valentinlillie.github.io/port-folio/tipe.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/tipe.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/tipe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/tipe.html"/>
+  </url>
+  <url>
+    <loc>https://valentinlillie.github.io/port-folio/fr/tipe.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/tipe.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/tipe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/tipe.html"/>
+  </url>
 </urlset>
