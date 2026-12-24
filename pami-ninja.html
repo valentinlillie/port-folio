@@ -105,7 +105,7 @@
         For the 2026 edition of the <strong>French Robotics Cup (Eurobot)</strong>, 7Robot fielded a main robot alongside compact secondary autonomous robots (<strong>PAMIs</strong>) activated during the final seconds of a match. Within the team, I was responsible for the <strong>complete mechanical design and fabrication</strong> of the <strong>PAMI Ninja</strong>, as well as <strong>adapting 7Robot’s existing RP2040 codebase</strong> to control its elevator, contact switches, and pneumatic pickup/drop-off sequences.
       </p>
       <div class="result-highlight">
-        <strong>Clear Role Split:</strong> The circular RP2040 PCB and low-level drive/odometry firmware are shared 7Robot club platforms inherited from previous seasons; my personal work covers the full SolidWorks mechanics (base, MGN12 elevator, rack-and-pinion, dual-suction arm, shell), fabrication/integration, and the 2026 match actuator logic.
+        <strong>Clear Role Split:</strong> The custom circular RP2040 PCB was designed specifically for this robot by the former 7Robot president, and the low-level drive/odometry firmware is inherited from previous seasons; my personal work covers the full SolidWorks mechanics (base, MGN12 elevator, rack-and-pinion, dual-suction arm, shell), fabrication/integration, and the 2026 match actuator logic.
       </div>
       <div class="ninja-hero-grid" style="margin-bottom: 0;">
         <figure class="media-figure">
@@ -179,7 +179,7 @@
       <span class="section-label">Step 3 · Electronics Integration &amp; RP2040 Firmware Adaptations</span>
       <h2 id="fw-heading" class="card-title">7Robot Circular RP2040 PCB &amp; Non-Blocking Match Action Logic</h2>
       <p class="body-text">
-        The PAMI Ninja runs on <strong>7Robot’s custom circular RP2040 motherboard</strong> (designed within the club to fit inside a compact cylindrical PAMI base, integrating the microcontroller, stepper drivers, Feetech serial servo bus, I/O expander, and power connectors). On the software side, I built directly on top of the club’s existing C/CMake firmware from previous editions without rewriting the low-level motion stack:
+        The PAMI Ninja runs on a <strong>custom circular RP2040 motherboard designed specifically for this robot by the former 7Robot president</strong> (fitting inside the compact cylindrical base and integrating the microcontroller, stepper drivers, Feetech serial servo bus, I/O expander, and power connectors). On the software side, I built directly on top of the club’s existing C/CMake firmware from previous editions without rewriting the low-level motion stack:
       </p>
       <ul class="clean-list">
         <li><strong>Reused 7Robot base:</strong> RP2040 C SDK setup, differential stepper drive &amp; odometry, Feetech bus communication, and I/O expander polling.</li>

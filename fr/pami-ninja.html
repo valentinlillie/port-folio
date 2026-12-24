@@ -105,7 +105,7 @@
         Pour l’édition 2026 de la <strong>Coupe de France de Robotique (Eurobot)</strong>, le club 7Robot engage un robot principal accompagné de petits robots secondaires autonomes (<strong>PAMI</strong>) qui s’activent en fin de match. Au sein de l’équipe, j’ai pris en charge la <strong>conception mécanique complète et la fabrication</strong> du <strong>PAMI Ninja</strong>, ainsi que <strong>l’adaptation du code RP2040 existant du club</strong> pour piloter son ascenseur, ses capteurs de contact et ses séquences de prise/dépose pneumatiques.
       </p>
       <div class="result-highlight">
-        <strong>Répartition claire :</strong> La carte PCB circulaire RP2040 et le socle logiciel bas niveau (base roulante, odométrie, bus servos) sont des plateformes mutualisées du club 7Robot issues des éditions précédentes ; ma contribution personnelle porte sur l’ensemble de la mécanique SolidWorks (base, ascenseur MGN12, crémaillère, bras double ventouses, coque), la fabrication/intégration et la logique d’actions de match 2026.
+        <strong>Répartition claire :</strong> La carte PCB circulaire RP2040 a été conçue spécialement pour ce robot par l’ancien président de 7Robot, et le socle logiciel bas niveau (base roulante, odométrie, bus servos) est issu des éditions précédentes du club ; ma contribution personnelle porte sur l’ensemble de la mécanique SolidWorks (base, ascenseur MGN12, crémaillère, bras double ventouses, coque), la fabrication/intégration et la logique d’actions de match 2026.
       </div>
       <div class="ninja-hero-grid" style="margin-bottom: 0;">
         <figure class="media-figure">
@@ -179,7 +179,7 @@
       <span class="section-label">Étape 3 · Intégration électronique &amp; Adaptations firmware RP2040</span>
       <h2 id="fw-heading" class="card-title">Carte circulaire RP2040 7Robot &amp; Machines à états d’actions</h2>
       <p class="body-text">
-        Le PAMI Ninja embarque la <strong>carte mère circulaire RP2040 conçue au sein de 7Robot</strong> (adaptée au format cylindrique compact du robot, regroupant microcontrôleur, drivers moteurs, bus série Feetech, expandeur d’E/S et connecteurs d’alimentation). Côté logiciel, je me suis appuyé sur la base C / CMake déjà développée par le club les années précédentes sans réécrire la couche bas niveau :
+        Le PAMI Ninja embarque une <strong>carte mère circulaire RP2040 conçue sur mesure pour ce robot par l’ancien président de 7Robot</strong> (adaptée au format cylindrique compact du robot, regroupant microcontrôleur, drivers moteurs, bus série Feetech, expandeur d’E/S et connecteurs d’alimentation). Côté logiciel, je me suis appuyé sur la base C / CMake déjà développée par le club les années précédentes sans réécrire la couche bas niveau :
       </p>
       <ul class="clean-list">
         <li><strong>Socle 7Robot réutilisé :</strong> Initialisation SDK C RP2040, pilotage de la base roulante et odométrie, communication bus servos Feetech et lecture de l’expandeur d’E/S.</li>
