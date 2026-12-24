@@ -1,0 +1,490 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" role="img" aria-label="KiCad-style electrical schematic of the 6-stepper Rubik's Cube solver (Arduino Uno, 6x A4988, 24V 10A PSU)">
+  <!-- KiCad Schematic Sheet Background & Border -->
+  <rect width="1240" height="900" fill="#fffdf7"/>
+  <rect x="16" y="16" width="1208" height="868" fill="none" stroke="#840000" stroke-width="2"/>
+  <rect x="22" y="22" width="1196" height="856" fill="none" stroke="#840000" stroke-width="1"/>
+
+  <!-- Sheet Header -->
+  <text x="42" y="54" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="19" font-weight="800" fill="#840000">SCHEMATIC — 6-AXIS STEPPER CONTROLLER (RUBIK'S CUBE SOLVER · TIPE)</text>
+  <text x="42" y="74" font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#475569">Exact pinout from moteurs_final.ino · Arduino Uno R3 (ATmega328P) · 6× A4988 · 6× NEMA 17 · 24 V / 10 A PSU</text>
+
+  <!-- Subtle vertical guide between Arduino Net Labels & Driver Net Labels -->
+  <line x1="498" y1="130" x2="498" y2="758" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <rect x="458" y="102" width="82" height="22" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+  <text x="499" y="117" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#475569">NET LABELS</text>
+
+  <!-- ARDUINO UNO R3 BLOCK -->
+  <rect x="64" y="130" width="258" height="474" fill="#ffffc2" stroke="#840000" stroke-width="2.2"/>
+  <text x="193" y="156" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="14" font-weight="700" fill="#840000">A1 · ARDUINO UNO R3</text>
+  <text x="193" y="172" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11.5" fill="#475569">ATmega328P · 16 MHz</text>
+
+  <!-- USB Serial UART on Left of Arduino -->
+  <line x1="36" y1="220" x2="64" y2="220" stroke="#0369a1" stroke-width="2"/>
+  <line x1="36" y1="246" x2="64" y2="246" stroke="#0369a1" stroke-width="2"/>
+  <text x="74" y="224" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#0369a1">D0 (RX)</text>
+  <text x="74" y="250" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#0369a1">D1 (TX)</text>
+  <rect x="76" y="268" width="176" height="52" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.4"/>
+  <text x="164" y="290" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">USB UART (9600 Bd)</text>
+  <text x="164" y="308" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#334155">Python → "R U' ... end"</text>
+
+  <!-- 5V & GND Logic Rail from Arduino with KiCad power symbols -->
+  <text x="74" y="544" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#b45309">+5V (VDD)</text>
+  <text x="74" y="576" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#1e293b">GND (Common)</text>
+  <line x1="42" y1="540" x2="64" y2="540" stroke="#d97706" stroke-width="2.2"/>
+  <line x1="42" y1="540" x2="42" y2="526" stroke="#d97706" stroke-width="2"/>
+  <line x1="34" y1="526" x2="50" y2="526" stroke="#d97706" stroke-width="2.2"/>
+  <line x1="42" y1="572" x2="64" y2="572" stroke="#1e293b" stroke-width="2.2"/>
+  <line x1="42" y1="572" x2="42" y2="584" stroke="#1e293b" stroke-width="2"/>
+  <polygon points="34,584 50,584 42,594" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+
+  
+    <text x="314" y="190" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D2</text>
+    <line x1="322" y1="186" x2="366" y2="186" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,177 442,177 452,186 442,195 366,195" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="190" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">D_STEP</text>
+    <text x="314" y="224" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D3</text>
+    <line x1="322" y1="220" x2="366" y2="220" stroke="#b45309" stroke-width="1.8"/>
+    <polygon points="366,211 442,211 452,220 442,229 366,229" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/>
+    <text x="404" y="224" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#b45309">DF_DIR*</text>
+    <text x="314" y="258" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D4</text>
+    <line x1="322" y1="254" x2="366" y2="254" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,245 442,245 452,254 442,263 366,263" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="258" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">F_STEP</text>
+    <text x="314" y="292" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D5</text>
+    <line x1="322" y1="288" x2="366" y2="288" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,279 442,279 452,288 442,297 366,297" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="292" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">R_DIR</text>
+    <text x="314" y="326" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D6</text>
+    <line x1="322" y1="322" x2="366" y2="322" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,313 442,313 452,322 442,331 366,331" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="326" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">R_STEP</text>
+    <text x="314" y="360" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D7</text>
+    <line x1="322" y1="356" x2="366" y2="356" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,347 442,347 452,356 442,365 366,365" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="360" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">B_DIR</text>
+    <text x="314" y="394" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D8</text>
+    <line x1="322" y1="390" x2="366" y2="390" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,381 442,381 452,390 442,399 366,399" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="394" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">B_STEP</text>
+    <text x="314" y="428" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D9</text>
+    <line x1="322" y1="424" x2="366" y2="424" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,415 442,415 452,424 442,433 366,433" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="428" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">L_DIR</text>
+    <text x="314" y="462" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D10</text>
+    <line x1="322" y1="458" x2="366" y2="458" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,449 442,449 452,458 442,467 366,467" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="462" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">L_STEP</text>
+    <text x="314" y="496" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D11</text>
+    <line x1="322" y1="492" x2="366" y2="492" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,483 442,483 452,492 442,501 366,501" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="496" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">U_DIR</text>
+    <text x="314" y="530" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D12</text>
+    <line x1="322" y1="526" x2="366" y2="526" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,517 442,517 452,526 442,535 366,535" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="530" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">U_STEP</text>
+    <text x="314" y="564" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="700" fill="#840000">D13</text>
+    <line x1="322" y1="560" x2="366" y2="560" stroke="#008400" stroke-width="1.8"/>
+    <polygon points="366,551 442,551 452,560 442,569 366,569" fill="#e8f5e9" stroke="#008400" stroke-width="1.3"/>
+    <text x="404" y="564" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#008400">~EN_ALL</text>
+
+  <!-- Pin-sharing callout note -->
+  <rect x="64" y="624" width="420" height="88" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="80" y="646" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#92400e">Note — Hardware Pin-Sharing &amp; Thermal Protection</text>
+  <text x="80" y="665" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#475569">• D0/D1 reserved for USB Serial ⇒ only 12 GPIO pins (D2–D13) available.</text>
+  <text x="80" y="682" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#475569">• DF_DIR* (D3) shared between U1 (D) &amp; U2 (F) — safe as moves are sequential.</text>
+  <text x="80" y="699" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#475569">• ~EN_ALL (D13) set HIGH on "end" to disable coils and prevent overheating.</text>
+
+  <!-- 24V / 10A PSU BLOCK -->
+  <rect x="64" y="732" width="420" height="122" rx="8" fill="#fee2e2" stroke="#c21807" stroke-width="2"/>
+  <text x="274" y="758" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700" fill="#b91c1c">PS1 · SWITCHING POWER SUPPLY (24 V DC / 10 A)</text>
+  <text x="274" y="782" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#334155">Feeds +24V port to U1–U6 VMOT with 100 µF decoupling caps (C1–C6)</text>
+  <text x="274" y="804" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" fill="#1e293b">Common Ground: PSU GND ── Arduino GND ── A4988 GND</text>
+  <text x="274" y="826" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#b91c1c">Timing: delaystep = 500 µs (50 steps = 50 ms) + 20 ms = 70 ms/turn</text>
+  <text x="274" y="844" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11" fill="#475569">Current limit calibrated via Vref potentiometer on each A4988</text>
+
+  <!-- 6x A4988 + NEMA 17 DRIVERS -->
+  
+  <!-- Driver U1: M1 (D / Bas) -->
+  <g>
+    <!-- Signal net labels -->
+    <polygon points="548,104 616,104 624,112 616,120 548,120" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="116" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">~EN_ALL</text>
+    <line x1="624" y1="112" x2="658" y2="112" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,126 616,126 624,134 616,142 548,142" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="138" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">D_STEP</text>
+    <line x1="624" y1="134" x2="658" y2="134" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,148 616,148 624,156 616,164 548,164" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+    <text x="582" y="160" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#92400e">DF_DIR</text>
+    <line x1="624" y1="156" x2="658" y2="156" stroke="#b45309" stroke-width="1.8"/>
+
+    <!-- RST-SLP jumper loop -->
+    <polyline points="658,170 642,170 642,184 658,184" fill="none" stroke="#008400" stroke-width="1.6"/>
+
+    <!-- A4988 IC Body -->
+    <rect x="658" y="94" width="174" height="94" fill="#ffffc2" stroke="#840000" stroke-width="2"/>
+    <text x="745" y="110" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#840000">U1 · A4988</text>
+    <text x="745" y="124" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Full-Step (MS1-3=NC)</text>
+
+    <!-- Left pins -->
+    <text x="664" y="115" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">~EN</text>
+    <text x="664" y="137" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">STEP</text>
+    <text x="664" y="159" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">DIR</text>
+    <text x="664" y="180" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#840000">RST/SLP</text>
+
+    <!-- Right pins -->
+    <text x="826" y="112" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#b91c1c">VMOT</text>
+    <text x="826" y="128" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1B</text>
+    <text x="826" y="142" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1A</text>
+    <text x="826" y="156" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2A</text>
+    <text x="826" y="170" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2B</text>
+    <text x="826" y="183" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#d97706">VDD/GND</text>
+
+    <!-- KiCad Local +24V Power Port + C_i 100uF Decoupling (zero wire crossing!) -->
+    <line x1="832" y1="109" x2="886" y2="109" stroke="#c21807" stroke-width="2"/>
+    <line x1="886" y1="109" x2="886" y2="98" stroke="#c21807" stroke-width="2"/>
+    <polyline points="878,102 886,95 894,102" fill="none" stroke="#c21807" stroke-width="1.8"/>
+    <text x="900" y="104" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">+24V</text>
+    <text x="858" y="105" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#991b1b">C1 100µF</text>
+
+    <!-- KiCad Local +5V / GND Logic tap -->
+    <line x1="832" y1="180" x2="872" y2="180" stroke="#d97706" stroke-width="1.6"/>
+    <text x="876" y="183" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="700" fill="#b45309">+5V / GND</text>
+
+    <!-- 4 motor coil wires to NEMA 17 -->
+    <line x1="832" y1="125" x2="968" y2="125" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="139" x2="968" y2="139" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="153" x2="968" y2="153" stroke="#0369a1" stroke-width="1.7"/>
+    <line x1="832" y1="167" x2="968" y2="167" stroke="#0369a1" stroke-width="1.7"/>
+
+    <!-- NEMA 17 Motor Symbol -->
+    <rect x="968" y="110" width="194" height="68" rx="8" fill="#ffffff" stroke="#840000" stroke-width="2"/>
+    <circle cx="997" cy="144" r="18" fill="#ffffc2" stroke="#840000" stroke-width="1.8"/>
+    <text x="997" y="149" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#840000">M</text>
+    <text x="1088" y="136" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">M1 (D / Bas)</text>
+    <text x="1088" y="153" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#475569">NEMA 17 · 200 steps/rev</text>
+    <text x="1088" y="168" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#006400">50 steps = 90° (50 ms)</text>
+  </g>
+  <!-- Driver U2: M2 (F / Devant) -->
+  <g>
+    <!-- Signal net labels -->
+    <polygon points="548,218 616,218 624,226 616,234 548,234" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="230" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">~EN_ALL</text>
+    <line x1="624" y1="226" x2="658" y2="226" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,240 616,240 624,248 616,256 548,256" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="252" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">F_STEP</text>
+    <line x1="624" y1="248" x2="658" y2="248" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,262 616,262 624,270 616,278 548,278" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+    <text x="582" y="274" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#92400e">DF_DIR</text>
+    <line x1="624" y1="270" x2="658" y2="270" stroke="#b45309" stroke-width="1.8"/>
+
+    <!-- RST-SLP jumper loop -->
+    <polyline points="658,284 642,284 642,298 658,298" fill="none" stroke="#008400" stroke-width="1.6"/>
+
+    <!-- A4988 IC Body -->
+    <rect x="658" y="208" width="174" height="94" fill="#ffffc2" stroke="#840000" stroke-width="2"/>
+    <text x="745" y="224" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#840000">U2 · A4988</text>
+    <text x="745" y="238" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Full-Step (MS1-3=NC)</text>
+
+    <!-- Left pins -->
+    <text x="664" y="229" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">~EN</text>
+    <text x="664" y="251" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">STEP</text>
+    <text x="664" y="273" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">DIR</text>
+    <text x="664" y="294" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#840000">RST/SLP</text>
+
+    <!-- Right pins -->
+    <text x="826" y="226" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#b91c1c">VMOT</text>
+    <text x="826" y="242" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1B</text>
+    <text x="826" y="256" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1A</text>
+    <text x="826" y="270" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2A</text>
+    <text x="826" y="284" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2B</text>
+    <text x="826" y="297" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#d97706">VDD/GND</text>
+
+    <!-- KiCad Local +24V Power Port + C_i 100uF Decoupling (zero wire crossing!) -->
+    <line x1="832" y1="223" x2="886" y2="223" stroke="#c21807" stroke-width="2"/>
+    <line x1="886" y1="223" x2="886" y2="212" stroke="#c21807" stroke-width="2"/>
+    <polyline points="878,216 886,209 894,216" fill="none" stroke="#c21807" stroke-width="1.8"/>
+    <text x="900" y="218" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">+24V</text>
+    <text x="858" y="219" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#991b1b">C2 100µF</text>
+
+    <!-- KiCad Local +5V / GND Logic tap -->
+    <line x1="832" y1="294" x2="872" y2="294" stroke="#d97706" stroke-width="1.6"/>
+    <text x="876" y="297" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="700" fill="#b45309">+5V / GND</text>
+
+    <!-- 4 motor coil wires to NEMA 17 -->
+    <line x1="832" y1="239" x2="968" y2="239" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="253" x2="968" y2="253" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="267" x2="968" y2="267" stroke="#0369a1" stroke-width="1.7"/>
+    <line x1="832" y1="281" x2="968" y2="281" stroke="#0369a1" stroke-width="1.7"/>
+
+    <!-- NEMA 17 Motor Symbol -->
+    <rect x="968" y="224" width="194" height="68" rx="8" fill="#ffffff" stroke="#840000" stroke-width="2"/>
+    <circle cx="997" cy="258" r="18" fill="#ffffc2" stroke="#840000" stroke-width="1.8"/>
+    <text x="997" y="263" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#840000">M</text>
+    <text x="1088" y="250" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">M2 (F / Devant)</text>
+    <text x="1088" y="267" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#475569">NEMA 17 · 200 steps/rev</text>
+    <text x="1088" y="282" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#006400">50 steps = 90° (50 ms)</text>
+  </g>
+  <!-- Driver U3: M3 (R / Droite) -->
+  <g>
+    <!-- Signal net labels -->
+    <polygon points="548,332 616,332 624,340 616,348 548,348" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="344" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">~EN_ALL</text>
+    <line x1="624" y1="340" x2="658" y2="340" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,354 616,354 624,362 616,370 548,370" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="366" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">R_STEP</text>
+    <line x1="624" y1="362" x2="658" y2="362" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,376 616,376 624,384 616,392 548,392" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="388" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">R_DIR</text>
+    <line x1="624" y1="384" x2="658" y2="384" stroke="#008400" stroke-width="1.8"/>
+
+    <!-- RST-SLP jumper loop -->
+    <polyline points="658,398 642,398 642,412 658,412" fill="none" stroke="#008400" stroke-width="1.6"/>
+
+    <!-- A4988 IC Body -->
+    <rect x="658" y="322" width="174" height="94" fill="#ffffc2" stroke="#840000" stroke-width="2"/>
+    <text x="745" y="338" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#840000">U3 · A4988</text>
+    <text x="745" y="352" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Full-Step (MS1-3=NC)</text>
+
+    <!-- Left pins -->
+    <text x="664" y="343" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">~EN</text>
+    <text x="664" y="365" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">STEP</text>
+    <text x="664" y="387" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">DIR</text>
+    <text x="664" y="408" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#840000">RST/SLP</text>
+
+    <!-- Right pins -->
+    <text x="826" y="340" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#b91c1c">VMOT</text>
+    <text x="826" y="356" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1B</text>
+    <text x="826" y="370" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1A</text>
+    <text x="826" y="384" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2A</text>
+    <text x="826" y="398" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2B</text>
+    <text x="826" y="411" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#d97706">VDD/GND</text>
+
+    <!-- KiCad Local +24V Power Port + C_i 100uF Decoupling (zero wire crossing!) -->
+    <line x1="832" y1="337" x2="886" y2="337" stroke="#c21807" stroke-width="2"/>
+    <line x1="886" y1="337" x2="886" y2="326" stroke="#c21807" stroke-width="2"/>
+    <polyline points="878,330 886,323 894,330" fill="none" stroke="#c21807" stroke-width="1.8"/>
+    <text x="900" y="332" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">+24V</text>
+    <text x="858" y="333" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#991b1b">C3 100µF</text>
+
+    <!-- KiCad Local +5V / GND Logic tap -->
+    <line x1="832" y1="408" x2="872" y2="408" stroke="#d97706" stroke-width="1.6"/>
+    <text x="876" y="411" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="700" fill="#b45309">+5V / GND</text>
+
+    <!-- 4 motor coil wires to NEMA 17 -->
+    <line x1="832" y1="353" x2="968" y2="353" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="367" x2="968" y2="367" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="381" x2="968" y2="381" stroke="#0369a1" stroke-width="1.7"/>
+    <line x1="832" y1="395" x2="968" y2="395" stroke="#0369a1" stroke-width="1.7"/>
+
+    <!-- NEMA 17 Motor Symbol -->
+    <rect x="968" y="338" width="194" height="68" rx="8" fill="#ffffff" stroke="#840000" stroke-width="2"/>
+    <circle cx="997" cy="372" r="18" fill="#ffffc2" stroke="#840000" stroke-width="1.8"/>
+    <text x="997" y="377" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#840000">M</text>
+    <text x="1088" y="364" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">M3 (R / Droite)</text>
+    <text x="1088" y="381" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#475569">NEMA 17 · 200 steps/rev</text>
+    <text x="1088" y="396" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#006400">50 steps = 90° (50 ms)</text>
+  </g>
+  <!-- Driver U4: M4 (B / Derriere) -->
+  <g>
+    <!-- Signal net labels -->
+    <polygon points="548,446 616,446 624,454 616,462 548,462" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="458" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">~EN_ALL</text>
+    <line x1="624" y1="454" x2="658" y2="454" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,468 616,468 624,476 616,484 548,484" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="480" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">B_STEP</text>
+    <line x1="624" y1="476" x2="658" y2="476" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,490 616,490 624,498 616,506 548,506" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="502" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">B_DIR</text>
+    <line x1="624" y1="498" x2="658" y2="498" stroke="#008400" stroke-width="1.8"/>
+
+    <!-- RST-SLP jumper loop -->
+    <polyline points="658,512 642,512 642,526 658,526" fill="none" stroke="#008400" stroke-width="1.6"/>
+
+    <!-- A4988 IC Body -->
+    <rect x="658" y="436" width="174" height="94" fill="#ffffc2" stroke="#840000" stroke-width="2"/>
+    <text x="745" y="452" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#840000">U4 · A4988</text>
+    <text x="745" y="466" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Full-Step (MS1-3=NC)</text>
+
+    <!-- Left pins -->
+    <text x="664" y="457" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">~EN</text>
+    <text x="664" y="479" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">STEP</text>
+    <text x="664" y="501" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">DIR</text>
+    <text x="664" y="522" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#840000">RST/SLP</text>
+
+    <!-- Right pins -->
+    <text x="826" y="454" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#b91c1c">VMOT</text>
+    <text x="826" y="470" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1B</text>
+    <text x="826" y="484" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1A</text>
+    <text x="826" y="498" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2A</text>
+    <text x="826" y="512" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2B</text>
+    <text x="826" y="525" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#d97706">VDD/GND</text>
+
+    <!-- KiCad Local +24V Power Port + C_i 100uF Decoupling (zero wire crossing!) -->
+    <line x1="832" y1="451" x2="886" y2="451" stroke="#c21807" stroke-width="2"/>
+    <line x1="886" y1="451" x2="886" y2="440" stroke="#c21807" stroke-width="2"/>
+    <polyline points="878,444 886,437 894,444" fill="none" stroke="#c21807" stroke-width="1.8"/>
+    <text x="900" y="446" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">+24V</text>
+    <text x="858" y="447" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#991b1b">C4 100µF</text>
+
+    <!-- KiCad Local +5V / GND Logic tap -->
+    <line x1="832" y1="522" x2="872" y2="522" stroke="#d97706" stroke-width="1.6"/>
+    <text x="876" y="525" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="700" fill="#b45309">+5V / GND</text>
+
+    <!-- 4 motor coil wires to NEMA 17 -->
+    <line x1="832" y1="467" x2="968" y2="467" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="481" x2="968" y2="481" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="495" x2="968" y2="495" stroke="#0369a1" stroke-width="1.7"/>
+    <line x1="832" y1="509" x2="968" y2="509" stroke="#0369a1" stroke-width="1.7"/>
+
+    <!-- NEMA 17 Motor Symbol -->
+    <rect x="968" y="452" width="194" height="68" rx="8" fill="#ffffff" stroke="#840000" stroke-width="2"/>
+    <circle cx="997" cy="486" r="18" fill="#ffffc2" stroke="#840000" stroke-width="1.8"/>
+    <text x="997" y="491" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#840000">M</text>
+    <text x="1088" y="478" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">M4 (B / Derriere)</text>
+    <text x="1088" y="495" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#475569">NEMA 17 · 200 steps/rev</text>
+    <text x="1088" y="510" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#006400">50 steps = 90° (50 ms)</text>
+  </g>
+  <!-- Driver U5: M5 (L / Gauche) -->
+  <g>
+    <!-- Signal net labels -->
+    <polygon points="548,560 616,560 624,568 616,576 548,576" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="572" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">~EN_ALL</text>
+    <line x1="624" y1="568" x2="658" y2="568" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,582 616,582 624,590 616,598 548,598" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="594" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">L_STEP</text>
+    <line x1="624" y1="590" x2="658" y2="590" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,604 616,604 624,612 616,620 548,620" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="616" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">L_DIR</text>
+    <line x1="624" y1="612" x2="658" y2="612" stroke="#008400" stroke-width="1.8"/>
+
+    <!-- RST-SLP jumper loop -->
+    <polyline points="658,626 642,626 642,640 658,640" fill="none" stroke="#008400" stroke-width="1.6"/>
+
+    <!-- A4988 IC Body -->
+    <rect x="658" y="550" width="174" height="94" fill="#ffffc2" stroke="#840000" stroke-width="2"/>
+    <text x="745" y="566" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#840000">U5 · A4988</text>
+    <text x="745" y="580" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Full-Step (MS1-3=NC)</text>
+
+    <!-- Left pins -->
+    <text x="664" y="571" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">~EN</text>
+    <text x="664" y="593" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">STEP</text>
+    <text x="664" y="615" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">DIR</text>
+    <text x="664" y="636" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#840000">RST/SLP</text>
+
+    <!-- Right pins -->
+    <text x="826" y="568" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#b91c1c">VMOT</text>
+    <text x="826" y="584" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1B</text>
+    <text x="826" y="598" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1A</text>
+    <text x="826" y="612" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2A</text>
+    <text x="826" y="626" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2B</text>
+    <text x="826" y="639" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#d97706">VDD/GND</text>
+
+    <!-- KiCad Local +24V Power Port + C_i 100uF Decoupling (zero wire crossing!) -->
+    <line x1="832" y1="565" x2="886" y2="565" stroke="#c21807" stroke-width="2"/>
+    <line x1="886" y1="565" x2="886" y2="554" stroke="#c21807" stroke-width="2"/>
+    <polyline points="878,558 886,551 894,558" fill="none" stroke="#c21807" stroke-width="1.8"/>
+    <text x="900" y="560" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">+24V</text>
+    <text x="858" y="561" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#991b1b">C5 100µF</text>
+
+    <!-- KiCad Local +5V / GND Logic tap -->
+    <line x1="832" y1="636" x2="872" y2="636" stroke="#d97706" stroke-width="1.6"/>
+    <text x="876" y="639" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="700" fill="#b45309">+5V / GND</text>
+
+    <!-- 4 motor coil wires to NEMA 17 -->
+    <line x1="832" y1="581" x2="968" y2="581" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="595" x2="968" y2="595" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="609" x2="968" y2="609" stroke="#0369a1" stroke-width="1.7"/>
+    <line x1="832" y1="623" x2="968" y2="623" stroke="#0369a1" stroke-width="1.7"/>
+
+    <!-- NEMA 17 Motor Symbol -->
+    <rect x="968" y="566" width="194" height="68" rx="8" fill="#ffffff" stroke="#840000" stroke-width="2"/>
+    <circle cx="997" cy="600" r="18" fill="#ffffc2" stroke="#840000" stroke-width="1.8"/>
+    <text x="997" y="605" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#840000">M</text>
+    <text x="1088" y="592" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">M5 (L / Gauche)</text>
+    <text x="1088" y="609" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#475569">NEMA 17 · 200 steps/rev</text>
+    <text x="1088" y="624" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#006400">50 steps = 90° (50 ms)</text>
+  </g>
+  <!-- Driver U6: M6 (U / Haut) -->
+  <g>
+    <!-- Signal net labels -->
+    <polygon points="548,674 616,674 624,682 616,690 548,690" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="686" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">~EN_ALL</text>
+    <line x1="624" y1="682" x2="658" y2="682" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,696 616,696 624,704 616,712 548,712" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="708" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">U_STEP</text>
+    <line x1="624" y1="704" x2="658" y2="704" stroke="#008400" stroke-width="1.8"/>
+
+    <polygon points="548,718 616,718 624,726 616,734 548,734" fill="#e8f5e9" stroke="#008400" stroke-width="1.2"/>
+    <text x="582" y="730" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#006400">U_DIR</text>
+    <line x1="624" y1="726" x2="658" y2="726" stroke="#008400" stroke-width="1.8"/>
+
+    <!-- RST-SLP jumper loop -->
+    <polyline points="658,740 642,740 642,754 658,754" fill="none" stroke="#008400" stroke-width="1.6"/>
+
+    <!-- A4988 IC Body -->
+    <rect x="658" y="664" width="174" height="94" fill="#ffffc2" stroke="#840000" stroke-width="2"/>
+    <text x="745" y="680" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700" fill="#840000">U6 · A4988</text>
+    <text x="745" y="694" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="10.5" fill="#475569">Full-Step (MS1-3=NC)</text>
+
+    <!-- Left pins -->
+    <text x="664" y="685" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">~EN</text>
+    <text x="664" y="707" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">STEP</text>
+    <text x="664" y="729" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#840000">DIR</text>
+    <text x="664" y="750" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#840000">RST/SLP</text>
+
+    <!-- Right pins -->
+    <text x="826" y="682" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#b91c1c">VMOT</text>
+    <text x="826" y="698" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1B</text>
+    <text x="826" y="712" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">1A</text>
+    <text x="826" y="726" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2A</text>
+    <text x="826" y="740" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#006400">2B</text>
+    <text x="826" y="753" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" fill="#d97706">VDD/GND</text>
+
+    <!-- KiCad Local +24V Power Port + C_i 100uF Decoupling (zero wire crossing!) -->
+    <line x1="832" y1="679" x2="886" y2="679" stroke="#c21807" stroke-width="2"/>
+    <line x1="886" y1="679" x2="886" y2="668" stroke="#c21807" stroke-width="2"/>
+    <polyline points="878,672 886,665 894,672" fill="none" stroke="#c21807" stroke-width="1.8"/>
+    <text x="900" y="674" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">+24V</text>
+    <text x="858" y="675" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9" fill="#991b1b">C6 100µF</text>
+
+    <!-- KiCad Local +5V / GND Logic tap -->
+    <line x1="832" y1="750" x2="872" y2="750" stroke="#d97706" stroke-width="1.6"/>
+    <text x="876" y="753" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="700" fill="#b45309">+5V / GND</text>
+
+    <!-- 4 motor coil wires to NEMA 17 -->
+    <line x1="832" y1="695" x2="968" y2="695" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="709" x2="968" y2="709" stroke="#008400" stroke-width="1.7"/>
+    <line x1="832" y1="723" x2="968" y2="723" stroke="#0369a1" stroke-width="1.7"/>
+    <line x1="832" y1="737" x2="968" y2="737" stroke="#0369a1" stroke-width="1.7"/>
+
+    <!-- NEMA 17 Motor Symbol -->
+    <rect x="968" y="680" width="194" height="68" rx="8" fill="#ffffff" stroke="#840000" stroke-width="2"/>
+    <circle cx="997" cy="714" r="18" fill="#ffffc2" stroke="#840000" stroke-width="1.8"/>
+    <text x="997" y="719" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#840000">M</text>
+    <text x="1088" y="706" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">M6 (U / Haut)</text>
+    <text x="1088" y="723" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#475569">NEMA 17 · 200 steps/rev</text>
+    <text x="1088" y="738" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#006400">50 steps = 90° (50 ms)</text>
+  </g>
+
+  <!-- KiCad Classic Bottom-Right Title Block -->
+  <rect x="740" y="792" width="478" height="86" fill="#fffdf7" stroke="#840000" stroke-width="1.8"/>
+  <line x1="740" y1="822" x2="1218" y2="822" stroke="#840000" stroke-width="1.2"/>
+  <line x1="740" y1="850" x2="1218" y2="850" stroke="#840000" stroke-width="1.2"/>
+  <line x1="1064" y1="822" x2="1064" y2="878" stroke="#840000" stroke-width="1.2"/>
+  <text x="752" y="812" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#840000">TITLE: Rubik's Cube Solver — 6-Stepper Power &amp; Logic</text>
+  <text x="752" y="840" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#1e293b">Author: Valentin Lillié (CPGE MP / ENSEEIHT 3EA)</text>
+  <text x="1074" y="840" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#1e293b">Rev: Final (2025)</text>
+  <text x="752" y="868" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#475569">Source: moteurs_final.ino</text>
+  <text x="1074" y="868" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#475569">Sheet: 1 / 1 (A4)</text>
+</svg>

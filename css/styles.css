@@ -2047,10 +2047,47 @@ html.js-anim .reveal.is-visible {
 
 .tipe-progress-grid img {
   width: 100%;
-  height: 235px;
-  object-fit: cover;
+  height: 255px;
+  object-fit: contain;
+  background-color: #f8fafc;
+  padding: 4px;
   border-radius: var(--radius-media);
   border: 1px solid var(--border-light);
+}
+
+.tipe-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+  margin-bottom: 22px;
+}
+
+.tipe-photo-grid img {
+  width: 100%;
+  height: 225px;
+  object-fit: contain;
+  background-color: #f8fafc;
+  padding: 4px;
+  border-radius: var(--radius-media);
+  border: 1px solid var(--border-light);
+}
+
+.tipe-photo-grid figcaption {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.tipe-kicad-figure img {
+  background-color: #fffdf7;
+  border: 1.5px solid rgba(132, 0, 0, 0.28);
+  padding: 4px;
+}
+
+@media (max-width: 1024px) {
+  .tipe-photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 900px) {
@@ -2058,9 +2095,16 @@ html.js-anim .reveal.is-visible {
     grid-template-columns: 1fr;
   }
 
-  .tipe-progress-grid img {
+  .tipe-progress-grid img,
+  .tipe-photo-grid img {
     height: auto;
     max-height: 360px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tipe-photo-grid {
+    grid-template-columns: 1fr;
   }
 }
 
