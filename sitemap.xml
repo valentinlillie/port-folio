@@ -129,4 +129,20 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/tipe.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/tipe.html"/>
   </url>
+  <url>
+    <loc>https://valentinlillie.github.io/port-folio/pami-ninja.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/pami-ninja.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/pami-ninja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/pami-ninja.html"/>
+  </url>
+  <url>
+    <loc>https://valentinlillie.github.io/port-folio/fr/pami-ninja.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/pami-ninja.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/pami-ninja.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/pami-ninja.html"/>
+  </url>
 </urlset>

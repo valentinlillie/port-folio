@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 350" role="img" aria-label="RP2040 EMBEDDED SOFTWARE — 7ROBOT BASE VS MATCH ACTION ADDITIONS">
+  <rect width="1120" height="350" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="26" y="36" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0f172a">RP2040 EMBEDDED SOFTWARE — 7ROBOT BASE VS MATCH ACTION ADDITIONS</text>
+  <text x="26" y="56" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12.5" fill="#475569">Clear scope: reusing 7Robot's existing RP2040 firmware base + adding non-blocking actuator state machines for 2026</text>
+
+  <!-- Left: 7Robot Base -->
+  <rect x="24" y="76" width="510" height="162" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8"/>
+  <text x="44" y="104" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#475569">EXISTING 7ROBOT BASE (PREVIOUS YEARS)</text>
+  <text x="44" y="134" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#1e293b">• RP2040 hardware abstraction (C SDK / CMake)</text>
+  <text x="44" y="160" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#1e293b">• Differential drive control &amp; odometry</text>
+  <text x="44" y="186" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#1e293b">• Feetech serial servo bus &amp; I/O expander (ExpIO)</text>
+  <text x="44" y="212" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#1e293b">• System timers &amp; real-time main loop</text>
+
+  <!-- Arrow -->
+  <line x1="534" y1="157" x2="572" y2="157" stroke="#004aad" stroke-width="2.4"/>
+  <polygon points="572,150 584,157 572,164" fill="#004aad"/>
+
+  <!-- Right: Valentin Additions -->
+  <rect x="584" y="76" width="512" height="162" rx="10" fill="#eff6ff" stroke="#004aad" stroke-width="2"/>
+  <text x="604" y="104" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#004aad">MY ADDITIONS &amp; ADAPTATIONS (EUROBOT 2026)</text>
+  <text x="604" y="134" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#0f172a">• Non-blocking state machines (elevator + arms)</text>
+  <text x="604" y="160" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#0f172a">• Crate pickup triggered by 2 contact limit switches</text>
+  <text x="604" y="186" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#0f172a">• Live crate count (0, 1, or 2 crates) + safety timeout</text>
+  <text x="604" y="212" font-family="Source Sans 3, sans-serif" font-size="13.5" fill="#0f172a">• Servo position feedback + drop-off &amp; valve release</text>
+
+  <!-- Bottom 4-step pickup/drop cycle -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="700">
+    <rect x="24" y="264" width="246" height="56" rx="8" fill="#ffffff" stroke="#004aad" stroke-width="1.5"/>
+    <text x="147" y="297" text-anchor="middle" fill="#004aad">1. Lower elevator</text>
+    <polygon points="274,286 286,292 274,298" fill="#004aad"/>
+
+    <rect x="292" y="264" width="246" height="56" rx="8" fill="#ffffff" stroke="#004aad" stroke-width="1.5"/>
+    <text x="415" y="297" text-anchor="middle" fill="#004aad">2. BT1/BT2 contact</text>
+    <polygon points="542,286 554,292 542,298" fill="#004aad"/>
+
+    <rect x="560" y="264" width="246" height="56" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+    <text x="683" y="297" text-anchor="middle" fill="#15803d">3. Lift to 90 mm</text>
+    <polygon points="810,286 822,292 810,298" fill="#15803d"/>
+
+    <rect x="828" y="264" width="268" height="56" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+    <text x="962" y="297" text-anchor="middle" fill="#166534">4. Drop + air release</text>
+  </g>
+</svg>

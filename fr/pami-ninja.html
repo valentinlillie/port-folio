@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAMI Ninja (Coupe de France de Robotique 2026) — Valentin Lillié</title>
+  <meta name="description" content="Dossier complet du robot secondaire autonome PAMI Ninja (7Robot ENSEEIHT, 8e / 108 équipes à la Coupe de France de Robotique 2026) : CAO SolidWorks, ascenseur MGN12 à crémaillère, préhension pneumatique double ventouses et actions embarquées RP2040.">
+  <link rel="canonical" href="https://valentinlillie.github.io/port-folio/fr/pami-ninja.html">
+  <link rel="alternate" hreflang="en" href="https://valentinlillie.github.io/port-folio/pami-ninja.html">
+  <link rel="alternate" hreflang="fr" href="https://valentinlillie.github.io/port-folio/fr/pami-ninja.html">
+  <link rel="alternate" hreflang="x-default" href="https://valentinlillie.github.io/port-folio/pami-ninja.html">
+  <meta property="og:site_name" content="Valentin Lillié">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="PAMI Ninja (Coupe de France de Robotique 2026) — Valentin Lillié">
+  <meta property="og:description" content="Conception mécanique complète sous SolidWorks, fabrication hybride PLA / plexiglas et logique d'actions embarquée RP2040 pour le PAMI Ninja de 7Robot (8e / 108 équipes).">
+  <meta property="og:url" content="https://valentinlillie.github.io/port-folio/fr/pami-ninja.html">
+  <meta property="og:image" content="https://valentinlillie.github.io/port-folio/assets/media/ninja/ninja-final-front.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-96.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/images/favicon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=20">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a class="nav-brand" href="index.html">Valentin <span>LILLIÉ</span></a>
+      <div class="nav-links" id="primary-nav">
+        <a class="nav-link active" href="engineering.html" aria-current="page">Projets &amp; Ingénierie</a>
+        <a class="nav-link" href="mobility.html">Mobilité</a>
+        <a class="nav-link" href="sustainability.html">Engagement</a>
+        <a class="nav-link" href="career.html">Parcours &amp; CV</a>
+        <a class="nav-link" href="ppp.html">PPP</a>
+        <a class="nav-link" href="sport.html">Sport</a>
+      </div>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Sélecteur de langue">
+          <a class="lang-btn" href="../pami-ninja.html" hreflang="en" aria-label="English version"><img class="lang-flag" src="../assets/images/flag-gb.svg" alt="" width="16" height="11"> EN</a>
+          <span class="lang-btn active" aria-current="true"><img class="lang-flag" src="../assets/images/flag-fr.svg" alt="" width="16" height="11"> FR</span>
+        </div>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Ouvrir le menu de navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-container">
+    <div class="page-intro">
+      <p style="margin: 0 0 10px;"><a class="inline-link" href="engineering.html#pami-ninja">← Retour aux Projets &amp; Ingénierie</a></p>
+      <span class="section-label">Club étudiant 7Robot · ENSEEIHT · Coupe de France de Robotique 2026</span>
+      <h1 class="page-title">PAMI Ninja — Robot secondaire autonome</h1>
+      <p class="page-subtitle">Conception mécanique complète sous SolidWorks (ascenseur MGN12 à crémaillère &amp; préhenseur pneumatique double ventouses), fabrication hybride PLA / plexiglas découpé laser et ajouts d’actions de match sur le socle RP2040 de 7Robot.</p>
+      <div class="hero-actions" style="margin-top: 18px;">
+        <a class="btn btn-primary" href="https://7robot.framer.website/" target="_blank" rel="noopener noreferrer">Site web du club 7Robot →</a>
+      </div>
+    </div>
+
+    <!-- Chiffres clés -->
+    <section class="metrics-strip" style="margin-top: 0; margin-bottom: 22px;" aria-label="Chiffres clés du projet">
+      <div class="metric-card">
+        <span class="metric-value">8e / 108</span>
+        <span class="metric-label">Coupe de France 2026</span>
+        <span class="metric-sub">Huitièmes de finale · La Roche-sur-Yon (7Robot)</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">MGN12 + Crém.</span>
+        <span class="metric-label">Ascenseur central guidé</span>
+        <span class="metric-sub">Rail 150 mm · Servo bus Feetech STS2032</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">2× Ventouses</span>
+        <span class="metric-label">Préhension pneumatique</span>
+        <span class="metric-sub">Mini-pompes 27 mm + électrovannes</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-value">RP2040 (C)</span>
+        <span class="metric-label">Actions embarquées</span>
+        <span class="metric-sub">Machines à états non bloquantes prise/dépose</span>
+      </div>
+    </section>
+
+    <!-- Sommaire de la page -->
+    <nav class="tipe-toc" aria-label="Sommaire de la page">
+      <span class="tipe-toc-label">Sommaire</span>
+      <div class="tipe-toc-links">
+        <a class="tipe-toc-link" href="#overview"><span class="tipe-toc-num">00</span> Vue d’ensemble</a>
+        <a class="tipe-toc-link" href="#mechanics"><span class="tipe-toc-num">01</span> CAO SolidWorks &amp; Méca</a>
+        <a class="tipe-toc-link" href="#fabrication"><span class="tipe-toc-num">02</span> Prototypage &amp; Montage</a>
+        <a class="tipe-toc-link" href="#electronics-fw"><span class="tipe-toc-num">03</span> Électronique &amp; Code RP2040</a>
+        <a class="tipe-toc-link" href="#videos"><span class="tipe-toc-num">04</span> Essais &amp; Vidéos</a>
+      </div>
+    </nav>
+
+    <!-- 00 : Vue d'ensemble & Périmètre -->
+    <section id="overview" class="card project-anchor" aria-labelledby="overview-heading">
+      <span class="section-label">Vue d’ensemble · Contexte compétition &amp; Périmètre personnel</span>
+      <h2 id="overview-heading" class="card-title">Robot secondaire compact conçu pour la Coupe de France 2026</h2>
+      <p class="body-text">
+        Pour l’édition 2026 de la <strong>Coupe de France de Robotique (Eurobot)</strong>, le club 7Robot engage un robot principal accompagné de petits robots secondaires autonomes (<strong>PAMI</strong>) qui s’activent en fin de match. Au sein de l’équipe, j’ai pris en charge la <strong>conception mécanique complète et la fabrication</strong> du <strong>PAMI Ninja</strong>, ainsi que <strong>l’adaptation du code RP2040 existant du club</strong> pour piloter son ascenseur, ses capteurs de contact et ses séquences de prise/dépose pneumatiques.
+      </p>
+      <div class="result-highlight">
+        <strong>Répartition claire :</strong> La carte PCB circulaire RP2040 et le socle logiciel bas niveau (base roulante, odométrie, bus servos) sont des plateformes mutualisées du club 7Robot issues des éditions précédentes ; ma contribution personnelle porte sur l’ensemble de la mécanique SolidWorks (base, ascenseur MGN12, crémaillère, bras double ventouses, coque), la fabrication/intégration et la logique d’actions de match 2026.
+      </div>
+      <div class="ninja-hero-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-final-front.jpg" alt="Vue avant finale du PAMI Ninja assemblé avec son bras à double ventouses et sa coque de compétition" width="845" height="649" fetchpriority="high" decoding="async" style="background:#f8fafc; object-fit:contain;">
+          <figcaption>PAMI Ninja final — vue 3/4 avant avec bras double ventouses et coque de protection</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-final-rear.jpg" alt="Vue arrière finale du PAMI Ninja montrant l'ascenseur central, le logement actionneurs et les roues" width="863" height="649" fetchpriority="high" decoding="async" style="background:#f8fafc; object-fit:contain;">
+          <figcaption>PAMI Ninja final — vue arrière montrant l’implantation compacte et la tour d’ascenseur</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 : Conception mécanique & SolidWorks -->
+    <section id="mechanics" class="card project-anchor" aria-labelledby="mech-heading">
+      <span class="section-label">Étape 1 · Conception mécanique (SolidWorks)</span>
+      <h2 id="mech-heading" class="card-title">Ascenseur linéaire MGN12, Entraînement crémaillère &amp; Bras double ventouses</h2>
+      <p class="body-text">
+        Le principal défi mécanique d’un PAMI est de loger un ascenseur vertical rigide, deux pompes à vide, des électrovannes, deux moteurs pas à pas NEMA 17 et une carte électronique circulaire dans un encombrement réglementaire très réduit. J’ai modélisé l’ensemble sous <strong>SolidWorks</strong> en sous-ensembles itératifs (<code>assemble pami.SLDASM</code>, <code>ascenseur.SLDASM</code>, <code>Bras2.SLDASM</code>, <code>Assemble_bras_3.SLDASM</code>) :
+      </p>
+      <ul class="clean-list">
+        <li><strong>Ascenseur central guidé :</strong> Construit autour d’un <strong>rail linéaire MGN12 (150 mm)</strong> et d’un chariot <strong>MGN12C</strong> pour supprimer tout jeu latéral lors du levage, entraîné par un système <strong>pignon / crémaillère</strong> couplé à un servo bus série <strong>Feetech STS2032</strong>.</li>
+        <li><strong>Préhenseur pneumatique double ventouses :</strong> Bras avant sur mesure (<code>bras_plastoc_2vent</code>) portant deux ventouses alimentées par des <strong>mini-pompes 27 mm</strong> et des <strong>mini-électrovannes</strong> assurant une purge d’air rapide à la dépose.</li>
+        <li><strong>Détection de contact :</strong> Deux interrupteurs fins de course intégrés sur le préhenseur détectent le contact des caisses (0, 1 ou 2 caisses saisies) afin d’arrêter la descente proprement malgré les tolérances de hauteur.</li>
+        <li><strong>Fabrication hybride PLA + plexiglas laser :</strong> Les flancs structurels (<code>Plexis_asc_gauche2.DXF</code>, <code>Plexis_asc_droit2.DXF</code>, <code>plexis_bras.DXF</code>) ont été découpés au laser en plexiglas pour la rigidité, tandis que les supports moteurs, roues, capots de pompes et support de balise ArUco (<code>haruco.SLDPRT</code>) ont été imprimés en 3D PLA.</li>
+      </ul>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="../assets/media/ninja/ninja-svg-mech-fr.svg" alt="Schéma d'architecture mécanique du PAMI Ninja : base différentielle NEMA 17, ascenseur MGN12 150 mm, préhenseur pneumatique double ventouses et fabrication hybride" loading="lazy" decoding="async" width="1120" height="310" style="background:#ffffff;">
+        <figcaption>Architecture mécanique du PAMI Ninja — base différentielle, ascenseur MGN12 à crémaillère &amp; préhenseur pneumatique</figcaption>
+      </figure>
+
+      <div class="ninja-hero-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-cad.jpg" alt="Assemblage CAO SolidWorks 3D du PAMI Ninja montrant la tour à crémaillère et la base motrice NEMA 17" loading="lazy" decoding="async" width="1243" height="942" style="background:#f8fafc; object-fit:contain;">
+          <figcaption>Assemblage complet SolidWorks — tour à crémaillère &amp; base compacte NEMA 17</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-cad-detail.png" alt="Vue rapprochée CAO SolidWorks du rail linéaire MGN12, du chariot et des jeux de montage" loading="lazy" decoding="async" width="1316" height="1187" style="background:#f8fafc; object-fit:contain;">
+          <figcaption>Vue de détail SolidWorks — intégration du chariot MGN12 et jeux mécaniques</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 : Prototypage & Fabrication -->
+    <section id="fabrication" class="card project-anchor" aria-labelledby="fab-heading">
+      <span class="section-label">Étape 2 · Prototypage &amp; Intégration matérielle</span>
+      <h2 id="fab-heading" class="card-title">De la tour en plexiglas au robot prêt pour la compétition</h2>
+      <p class="body-text">
+        La fabrication a avancé par étapes entre le Fablab de l’ENSEEIHT et le local 7Robot : validation d’abord de la tour en plexiglas découpée laser et du coulissement MGN12, puis montage d’un prototype fonctionnel multicolore pour régler la prise pneumatique et les courses, avant l’impression de la coque définitive.
+      </p>
+
+      <div class="tipe-progress-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-elevator-plexi.jpg" alt="Tour d'ascenseur en plexiglas transparent découpé au laser avec pièces de maintien imprimées en 3D jaune" loading="lazy" decoding="async" width="539" height="1200">
+          <figcaption>1. Tour plexiglas découpée laser &amp; supports 3D</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-proto-early.jpg" alt="Premier prototype mécanique nu du PAMI Ninja avec ascenseur central, pompe et base circulaire" loading="lazy" decoding="async" width="768" height="1200">
+          <figcaption>2. Premier banc mécanique (base + ascenseur + pompe)</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-prototype.jpg" alt="Prototype fonctionnel complet multicolore du PAMI Ninja avec deux pompes à vide et bras double ventouses" loading="lazy" decoding="async" width="845" height="676">
+          <figcaption>3. Prototype fonctionnel — 2 pompes &amp; bras double ventouses</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 : Électronique & Contributions logicielles RP2040 -->
+    <section id="electronics-fw" class="card project-anchor" aria-labelledby="fw-heading">
+      <span class="section-label">Étape 3 · Intégration électronique &amp; Adaptations firmware RP2040</span>
+      <h2 id="fw-heading" class="card-title">Carte circulaire RP2040 7Robot &amp; Machines à états d’actions</h2>
+      <p class="body-text">
+        Le PAMI Ninja embarque la <strong>carte mère circulaire RP2040 conçue au sein de 7Robot</strong> (adaptée au format cylindrique compact du robot, regroupant microcontrôleur, drivers moteurs, bus série Feetech, expandeur d’E/S et connecteurs d’alimentation). Côté logiciel, je me suis appuyé sur la base C / CMake déjà développée par le club les années précédentes sans réécrire la couche bas niveau :
+      </p>
+      <ul class="clean-list">
+        <li><strong>Socle 7Robot réutilisé :</strong> Initialisation SDK C RP2040, pilotage de la base roulante et odométrie, communication bus servos Feetech et lecture de l’expandeur d’E/S.</li>
+        <li><strong>Mes ajouts pour 2026 :</strong> Écriture d’un module dédié de machines à états non bloquantes pour coordonner l’ascenseur central, les bras, les deux capteurs de contact et les électrovannes en parallèle des déplacements.</li>
+        <li><strong>Prise &amp; dépose pilotées par capteurs :</strong> À la prise, l’ascenseur descend jusqu’au déclenchement d’un des deux fins de course (comptage en direct de 0, 1 ou 2 caisses) ou d’un timeout de sécurité, relève la hauteur exacte du servo Feetech, remonte à 90 mm pour le transport, puis coupe les électrovannes avec une courte temporisation de purge lors de la dépose.</li>
+      </ul>
+
+      <figure class="media-figure tipe-gui-figure">
+        <img src="../assets/media/ninja/ninja-svg-fw-fr.svg" alt="Architecture logicielle RP2040 distinguant le socle existant 7Robot des machines à états non bloquantes ajoutées pour la prise et la dépose 2026" loading="lazy" decoding="async" width="1120" height="350" style="background:#ffffff;">
+        <figcaption>Répartition logicielle — socle RP2040 existant de 7Robot (gauche) + machines à états d’actions 2026 (droite)</figcaption>
+      </figure>
+
+      <div class="tipe-progress-grid" style="margin-bottom: 0;">
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-pcb.jpg" alt="Carte PCB circulaire RP2040 de 7Robot assemblée pour le PAMI Ninja" loading="lazy" decoding="async" width="881" height="754">
+          <figcaption>Carte PCB circulaire RP2040 de 7Robot assemblée</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-pcb-3d.png" alt="Rendu 3D KiCad de la carte circulaire du PAMI Ninja" loading="lazy" decoding="async" width="787" height="662">
+          <figcaption>Vue 3D KiCad de la carte circulaire PAMI</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <img src="../assets/media/ninja/ninja-pcb-annotated.png" alt="Plan annoté des connecteurs de la carte circulaire du PAMI Ninja" loading="lazy" decoding="async" width="1280" height="720">
+          <figcaption>Repérage des connecteurs et périphériques</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 : Essais & Vidéos -->
+    <section id="videos" class="card project-anchor" aria-labelledby="videos-heading">
+      <span class="section-label">Étape 4 · Essais sur banc &amp; Validation match</span>
+      <h2 id="videos-heading" class="card-title">Essais réels — Ascenseur, Préhension pneumatique &amp; Prise autonome</h2>
+      <p class="body-text">
+        Voici quatre vidéos d’essais réalisées au local validant l’ascenseur central à crémaillère, la tenue des ventouses et la séquence autonome de prise avant la Coupe de France de Robotique 2026 à La Roche-sur-Yon (où 7Robot a terminé <strong>8e sur 108 équipes</strong>, en huitièmes de finale).
+      </p>
+
+      <div class="ninja-videos-grid">
+        <figure class="media-figure">
+          <video class="ninja-video ninja-video--pickup" controls playsinline preload="metadata" aria-label="Test de séquence de prise autonome du PAMI Ninja">
+            <source src="../assets/video/ninja/ninja-autonomous-pickup.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+          <figcaption>Approche autonome &amp; prise pneumatique des caisses</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <video class="ninja-video" controls playsinline preload="metadata" aria-label="Test sur banc de l'ascenseur central du PAMI Ninja">
+            <source src="../assets/video/ninja/ninja-elevator-test.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+          <figcaption>Test de l’ascenseur central MGN12 &amp; crémaillère</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <video class="ninja-video" controls playsinline preload="metadata" aria-label="Test d'intégration du mécanisme du PAMI Ninja 3">
+            <source src="../assets/video/ninja/ninja-test-3.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+          <figcaption>Validation du préhenseur et du levage sur table</figcaption>
+        </figure>
+        <figure class="media-figure">
+          <video class="ninja-video" controls playsinline preload="metadata" aria-label="Test d'intégration du mécanisme du PAMI Ninja 4">
+            <source src="../assets/video/ninja/ninja-test-4.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture vidéo HTML5.
+          </video>
+          <figcaption>Enchaînement complet des actionneurs avant compétition</figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-actions" style="margin-top: 22px;">
+        <a class="btn btn-primary" href="engineering.html#pami-ninja">← Retour aux Projets &amp; Ingénierie</a>
+        <a class="btn btn-outline" href="tipe.html">Voir le solveur de Rubik’s Cube (TIPE) →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Valentin LILLIÉ — ENSEEIHT (3EA), Toulouse · <a class="inline-link" href="mailto:valentin.lillie@etu.toulouse-inp.fr">valentin.lillie@etu.toulouse-inp.fr</a></span>
+      <div class="footer-links">
+        <a href="../assets/cv/CV_Valentin_Lillie_FR.pdf?v=4" target="_blank" rel="noopener noreferrer">CV Français</a>
+        <a href="../assets/cv/CV_Valentin_Lillie_EN.pdf?v=4" target="_blank" rel="noopener noreferrer">CV English</a>
+        <a href="https://github.com/valentinlillie" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/valentin-lillie/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.strava.com/athletes/142114989" target="_blank" rel="noopener noreferrer">Strava</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=8" defer></script>
+</body>
+</html>
