@@ -51,7 +51,7 @@
     <text x="323" y="255" text-anchor="middle" fill="#166534">Coup #1 : R (50 ms pas + 20 ms stab)</text>
 
     <rect x="444" y="232" width="212" height="38" rx="6" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
-    <text x="550" y="255" text-anchor="middle" fill="#166534">Coup #2 : U' (70 ms · 0 ms attente !)</text>
+    <text x="550" y="255" text-anchor="middle" fill="#166534">Coup #2 : U' (70 ms · prêt en buffer)</text>
 
     <rect x="660" y="232" width="184" height="38" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
     <text x="752" y="255" text-anchor="middle" fill="#166534">Coup #3 : F (70 ms)</text>

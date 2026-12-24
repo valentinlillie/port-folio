@@ -55,12 +55,9 @@
       <p style="margin: 0 0 10px;"><a class="inline-link" href="engineering.html#rubiks-solver">← Back to Engineering &amp; Projects</a></p>
       <span class="section-label">TIPE · CPGE MP · Lycée Claude Gellée, Épinal · 2024 – 2025</span>
       <h1 class="page-title">Mechanical Rubik’s Cube Solver</h1>
-      <p class="page-subtitle">End-to-end visual build log — 1,919-line OCaml Fridrich solver, 1,265-line Python/OpenCV/Tkinter hub, Fusion 360 iterations (v0 → v4), KiCad-style 6-stepper schematic, and 75 zoomable visuals.</p>
+      <p class="page-subtitle">Complete technical build log — OCaml Fridrich solver (1,919 lines), Python/OpenCV/Tkinter interface (1,265 lines), Fusion 360 iterations (v0 → v4), KiCad-style 6-stepper schematic, and workshop assembly photos.</p>
       <div class="hero-actions" style="margin-top: 18px;">
         <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">View Source Code on GitHub →</a>
-        <a class="btn btn-outline" href="#ocaml-algo">OCaml Algorithm ↓</a>
-        <a class="btn btn-outline" href="#python-vision">Python &amp; Vision ↓</a>
-        <a class="btn btn-outline" href="#live-demo">Live Demo Video ↓</a>
       </div>
     </div>
 
@@ -104,9 +101,9 @@
     <!-- Overview & Official TIPE Problem Statement -->
     <section id="overview" class="card project-anchor" aria-labelledby="overview-heading">
       <span class="section-label">System Overview · Official TIPE Problem Statement</span>
-      <h2 id="overview-heading" class="card-title">Inter-Language Data Conversion &amp; Full Mechatronic Chain</h2>
+      <h2 id="overview-heading" class="card-title">Inter-Language Data Conversion &amp; Hardware Architecture</h2>
       <div class="result-highlight">
-        <strong>TIPE Research Question:</strong> <em>“Data transmission and conversion challenges between heterogeneous programming languages to design an autonomous Rubik’s Cube solver.”</em>
+        <strong>TIPE Research Question:</strong> <em>“Data transmission and conversion challenges between heterogeneous programming languages to design a mechanical Rubik’s Cube solver.”</em>
       </div>
       <p class="body-text">
         The system bridges three completely different paradigms: <strong>Python</strong> (OpenCV webcam acquisition + Tkinter GUI storing a <code>dict[(face, i, j)]</code>), <strong>OCaml</strong> (compiled bytecode executed via <strong>WSL</strong> using algebraic types in a centered <code>{-1, 0, +1}</code> frame), and <strong>Arduino C</strong> (real-time hardware pulse generation over 9,600-baud pipelined USB serial to 6 fixed NEMA 17 steppers).
@@ -122,7 +119,7 @@
       <span class="section-label">Step 1 · Algorithmic Core (OCaml · 1,919 lines)</span>
       <h2 id="algo-heading" class="card-title">Algebraic Modeling, Fridrich (CFOP) Engine &amp; 3-Pass Move Compiler</h2>
       <p class="body-text">
-        Written from scratch in <strong>OCaml</strong> (<code>resol_mp_2025_final.ml</code>, 1,919 lines), the solver combines a centered algebraic representation of the cube, a complete <strong>Fridrich (CFOP)</strong> engine with combinatorial search across all 6 starting faces, and a <strong>3-pass move compiler</strong> that converts human speedcubing notation into the shortest sequence of 12 elementary face rotations for 6 fixed stepper motors.
+        Written from scratch in <strong>OCaml</strong> (<code>resol_mp_2025_final.ml</code>, 1,919 lines), the solver combines a centered algebraic representation of the cube, a <strong>Fridrich (CFOP)</strong> engine testing all 6 starting faces, and a <strong>3-pass move compiler</strong> that converts human speedcubing notation into a compacted sequence of 12 elementary face rotations for 6 fixed stepper motors.
       </p>
 
       <figure class="media-figure tipe-gui-figure">
@@ -163,7 +160,7 @@
         <summary>2. Corner &amp; Edge Localization + Closed-Form Formulas (<code>coord_of_corner</code> &amp; <code>coord_of_edge</code>)</summary>
         <div class="algo-details-body">
           <p class="body-text">
-            To locate any physical corner (<code>recup_corner_demande</code>) or edge (<code>recup_edge_demande</code>) anywhere on the cube without hardcoding dozens of lookup tables, I derived both coordinate mappings on graph paper and collapsed them into closed-form algebraic formulas by sorting face names by axis priority (<code>Bas|Haut → 0</code>, <code>Devant|Derriere → 1</code>, <code>Gauche|Droite → 2</code>):
+            To locate any physical corner (<code>recup_corner_demande</code>) or edge (<code>recup_edge_demande</code>) generically across the cube, I worked out the 8 corners and 12 edges on graph paper and collapsed them into closed-form algebraic formulas by sorting face names by axis priority (<code>Bas|Haut → 0</code>, <code>Devant|Derriere → 1</code>, <code>Gauche|Droite → 2</code>):
           </p>
           <div class="algo-formula-box">
             <strong>Corners (<code>coord_of_corner</code>):</strong> encode each sorted face as ±1 via <code>coeff_of_face</code> (Bas|Derriere|Droite → +1, else −1) ⇒ (ne1, ne2, ne3)<br>
@@ -281,17 +278,13 @@
         </div>
       </details>
 
-      <!-- Accordion 5: Inter-Language Bridge & Complexity -->
+      <!-- Accordion 5: OCaml Complexity Bounds -->
       <details class="algo-details">
-        <summary>5. Python ↔ OCaml (WSL) ↔ Arduino Data Bridge &amp; Formal Complexity Bounds</summary>
+        <summary>5. OCaml Time Complexity Bounds</summary>
         <div class="algo-details-body">
           <p class="body-text">
-            Python invokes the compiled OCaml bytecode via <strong>WSL</strong> (<code>subprocess.run(["wsl", "ocamlrun", "resolution_exe"])</code>), exchanging data through <strong>5 pivot text files</strong> (<code>cube_from_py.txt</code> — 54 lines, <code>cube_from_ocaml.txt</code>, <code>mvts_from_py.txt</code>, <code>mvts_from_ocaml.txt</code>, and <code>fonction.txt</code> selector for <code>resolution</code> vs <code>suite_mvt</code>). Pure OCaml computation takes a few milliseconds (worst case <code>n<sub>m</sub> ≤ 185 ⇒ 185² = 34,225</code> ops), while WSL startup + file I/O + GUI refresh account for the ~2 s software overhead before the ~5 s physical solve.
+            Pure OCaml computation takes only a few milliseconds (worst case <code>n<sub>m</sub> ≤ 185 ⇒ 185² = 34,225</code> operations); the ~2 s software phase comes mainly from Windows-to-WSL startup and file I/O (detailed in <a class="inline-link" href="#python-vision">Step 2</a>).
           </p>
-          <figure class="media-figure tipe-gui-figure">
-            <img src="assets/media/tipe/tipe-schema-transfert.png" alt="Inter-language data transfer diagram between Python GUI, 5 pivot text files, OCaml WSL solver, and Arduino serial link" loading="lazy" decoding="async" width="794" height="535" style="background:#ffffff; max-height:380px; object-fit:contain;">
-            <figcaption>Inter-language bridge — Python GUI ↔ 5 pivot <code>.txt</code> files + WSL <code>ocamlrun</code> ↔ Arduino serial link</figcaption>
-          </figure>
           <div class="algo-table-wrap">
             <table class="algo-table" style="margin-bottom: 6px;">
               <thead>
@@ -336,10 +329,10 @@
 
     <!-- Step 2: Python Global Orchestration, OpenCV Vision & Serial Control -->
     <section id="python-vision" class="card project-anchor" aria-labelledby="vision-heading">
-      <span class="section-label">Step 2 · Global Orchestration, Vision &amp; Control (Python / OpenCV / Tkinter)</span>
-      <h2 id="vision-heading" class="card-title">Python Control Hub (1,265 Lines), Annular HSV Vision &amp; Serial Pipeline</h2>
+      <span class="section-label">Step 2 · Python Interface, Vision &amp; Serial Control (OpenCV / Tkinter)</span>
+      <h2 id="vision-heading" class="card-title">Python Control App (1,265 Lines), Annular HSV Vision &amp; Serial Pipeline</h2>
       <p class="body-text">
-        The entire physical robot is orchestrated by a single master Python script (<code>Interface_recodée.py</code>, <strong>1,265 lines</strong> — <code>tkinter</code>, <code>cv2</code>, <code>numpy</code>, <code>subprocess</code>, <code>pyserial</code>). It manages the live 54-sticker cube state, drives the interactive 2D net GUI, runs real-time OpenCV annular HSV color capture, bridges Windows to the OCaml solver under WSL via 5 pivot text files, and streams moves to the Arduino Uno through a 1-move-ahead pipelined serial loop.
+        The workflow is driven by a single Python script (<code>Interface_recodée.py</code>, <strong>1,265 lines</strong> — <code>tkinter</code>, <code>cv2</code>, <code>numpy</code>, <code>subprocess</code>, <code>pyserial</code>). It maintains the 54-sticker cube state, renders the interactive 2D net, runs OpenCV annular HSV color capture, calls the OCaml solver under WSL via 5 pivot text files, and streams moves to the Arduino Uno over USB serial.
       </p>
 
       <figure class="media-figure tipe-gui-figure">
@@ -411,7 +404,7 @@
             </figure>
             <figure class="media-figure">
               <img src="assets/media/tipe/tipe-py-schema-oc-py.png" alt="Bidirectional architecture diagram of the 5 pivot text files exchanged between Python and OCaml" loading="lazy" decoding="async" width="553" height="535">
-              <figcaption>Bidirectional 5-file IPC contract (Python ↔ OCaml)</figcaption>
+              <figcaption>5 pivot <code>.txt</code> files exchanged between Python &amp; OCaml</figcaption>
             </figure>
             <figure class="media-figure">
               <img src="assets/media/tipe/tipe-py-fonction-dispatch.png" alt="Dispatch diagram of fonction.txt switching OCaml between resolution and suite_mvts modes" loading="lazy" decoding="async" width="664" height="392">
@@ -484,24 +477,14 @@
             Opening <code>serial.Serial('COM3', 9600)</code> triggers an Arduino Uno DTR reset (handled by <code>time.sleep(2)</code> in <code>activate_arduino</code>). Naive send-and-wait serial loops waste milliseconds of USB round-trip latency between every quarter-turn, whereas flooding the port overflows Arduino’s 64-byte hardware RX buffer. <code>send_arduino()</code> solves both with a <strong>1-move-ahead pipeline</strong>:
           </p>
           <ul class="clean-list">
-            <li><strong>Zero-idle pre-load:</strong> Move #1 (<code>"R "</code>) is transmitted immediately without waiting; Move #2 (<code>"U' "</code>) is sent right behind it into Arduino’s 64-byte UART RX buffer while motor #1 is physically executing its <code>50 ms</code> turn + <code>20 ms</code> settle.</li>
-            <li><strong>Deterministic ACK pacing:</strong> After each subsequent move, Python blocks on <code>ser.readline()</code> until Arduino replies <code>"0"</code> (move complete), ensuring Move <em>k+1</em> starts instantaneously with zero dead time.</li>
+            <li><strong>Buffer pre-loading:</strong> Move #1 (<code>"R "</code>) is transmitted immediately without waiting; Move #2 (<code>"U' "</code>) is sent right behind it into Arduino’s 64-byte UART RX buffer while motor #1 is executing its <code>50 ms</code> turn + <code>20 ms</code> settle.</li>
+            <li><strong>ACK pacing:</strong> After each subsequent move, Python blocks on <code>ser.readline()</code> until Arduino replies <code>"0"</code> (move complete), masking USB round-trip latency without overflowing the serial buffer.</li>
             <li><strong>Thermal safety shutdown:</strong> The final <code>"end "</code> token tells Arduino to pull <code>enablePin</code> (<code>D13</code>) <code>HIGH</code> (cutting current to all 6 A4988 drivers) and reply <code>"1"</code>.</li>
           </ul>
-          <figure class="media-figure tipe-gui-figure">
+          <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
             <img src="assets/media/tipe/tipe-svg-serial-en.svg" alt="Swimlane timing diagram of the 1-move-ahead pipelined serial protocol between Python, Arduino 64-byte UART RX buffer, and NEMA 17 motors" loading="lazy" decoding="async" width="1120" height="360" style="background:#ffffff;">
-            <figcaption>1-move-ahead UART pipeline timing diagram — zero inter-move USB dead time + safe <code>"end "</code> shutdown</figcaption>
+            <figcaption>1-move-ahead UART pipeline timing diagram — masks serial round-trip latency + safe <code>"end "</code> shutdown</figcaption>
           </figure>
-          <div class="ninja-hero-grid" style="margin-bottom: 0;">
-            <figure class="media-figure">
-              <img src="assets/media/tipe/tipe-py-ar-sch.png" alt="Original TIPE slide diagram illustrating Python-to-Arduino serial move streaming and acknowledgment" loading="lazy" decoding="async" width="774" height="224" style="background:#ffffff; object-fit:contain;">
-              <figcaption>Original TIPE serial handshake overview (Python ↔ Arduino)</figcaption>
-            </figure>
-            <figure class="media-figure">
-              <img src="assets/media/tipe/tipe-py-ar-code.png" alt="Code excerpt of the Python serial transmission loop sending space-delimited cube moves to Arduino" loading="lazy" decoding="async" width="313" height="243" style="background:#ffffff; object-fit:contain;">
-              <figcaption>Serial transmission excerpt from <code>Interface_recodée.py</code></figcaption>
-            </figure>
-          </div>
         </div>
       </details>
 
@@ -556,7 +539,7 @@
       <span class="section-label">Step 3 · Mechanical Engineering &amp; Prototyping (Fusion 360)</span>
       <h2 id="cad-heading" class="card-title">5 CAD Iterations (v0 → v4) &amp; Chronological Hardware Build</h2>
       <p class="body-text">
-        Driving all 6 faces directly without slow mechanical grippers required modifying the cube’s 6 center caps to couple onto NEMA 17 stepper shafts. Getting tolerances, torque transmission, and axial alignment right took <strong>five successive versions (v0 → v4)</strong> in Fusion 360 (4 key milestones shown below), progressively reinforcing the coupler walls and eliminating play at 14 moves/second.
+        Driving all 6 faces directly without slow mechanical grippers required modifying the cube’s 6 center caps to couple onto NEMA 17 stepper shafts. Getting tolerances, torque transmission, and axial alignment right took <strong>five successive versions (v0 → v4)</strong> in Fusion 360 (4 key milestones shown below), progressively reinforcing the coupler walls to hold 70 ms quarter-turns without jamming.
       </p>
 
       <h3 class="ppg-subsection-title" style="margin-top: 18px;">Center-Piece Coupler Iterations (v0, v1, v3, v4)</h3>
@@ -626,10 +609,6 @@
           <figcaption>Creality Ender 3 FDM printer setup</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/tipe/tipe-gal-filament.jpg" alt="Grey PLA filament spool mounted on the 3D printer" loading="lazy" decoding="async" width="772" height="1200">
-          <figcaption>Grey PLA spool used for the final chassis</figcaption>
-        </figure>
-        <figure class="media-figure">
           <img src="assets/media/tipe/tipe-gal-coupler-black.jpg" alt="Close-up of a black 3D-printed shaft coupler for a NEMA 17 stepper motor" loading="lazy" decoding="async" width="540" height="1200">
           <figcaption>Black PLA shaft coupler close-up (D-shaft)</figcaption>
         </figure>
@@ -660,17 +639,12 @@
         Driving 6 steppers on an <strong>Arduino Uno</strong> (pins 0–1 reserved for USB UART) leaves only 12 digital pins (2–13) for 6× <code>STEP</code>, 6× <code>DIR</code>, and <code>ENABLE</code>. Because rotations execute sequentially, <code>moteurs_final.ino</code> cleanly <strong>shares pin 3 between <code>D_dirPin</code> and <code>F_dirPin</code></strong>, and shares <strong><code>enablePin = 13</code></strong> across all 6 A4988 drivers (pulled <code>HIGH</code> on <code>"end"</code> to cut coil current and prevent motor/driver overheating).
       </p>
       <ul class="clean-list">
-        <li><strong>Exact pulse timing:</strong> Full-step NEMA 17 (200 steps/rev ⇒ <strong>50 steps per 90°</strong>) at <code>delaystep = 500 µs</code> per half-period (<strong>50 ms</strong> rotation) + <code>delayrotation = 20 ms</code> settle ⇒ <strong>70 ms per quarter-turn</strong> (~14 moves/s).</li>
-        <li><strong>1-move-ahead pipelined serial (9,600 bauds):</strong> Python sends space-delimited tokens (<code>"R "</code>, <code>"U' "</code>, …, <code>"end "</code>), pre-loading 2 moves then awaiting Arduino’s <code>Serial.println(0)</code> acknowledgment after each turn (<code>1</code> on <code>"end"</code>) to hide USB latency without overflowing the serial buffer.</li>
+        <li><strong>Exact pulse timing:</strong> Full-step NEMA 17 (200 steps/rev ⇒ <strong>50 steps per 90°</strong>) at <code>delaystep = 500 µs</code> per half-period (<strong>50 ms</strong> rotation) + <code>delayrotation = 20 ms</code> settle ⇒ <strong>70 ms per quarter-turn</strong>.</li>
+        <li><strong>USB serial link (9,600 bauds):</strong> Receives space-delimited moves (<code>"R "</code>, <code>"U' "</code>, …, <code>"end "</code>) via the 1-move-ahead pipeline detailed in <a class="inline-link" href="#python-vision">Step 2</a>.</li>
       </ul>
       <figure class="media-figure tipe-gui-figure tipe-kicad-figure">
         <img src="assets/media/tipe/tipe-kicad-schematic.svg" alt="KiCad-style full electrical schematic of the 6-stepper controller showing Arduino Uno pinout D2-D13, shared DF_DIR on D3, shared ~EN_ALL on D13, six A4988 drivers with 100 uF decoupling caps, 24V 10A PSU, and six NEMA 17 motors" loading="lazy" decoding="async" width="1240" height="900">
         <figcaption>Full KiCad-style electrical schematic — exact <code>moteurs_final.ino</code> pinout (<code>D2–D13</code>, shared <code>DF_DIR*</code> on <code>D3</code>, <code>~EN_ALL</code> on <code>D13</code>, 6× A4988 + 100 µF decoupling + 24 V / 10 A PSU) · click to zoom</figcaption>
-      </figure>
-
-      <figure class="media-figure tipe-gui-figure">
-        <img src="assets/media/tipe/tipe-wiring-diagram.png" alt="Simplified breadboard architecture showing 24V 10A power supply, A4988 pinout, and 6-motor Arduino Uno layout" loading="lazy" decoding="async" width="1600" height="581" style="background:#ffffff;">
-        <figcaption>Simplified breadboard wiring overview — 24 V / 10 A supply, A4988 pinout &amp; physical layout</figcaption>
       </figure>
 
       <div class="tipe-progress-grid">
@@ -727,16 +701,11 @@
 
     <!-- Step 5: Final Results & Live Demo -->
     <section id="live-demo" class="card project-anchor" aria-labelledby="demo-heading">
-      <span class="section-label">Step 5 · Experimental Validation &amp; Live Demonstration</span>
-      <h2 id="demo-heading" class="card-title">Complete Resolution in ~7 Seconds (~2 s Software + ~5 s Physical)</h2>
+      <span class="section-label">Step 5 · Results &amp; Live Demonstration</span>
+      <h2 id="demo-heading" class="card-title">Average Resolution in 6 to 7 Seconds (~2 s Software + ~5 s Physical)</h2>
       <p class="body-text">
-        Once assembled and calibrated, the complete chain reliably solves any valid scrambled Rubik’s Cube in <strong>~7 seconds total</strong> (~2 s for WSL/OCaml invocation &amp; GUI synchronization + ~5 s for the physical 6-motor execution).
+        Once the 6 faces are scanned and the cube is loaded into the 6-motor cage, the system solves a scrambled cube in <strong>6 to 7 seconds on average</strong> (~2 s for WSL/OCaml execution &amp; GUI sync + ~5 s for the physical 6-motor turns, depending on move count).
       </p>
-
-      <figure class="media-figure tipe-gui-figure">
-        <img src="assets/media/tipe/tipe-solving-sequence.jpg" alt="Three-step photo sequence showing the scrambled cube, high-speed rotation blur, and solved Rubik's Cube inside the robot" loading="lazy" decoding="async" width="1600" height="725">
-        <figcaption>Physical resolution sequence — Scrambled state → 70 ms/turn actuation → Solved cube (~5 s physical)</figcaption>
-      </figure>
 
       <h3 class="ppg-subsection-title">Assembled Solver &amp; Live Solving Shots</h3>
       <div class="tipe-photo-grid">
@@ -775,11 +744,11 @@
           Your browser does not support HTML5 video.
         </video>
         <div>
-          <h3 class="ppg-subsection-title" style="margin-top: 0;">Key Takeaways &amp; Source Code</h3>
+          <h3 class="ppg-subsection-title" style="margin-top: 0;">Honest Assessment &amp; Limitations</h3>
           <ul class="clean-list">
-            <li><strong>Complete autonomy:</strong> End-to-end chain from annular HSV perception to 6-axis physical actuation without manual intervention.</li>
-            <li><strong>Engineering iteration:</strong> Five CAD versions (v0 → v4), pin-sharing on Arduino Uno, and a 3-pass move compiler eliminated jams and redundant turns.</li>
-            <li><strong>Open source:</strong> Clean OCaml solver, Python OpenCV GUI, and Arduino firmware published on GitHub.</li>
+            <li><strong>What works well:</strong> Reliable 6–7 s solves once loaded, direct-drive 6-motor mechanics without grippers (v0 → v4), and multi-room HSV calibration robust to lighting changes.</li>
+            <li><strong>Manual steps remaining:</strong> The 6 faces are presented manually in front of the webcam (using keyboard shortcuts) and the cube is placed manually into the 6-motor cage before starting the solve.</li>
+            <li><strong>Technical improvements identified:</strong> Replacing the WSL + <code>.txt</code> file bridge with a native binary (or C/Rust port) would remove most of the ~2 s software overhead, and adding a cube parity check in Python would catch misread stickers before calling OCaml.</li>
           </ul>
           <div class="hero-actions" style="margin-top: 20px;">
             <a class="btn btn-primary" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Open GitHub Repository →</a>
