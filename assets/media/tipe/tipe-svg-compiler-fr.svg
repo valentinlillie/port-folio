@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" role="img" aria-label="Compilateur de mouvements en 3 passes (basics_mvt_of_lst)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#004aad"/>
+    </marker>
+  </defs>
+  <rect width="920" height="320" rx="14" fill="#f8fbff" stroke="#d7e4f2" stroke-width="1.5"/>
+  <text x="460" y="34" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Compilateur de mouvements en 3 passes (basics_mvt_of_lst)</text>
+
+  <!-- 4 Pipeline Boxes -->
+  <rect x="24" y="56" width="188" height="104" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="118" y="82" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#475569">ENTRÉE (Notation Fridrich)</text>
+  <text x="118" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">24 mouvements</text>
+  <text x="118" y="132" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#64748b">Tranches M/E/S + Rotations X/Y/Z</text>
+
+  <line x1="212" y1="108" x2="244" y2="108" stroke="#004aad" stroke-width="2.4" marker-end="url(#arr)"/>
+
+  <rect x="248" y="56" width="194" height="104" rx="12" fill="#eaf3fc" stroke="#004aad" stroke-width="2"/>
+  <text x="345" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#004aad">PASSE 1 · retire_tranche</text>
+  <text x="345" y="110" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">M → [X'; R; L']</text>
+  <text x="345" y="134" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#334155">Décompose M, E, S</text>
+
+  <line x1="442" y1="108" x2="474" y2="108" stroke="#004aad" stroke-width="2.4" marker-end="url(#arr)"/>
+
+  <rect x="478" y="56" width="194" height="104" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+  <text x="575" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">PASSE 2 · lst_without_xyz</text>
+  <text x="575" y="110" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Projette X/Y/Z → 6 faces</text>
+  <text x="575" y="134" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="12" fill="#334155">Repère fixe des moteurs</text>
+
+  <line x1="672" y1="108" x2="704" y2="108" stroke="#004aad" stroke-width="2.4" marker-end="url(#arr)"/>
+
+  <rect x="708" y="56" width="188" height="104" rx="12" fill="#ecfdf5" stroke="#0f766e" stroke-width="2"/>
+  <text x="802" y="80" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#0f766e">PASSE 3 · sub_RL_FB_DU + compact</text>
+  <text x="802" y="110" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">R+R'→∅ · 3×R→R'</text>
+  <text x="802" y="134" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="11.5" fill="#334155">Axes commutatifs {RL}{FB}{UD}</text>
+
+  <!-- Concrete Trace Box -->
+  <rect x="24" y="182" width="872" height="118" rx="12" fill="#0f172a"/>
+  <text x="44" y="206" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#38bdf8">Exemple concret :</text>
+  <text x="44" y="228" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" fill="#cbd5e1">Entrée : [M; F; U; U'; F; F; F]</text>
+  <text x="44" y="248" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" fill="#93c5fd">Passe 1 : [X'; R; L'; F; U; U'; F; F; F]</text>
+  <text x="44" y="268" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" fill="#7dd3fc">Passe 2 (après X') : [R; L'; U; B; B'; U; U; U]</text>
+  <text x="44" y="288" font-family="JetBrains Mono, Consolas, monospace" font-size="12.5" font-weight="700" fill="#34d399">Passe 3 (compaction) : [R; L'; U; U; U; U] → [R; L']  (7 mvts → 2 mvts !)</text>
+</svg>

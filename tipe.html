@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=15">
+  <link rel="stylesheet" href="css/styles.css?v=16">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -99,57 +99,212 @@
       </figure>
     </section>
 
-    <!-- Step 1: OCaml Algorithm -->
-    <section class="card" aria-labelledby="algo-heading">
+    <!-- Step 1: OCaml Algorithm (Complete Visual Deep-Dive) -->
+    <section id="ocaml-algo" class="card project-anchor" aria-labelledby="algo-heading">
       <span class="section-label">Step 1 · Algorithmic Core (OCaml · 1,919 lines)</span>
-      <h2 id="algo-heading" class="card-title">Algebraic Modeling, Fridrich (CFOP) Engine &amp; Move Compiler</h2>
+      <h2 id="algo-heading" class="card-title">Algebraic Modeling, Fridrich (CFOP) Engine &amp; 3-Pass Move Compiler</h2>
       <p class="body-text">
-        Written from scratch in <strong>OCaml</strong> (<code>resol_mp_2025_final.ml</code>, 1,919 lines), the solver does not just find <em>a</em> valid solution: it models the cube algebraically, explores multiple starting faces and piece-insertion permutations, and compiles human-style speedcubing notation into an optimal sequence of <strong>12 elementary face rotations</strong> executable by 6 fixed stepper motors.
+        Written from scratch in <strong>OCaml</strong> (<code>resol_mp_2025_final.ml</code>, 1,919 lines), the solver combines a centered algebraic representation of the cube, a complete <strong>Fridrich (CFOP)</strong> engine with combinatorial search across all 6 starting faces, and a <strong>3-pass move compiler</strong> that turns human speedcubing notation into the shortest sequence of 12 elementary face rotations for 6 fixed stepper motors.
       </p>
 
-      <div class="skills-grid" style="margin: 18px 0 22px;">
-        <div class="skill-group">
-          <h3>1. Pure Functional Cube Representation</h3>
-          <ul class="clean-list" style="margin: 8px 0 0;">
-            <li><strong>Algebraic types:</strong> <code>type couleur</code> (6 colors), <code>type emplacement</code> (6 faces), <code>type face = emplacement * couleur array</code> (9 stickers/face), and <code>type cube = string * face array</code>.</li>
-            <li><strong>24 elementary moves:</strong> 12 face turns (<code>R/R'…B/B'</code>), 6 whole-cube rotations (<code>X/Y/Z</code>), and 6 middle-slice turns (<code>M/E/S</code>).</li>
-            <li><strong>Immutable state transitions:</strong> <code>tourne_face</code>, <code>switch_ranges</code>, <code>tourne_complet</code>, and <code>suite_mvt</code> compute exact sticker permutations without mutating prior states — enabling safe backtracking and branch comparisons.</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>2. Complete Fridrich (CFOP) Engine</h3>
-          <ul class="clean-list" style="margin: 8px 0 0;">
-            <li><strong>Cross (<code>make_cross</code>):</strong> Builds the initial cross across all 6 faces while exploring edge-insertion permutations (<code>permut</code>, 4! = 24 orders).</li>
-            <li><strong>F2L (<code>make_F2L</code>):</strong> Inserts the 4 corner-edge pairs simultaneously (<code>set_corner_HautDevDr</code>, <code>set_edge_wcs</code>, <code>set_edge_wcns</code>) over optimal slot permutations.</li>
-            <li><strong>OLL (57 algorithms — <code>make_OLL</code>):</strong> Classifies the top-face geometry (<code>type forme = X | L | I | O</code>) and oriented sticker count via <code>give_figure_and_nbr_haut</code> to prune candidates before matching <code>oll_formula</code>.</li>
-            <li><strong>PLL (21 algorithms — <code>make_PLL</code>):</strong> Identifies and applies the exact permutation (<code>Ua, Ub, Zp, Hp, Aa…Gd</code>) followed by final layer alignment (<code>finish_cube</code>).</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>3. 3-Pass Robot Move Compiler (<code>basics_mvt_of_lst</code>)</h3>
-          <ul class="clean-list" style="margin: 8px 0 0;">
-            <li><strong>Pass 1 — Slice elimination (<code>retire_tranche</code>):</strong> Decomposes middle-slice moves into face turns + cube rotations (e.g., <code>M → [X'; R; L']</code>, <code>E → [Y'; U; D']</code>, <code>S → [Z; F'; B]</code>).</li>
-            <li><strong>Pass 2 — Frame projection (<code>lst_without_xyz</code>):</strong> Accumulates <code>X/Y/Z</code> rotations and remaps every subsequent move into the fixed 6-motor robot reference frame.</li>
-            <li><strong>Pass 3 — Commutative compaction (<code>sub_RL_FB_DU</code> &amp; <code>compact</code>):</strong> Groups consecutive moves on commuting opposite-face axes (<code>{R,L}</code>, <code>{F,B}</code>, <code>{U,D}</code>), cancels inverse pairs (<code>R + R' → ∅</code>), and replaces triples (<code>R, R, R → R'</code>).</li>
-          </ul>
-        </div>
-
-        <div class="skill-group">
-          <h3>4. Multi-Face Global Optimization (<code>resolution</code>)</h3>
-          <ul class="clean-list" style="margin: 8px 0 0;">
-            <li><strong>6× full solves per scramble:</strong> <code>resolution</code> runs the complete pipeline starting from <strong>each of the 6 faces</strong> (color-neutral solving).</li>
-            <li><strong>Shortest-path selection:</strong> Each candidate sequence is compiled and compacted via <code>basics_mvt_of_lst</code>, and the solver automatically keeps the sequence with the minimum number of physical motor moves.</li>
-            <li><strong>Python ↔ OCaml bridge:</strong> File-based exchange (<code>make_cube_with_txt</code> / <code>write_mvt</code>) invoked via <code>subprocess</code> from the Python GUI.</li>
-          </ul>
-        </div>
-      </div>
-
-      <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
+      <!-- Always-visible summary diagram -->
+      <figure class="media-figure tipe-gui-figure">
         <img src="assets/media/tipe/tipe-fridrich-steps.png" alt="Fridrich CFOP solving pipeline diagram: Cross, F2L, OLL, and PLL stages" loading="lazy" decoding="async" width="1400" height="836">
-        <figcaption>Fridrich (CFOP) solving stages implemented in OCaml: Cross → F2L → OLL (57 cases) → PLL (21 cases)</figcaption>
+        <figcaption>Global Fridrich (CFOP) solving pipeline: Cross (4! = 24 orders) → F2L → OLL (57 cases) → PLL (21 cases)</figcaption>
       </figure>
+
+      <!-- Accordion 1: Cube Coordinates & Face/Ring Permutations (A2, A3) -->
+      <details class="algo-details" open>
+        <summary>1. Cube Coordinate System &amp; Rotation Mechanics (<code>tourne_face</code> + <code>switch_ranges</code>)</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            Each of the 6 faces (<code>Bas</code>, <code>Haut</code>, <code>Devant</code>, <code>Derriere</code>, <code>Gauche</code>, <code>Droite</code>) stores a 9-sticker array indexed in a centered <code>{-1, 0, +1} × {-1, 0, +1}</code> frame (mapped from <code>0..2</code>), where <code>(0, 0)</code> is always the fixed center sticker. A single 90° face rotation (<code>tourne_complet</code>) executes in <strong>O(1)</strong> via two independent operations:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Face rotation (<code>tourne_face</code>):</strong> Two disjoint 4-cycles — the 4 corners cycle together and the 4 edges cycle together, reversing direction for <code>Prime</code> turns.</li>
+            <li><strong>Adjacent ring shift (<code>switch_ranges</code> &amp; <code>couples_oriente</code>):</strong> Swaps the four 3-sticker strips bordering the rotated face, using an orientation flag (<code>Ligne</code> / <code>Colone</code>) and traversal order (<code>±1</code>) so strip reversals are handled automatically.</li>
+          </ul>
+          <div class="ppg-media-grid" style="margin-bottom: 14px;">
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-coords-3x3.png" alt="3x3 face coordinate indexing diagram on the Rubik's Cube" loading="lazy" decoding="async" width="768" height="603" style="background:#ffffff;">
+              <figcaption>Face coordinate indexing <code>(row, col)</code> on each 3×3 face</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-svg-rotation-en.svg" alt="Vector diagram of tourne_face 4-cycles and switch_ranges 4x3 adjacent strip ring" loading="lazy" decoding="async" style="background:#ffffff;">
+              <figcaption>Exact permutation mechanics of <code>tourne_complet</code> (face cycles + 4×3 ring)</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordion 2: Corner & Edge Tracking + Algebraic Formula (B5, B6) -->
+      <details class="algo-details">
+        <summary>2. Corner &amp; Edge Localization + Algebraic Formula for <code>coord_of_edge</code></summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            To locate any physical corner (<code>recup_corner_demande</code>) or edge (<code>recup_edge_demande</code>) anywhere on the cube without hardcoding dozens of lookup tables, I derived the centered coordinate mapping directly on paper for all 8 corners and 12 edges.
+          </p>
+          <p class="body-text">
+            For edges, sorting the two face names by axis priority (<code>Bas|Haut → 0</code>, <code>Devant|Derriere → 1</code>, <code>Gauche|Droite → 2</code>) into <code>(e1', e2')</code> and encoding each axis as <code>{-1, 0, +1}</code> via <code>aux1</code> (Bas/Haut), <code>aux2</code> (Derriere/Devant), and <code>aux3</code> (Droite/Gauche) collapses all <strong>24 directed edge coordinates</strong> into 4 closed-form lines:
+          </p>
+          <div class="algo-formula-box">
+            a = aux1(e1') * aux2(e2')<br>
+            b = aux3(e2') * (aux1(e1')² − aux2(e1'))<br>
+            c = aux1(e1')<br>
+            d = aux3(e2') * aux2(e1')   ⇒   face e1' at (a, b)  &amp;  face e2' at (c, d)
+          </div>
+          <div class="ninja-hero-grid" style="margin-bottom: 0;">
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-corners-notes.jpg" alt="Original handwritten graph-paper derivation of the 8 Rubik's Cube corner coordinates in centered -1/+1 space" loading="lazy" decoding="async" width="1196" height="440" style="background:#ffffff;">
+              <figcaption>Original notebook derivation — centered <code>{-1, +1}</code> coordinate tree for all 8 corners</figcaption>
+            </figure>
+            <figure class="media-figure">
+              <img src="assets/media/tipe/tipe-edges-notes.jpg" alt="Original handwritten graph-paper derivation of the 12 Rubik's Cube edge coordinates used to derive coord_of_edge" loading="lazy" decoding="async" width="1011" height="1165" style="background:#ffffff;">
+              <figcaption>Original notebook derivation — 12 edge coordinates collapsed into <code>coord_of_edge</code></figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <!-- Accordion 3: The 4 Fridrich Stages in Detail (C7, C8, C9, C10, C11) -->
+      <details class="algo-details">
+        <summary>3. Detailed Fridrich (CFOP) Stages — Cross (4!), F2L, OLL (57) &amp; PLL (21)</summary>
+        <div class="algo-details-body">
+          <div class="skills-grid" style="margin-top: 10px;">
+            <div class="skill-group">
+              <h3>Cross (<code>make_cross</code>) — 4! = 24 Permutations</h3>
+              <p class="body-text" style="font-size: 14.5px; margin-bottom: 10px;">
+                For each of the 6 faces, <code>permut</code> generates all <strong>4! = 24 insertion orders</strong> of the 4 cross edges. Evaluating every order finds the shortest cross before locking the bottom layer.
+              </p>
+              <figure class="media-figure" style="margin: 0;">
+                <img src="assets/media/tipe/tipe-frid-cross.png" alt="Cross stage diagram showing 4! = 24 edge insertion permutations" loading="lazy" decoding="async" width="1200" height="575" style="background:#ffffff;">
+              </figure>
+            </div>
+
+            <div class="skill-group">
+              <h3>F2L (<code>make_F2L</code>) — 2-Branch Decision Logic</h3>
+              <p class="body-text" style="font-size: 14.5px; margin-bottom: 10px;">
+                Each corner-edge slot checks whether the corner is already positioned correctly: if yes, <code>set_edge_wcs</code> inserts the matching edge directly; otherwise <code>set_corner_HautDevDr</code> + <code>set_edge_wcns</code> pairs and inserts both together across the optimal slot order.
+              </p>
+              <figure class="media-figure" style="margin: 0;">
+                <img src="assets/media/tipe/tipe-frid-f2l.png" alt="F2L First Two Layers stage diagram" loading="lazy" decoding="async" width="1157" height="572" style="background:#ffffff;">
+              </figure>
+            </div>
+
+            <div class="skill-group">
+              <h3>OLL (<code>make_OLL</code>) — 57 Cases Pruned by Geometry</h3>
+              <p class="body-text" style="font-size: 14.5px; margin-bottom: 10px;">
+                Instead of brute-forcing all 57 formulas, <code>give_figure_and_nbr_haut</code> detects the top-layer pattern (<code>X</code>, <code>L</code>, <code>I</code>, or <code>O</code>) and oriented sticker count, filters down to a small subset (<code>list_oll_with_figures</code>), and tests at most 4 <code>U</code> alignments until <code>check_last_face</code> returns <code>true</code>.
+              </p>
+              <figure class="media-figure" style="margin: 0;">
+                <img src="assets/media/tipe/tipe-frid-oll.png" alt="OLL Orientation of the Last Layer stage diagram" loading="lazy" decoding="async" width="1179" height="570" style="background:#ffffff;">
+              </figure>
+            </div>
+
+            <div class="skill-group">
+              <h3>PLL (<code>make_PLL</code>) &amp; <code>finish_cube</code> — 21 Cases</h3>
+              <p class="body-text" style="font-size: 14.5px; margin-bottom: 10px;">
+                All 21 standard permutations (<code>Ua</code>, <code>Ub</code>, <code>Zp</code>, <code>Hp</code>, <code>Aa</code>–<code>Gd</code>, <code>T</code>, <code>J</code>…) are tested across the 4 <code>U</code> orientations until <code>check_last_stage</code> validates all 4 side bands, then <code>finish_cube</code> aligns the final layer in ≤ 2 moves.
+              </p>
+              <figure class="media-figure" style="margin: 0;">
+                <img src="assets/media/tipe/tipe-frid-pll.png" alt="PLL Permutation of the Last Layer stage diagram" loading="lazy" decoding="async" width="1193" height="574" style="background:#ffffff;">
+              </figure>
+            </div>
+          </div>
+
+          <figure class="media-figure tipe-gui-figure" style="margin: 18px 0 0;">
+            <img src="assets/media/tipe/tipe-svg-optim-en.svg" alt="Vector diagram of OLL hierarchical pruning and 6-face color-neutral global search" loading="lazy" decoding="async" style="background:#ffffff;">
+            <figcaption>Hierarchical OLL pruning (left) &amp; 6-face color-neutral optimization in <code>resolution</code> (right)</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <!-- Accordion 4: 3-Pass Robot Move Compiler (D12, D13, D14, D15) -->
+      <details class="algo-details" open>
+        <summary>4. 3-Pass Robot Move Compiler (<code>basics_mvt_of_lst</code>) — From Human Notation to 6 Fixed Motors</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            A physical 6-motor robot cannot rotate the entire cube in mid-air (<code>X, Y, Z</code>) nor turn an internal middle slice (<code>M, E, S</code>) directly. The OCaml compiler therefore translates and compacts any Fridrich move list into a minimal sequence of 12 elementary face rotations:
+          </p>
+          <figure class="media-figure tipe-gui-figure">
+            <img src="assets/media/tipe/tipe-svg-compiler-en.svg" alt="Vector diagram of the 3-pass OCaml robot move compiler with concrete trace example reducing 7 moves to 2" loading="lazy" decoding="async" style="background:#ffffff;">
+            <figcaption>3-pass compilation pipeline (<code>retire_tranche</code> → <code>lst_without_xyz</code> → <code>compact</code>) with concrete trace</figcaption>
+          </figure>
+
+          <table class="algo-table">
+            <thead>
+              <tr>
+                <th>Compiler Pass</th>
+                <th>OCaml Function</th>
+                <th>Exact Transformation Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pass 1 — Slices</strong></td>
+                <td><code>retire_tranche</code></td>
+                <td><code>M → [X'; R; L']</code> · <code>M' → [X; R'; L]</code> · <code>E → [Y'; U; D']</code> · <code>S → [Z; F'; B]</code></td>
+              </tr>
+              <tr>
+                <td><strong>Pass 2 — Frame</strong></td>
+                <td><code>lst_without_xyz</code> &amp; <code>mvt_robot_of_mvt</code></td>
+                <td>Accumulates every <code>X/Y/Z</code> rotation and remaps all subsequent face turns into the fixed 6-motor reference frame.</td>
+              </tr>
+              <tr>
+                <td><strong>Pass 3 — Compaction</strong></td>
+                <td><code>sub_RL_FB_DU</code> &amp; <code>compact</code></td>
+                <td>Groups commuting opposite-face axes (<code>{R,L}</code>, <code>{F,B}</code>, <code>{U,D}</code>), cancels inverse pairs (<code>R + R' → ∅</code>), and replaces triples (<code>3×R → R'</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <!-- Accordion 5: Complexity & Multi-Face Performance (E16) -->
+      <details class="algo-details">
+        <summary>5. Algorithmic Complexity &amp; Multi-Face Performance Bounds</summary>
+        <div class="algo-details-body">
+          <p class="body-text">
+            From the formal complexity analysis established for the TIPE defense, every stage runs with tightly bounded overhead — allowing <code>resolution</code> to evaluate all <strong>6 starting faces</strong> and select the shortest compacted sequence in milliseconds:
+          </p>
+          <table class="algo-table" style="margin-bottom: 6px;">
+            <thead>
+              <tr>
+                <th>Module / Function</th>
+                <th>Time Complexity</th>
+                <th>Practical Bound</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Elementary face / cube moves</td>
+                <td><code>O(1)</code></td>
+                <td>Constant sticker swaps on 9-element arrays</td>
+              </tr>
+              <tr>
+                <td><code>suite_mvt</code>, <code>write_mvt</code>, <code>take_lst_mvt</code></td>
+                <td><code>O(n<sub>m</sub>)</code></td>
+                <td>Linear in move count <code>n<sub>m</sub> ≤ 185</code></td>
+              </tr>
+              <tr>
+                <td><code>make_OLL</code> (57) &amp; <code>make_PLL</code> (21)</td>
+                <td><code>O(1)</code></td>
+                <td>Bounded table lookup + ≤ 4 <code>U</code> rotations</td>
+              </tr>
+              <tr>
+                <td><code>permut</code> (Cross / F2L orderings)</td>
+                <td><code>O(k · k!)</code></td>
+                <td>Fixed <code>k = 4</code> ⇒ exactly 24 permutations</td>
+              </tr>
+              <tr>
+                <td><code>compact</code>, <code>make_cross</code>, <code>make_F2L</code>, <code>resolution</code></td>
+                <td><code>O(n<sub>m</sub>²)</code></td>
+                <td>Worst case <code>185² = 34,225</code> ops (instantaneous)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <!-- Step 2: Python GUI & Computer Vision -->
