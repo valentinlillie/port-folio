@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=15">
+  <link rel="stylesheet" href="css/styles.css?v=19">
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -263,63 +263,57 @@
 
         <div>
           <p class="body-text">
-            As part of my Supervised Personal Work Project (TIPE) in <em>classe préparatoire</em>, I designed a physical Rubik’s Cube solver combining multi-language software, embedded power electronics, and custom mechanics:
+            As part of my Supervised Personal Work Project (TIPE) in <em>classe préparatoire</em> (CPGE MP), I designed a complete autonomous Rubik’s Cube solver combining computer vision, functional programming, power electronics, and 3D-printed mechanics:
           </p>
           <ul class="clean-list">
-            <li><strong>Python:</strong> Graphical user interface (GUI) to input the initial color state of the cube.</li>
-            <li><strong>OCaml:</strong> Algebraic data model of the cube and full <strong>Fridrich (CFOP)</strong> solving algorithm (Cross, F2L, OLL, PLL).</li>
-            <li><strong>Arduino (C/C++) &amp; Mechanics:</strong> Stepper motor control through power drivers (12V/24V), custom frame modeled in <strong>Fusion 360</strong>, and mechanically modified Rubik’s Cube shafts.</li>
+            <li><strong>OCaml (1,919 lines):</strong> Centered algebraic model (<code>{-1, 0, +1}</code>), full <strong>Fridrich (CFOP)</strong> engine (4! Cross, 4! F2L, 57 OLL, 21 PLL), and a <strong>3-pass move compiler</strong> for 6 fixed steppers.</li>
+            <li><strong>Python / OpenCV:</strong> Interactive Tkinter GUI and <strong>annular HSV color detection (<code>B₂ \ B₁</code>)</strong> to bypass the drilled center caps.</li>
+            <li><strong>Arduino Uno &amp; Mechanics:</strong> 6× <strong>A4988</strong> drivers powered at <strong>24 V / 10 A</strong> (70 ms/turn), modular <strong>Fusion 360</strong> frame, and 5 iterations of 3D-printed shaft couplers (<code>v0 → v4</code>).</li>
           </ul>
 
           <div class="result-highlight">
-            <strong>Result:</strong> Complete physical resolution of a scrambled Rubik’s Cube in <strong>6 to 7 seconds</strong>.
+            <strong>Result:</strong> Complete resolution in <strong>~7 seconds</strong> (~2 s WSL/OCaml software + ~5 s physical 6-motor actuation).
           </div>
 
           <div class="tech-tags">
             <span class="tech-tag">OCaml</span>
-            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Python / OpenCV</span>
             <span class="tech-tag">Arduino (C/C++)</span>
             <span class="tech-tag">Fusion 360</span>
-            <span class="tech-tag">Stepper Drivers</span>
+            <span class="tech-tag">6× A4988 / NEMA 17</span>
           </div>
 
-          <div style="margin-top: 20px;">
-            <a
-              class="btn btn-primary"
-              href="https://www.linkedin.com/feed/update/urn:li:activity:7375602947860168704/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View project post on LinkedIn
-            </a>
+          <div class="hero-actions" style="margin-top: 20px;">
+            <a class="btn btn-primary" href="tipe.html">Explore Full TIPE Case Study →</a>
+            <a class="btn btn-outline" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/feed/update/urn:li:activity:7375602947860168704/" target="_blank" rel="noopener noreferrer">LinkedIn Post</a>
           </div>
         </div>
       </div>
 
-      <figure class="media-figure tipe-gui-figure">
-        <img src="assets/media/rubiks-gui.jpg" alt="Python GUI and OCaml solver interface for the Rubik's Cube" loading="lazy" decoding="async" width="707" height="399">
-        <figcaption>Python GUI &amp; OCaml Fridrich solver interface (color input, algebraic state &amp; Arduino serial control)</figcaption>
-      </figure>
-
       <div class="tipe-gallery">
         <figure class="media-figure">
-          <img src="assets/media/29b89e0a0611969062436884e0930121.jpg" alt="Physical Rubik's Cube solver robot" loading="lazy" decoding="async" width="726" height="799">
-          <figcaption>Physical Rubik’s Cube solver robot</figcaption>
+          <img src="assets/media/tipe/tipe-camera-gui.jpg" alt="Python Tkinter GUI with live OpenCV annular HSV color capture" loading="lazy" decoding="async" width="1400" height="885">
+          <figcaption>Python GUI &amp; OpenCV annular HSV vision</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Elegoo Uno R3 Arduino board wiring" loading="lazy" decoding="async" width="1600" height="720">
-          <figcaption>Arduino Uno controller wiring</figcaption>
+          <img src="assets/media/tipe/tipe-cad-exploded.png" alt="Exploded Fusion 360 CAD breakdown of the 3D-printed Rubik's Cube solver chassis" loading="lazy" decoding="async" width="1600" height="938" style="background:#ffffff;">
+          <figcaption>Exploded Fusion 360 CAD (v0 → v4)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="assets/media/a71ea84ed1a847a8adab698020aaf1ce.jpg" alt="Stepper motor drivers on breadboard" loading="lazy" decoding="async" width="799" height="718">
-          <figcaption>Stepper motor drivers on breadboard</figcaption>
+          <img src="assets/media/tipe/tipe-kicad-schematic.svg" alt="KiCad-style 6-stepper electrical schematic for Arduino Uno, 6x A4988, and 24V 10A PSU" loading="lazy" decoding="async" width="1240" height="900" style="background:#fffdf7;">
+          <figcaption>KiCad-style 6-stepper electrical schematic</figcaption>
         </figure>
       </div>
 
-      <div class="project-actions">
-        <a class="btn btn-primary" href="tipe.html">Full Visual Build Log (v0 → v4) →</a>
-        <a class="btn btn-outline" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">View Source on GitHub →</a>
-      </div>
+      <a class="tipe-deepdive-banner" href="tipe.html">
+        <div>
+          <span class="tipe-deepdive-banner-eyebrow">Full Case Study · 5 Steps · 56 Visuals</span>
+          <h3 class="tipe-deepdive-banner-title">Open the complete TIPE build log &amp; OCaml algorithm breakdown</h3>
+          <p class="tipe-deepdive-banner-sub">Detailed Fridrich &amp; 3-pass compiler math, annular HSV vision, v0 → v4 CAD iterations, full KiCad schematic, and 20+ workshop photos.</p>
+        </div>
+        <span class="tipe-deepdive-banner-cta">View Full Project →</span>
+      </a>
     </article>
 
     <div class="category-divider" data-category="7robot">

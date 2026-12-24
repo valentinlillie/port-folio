@@ -2090,6 +2090,79 @@ html.js-anim .reveal.is-visible {
   border: 1px solid var(--border-light);
 }
 
+.tipe-deepdive-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 22px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+  border: 1.5px solid rgba(0, 74, 173, 0.28);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tipe-deepdive-banner:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-blue);
+  box-shadow: 0 10px 26px rgba(0, 74, 173, 0.12);
+}
+
+.tipe-deepdive-banner-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 4px;
+}
+
+.tipe-deepdive-banner-title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0 0 4px;
+}
+
+.tipe-deepdive-banner-sub {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.tipe-deepdive-banner-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .tipe-deepdive-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tipe-deepdive-banner-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .tipe-kicad-figure img {
   background-color: #fffdf7;
   border: 1.5px solid rgba(132, 0, 0, 0.28);

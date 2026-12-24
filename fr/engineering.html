@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=15">
+  <link rel="stylesheet" href="../css/styles.css?v=19">
 </head>
 <body>
   <a class="skip-link" href="#top">Aller au contenu principal</a>
@@ -263,63 +263,57 @@
 
         <div>
           <p class="body-text">
-            Dans le cadre de mon Travail d’Initiative Personnelle Encadré (TIPE) en classe préparatoire, j’ai conçu un robot solveur de Rubik’s Cube combinant logiciel multi-langages, électronique de puissance embarquée et mécanique sur mesure :
+            Dans le cadre de mon Travail d’Initiative Personnelle Encadré (TIPE) en classe préparatoire (CPGE MP), j’ai conçu un robot solveur autonome de Rubik’s Cube mêlant vision par ordinateur, programmation fonctionnelle, électronique de puissance et mécanique imprimée en 3D :
           </p>
           <ul class="clean-list">
-            <li><strong>Python :</strong> Interface graphique (GUI) permettant de saisir la configuration initiale des couleurs du cube.</li>
-            <li><strong>OCaml :</strong> Modélisation algébrique du cube et algorithme complet de résolution <strong>Fridrich (CFOP)</strong> (Croix, F2L, OLL, PLL).</li>
-            <li><strong>Arduino (C/C++) &amp; Mécanique :</strong> Pilotage des moteurs pas à pas via drivers de puissance (12V/24V), châssis modélisé sous <strong>Fusion 360</strong> et axes de Rubik’s Cube usinés sur mesure.</li>
+            <li><strong>OCaml (1 919 lignes) :</strong> Modélisation algébrique centrée (<code>{-1, 0, +1}</code>), solveur <strong>Fridrich (CFOP)</strong> complet (Croix 4!, F2L 4!, 57 OLL, 21 PLL) et <strong>compilateur 3 passes</strong> vers les 6 moteurs fixes.</li>
+            <li><strong>Python / OpenCV :</strong> Interface Tkinter et <strong>vision HSV annulaire (<code>B₂ \ B₁</code>)</strong> contournant les caches centraux percés.</li>
+            <li><strong>Arduino Uno &amp; Mécanique :</strong> 6× drivers <strong>A4988</strong> sous <strong>24 V / 10 A</strong> (70 ms/coup), châssis modulaire <strong>Fusion 360</strong> et 5 itérations de coupleurs imprimés en 3D (<code>v0 → v4</code>).</li>
           </ul>
 
           <div class="result-highlight">
-            <strong>Résultat :</strong> Résolution physique complète d’un Rubik’s Cube mélangé en <strong>6 à 7 secondes</strong>.
+            <strong>Résultat :</strong> Résolution complète en <strong>~7 secondes</strong> (~2 s logiciel WSL/OCaml + ~5 s exécution physique sur 6 moteurs NEMA 17).
           </div>
 
           <div class="tech-tags">
             <span class="tech-tag">OCaml</span>
-            <span class="tech-tag">Python</span>
+            <span class="tech-tag">Python / OpenCV</span>
             <span class="tech-tag">Arduino (C/C++)</span>
             <span class="tech-tag">Fusion 360</span>
-            <span class="tech-tag">Drivers moteurs pas à pas</span>
+            <span class="tech-tag">6× A4988 / NEMA 17</span>
           </div>
 
-          <div style="margin-top: 20px;">
-            <a
-              class="btn btn-primary"
-              href="https://www.linkedin.com/feed/update/urn:li:activity:7375602947860168704/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Voir plus de détails sur LinkedIn
-            </a>
+          <div class="hero-actions" style="margin-top: 20px;">
+            <a class="btn btn-primary" href="tipe.html">Voir le dossier complet TIPE →</a>
+            <a class="btn btn-outline" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn-outline" href="https://www.linkedin.com/feed/update/urn:li:activity:7375602947860168704/" target="_blank" rel="noopener noreferrer">Post LinkedIn</a>
           </div>
         </div>
       </div>
 
-      <figure class="media-figure tipe-gui-figure">
-        <img src="../assets/media/rubiks-gui.jpg" alt="Interface graphique Python et solveur OCaml pour le Rubik's Cube" loading="lazy" decoding="async" width="707" height="399">
-        <figcaption>Interface Python &amp; solveur OCaml Fridrich (saisie des couleurs, état algébrique &amp; liaison série Arduino)</figcaption>
-      </figure>
-
       <div class="tipe-gallery">
         <figure class="media-figure">
-          <img src="../assets/media/29b89e0a0611969062436884e0930121.jpg" alt="Robot solveur physique de Rubik's Cube" loading="lazy" decoding="async" width="726" height="799">
-          <figcaption>Robot solveur physique de Rubik’s Cube</figcaption>
+          <img src="../assets/media/tipe/tipe-camera-gui.jpg" alt="Interface Python Tkinter avec détection couleur HSV annulaire OpenCV en direct" loading="lazy" decoding="async" width="1400" height="885">
+          <figcaption>Interface Python &amp; vision HSV annulaire OpenCV</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="../assets/media/7bdba4a52d27d2e549689b95aa1a81dc.jpg" alt="Câblage de la carte Arduino Uno" loading="lazy" decoding="async" width="1600" height="720">
-          <figcaption>Câblage du contrôleur Arduino Uno</figcaption>
+          <img src="../assets/media/tipe/tipe-cad-exploded.png" alt="Vue éclatée CAO Fusion 360 du châssis imprimé en 3D du solveur de Rubik's Cube" loading="lazy" decoding="async" width="1600" height="938" style="background:#ffffff;">
+          <figcaption>Vue éclatée CAO Fusion 360 (v0 → v4)</figcaption>
         </figure>
         <figure class="media-figure">
-          <img src="../assets/media/a71ea84ed1a847a8adab698020aaf1ce.jpg" alt="Drivers de moteurs pas à pas sur plaque d'essai" loading="lazy" decoding="async" width="799" height="718">
-          <figcaption>Drivers de moteurs pas à pas sur breadboard</figcaption>
+          <img src="../assets/media/tipe/tipe-kicad-schematic.svg" alt="Schéma électrique style KiCad du contrôleur 6 moteurs Arduino Uno, 6x A4988 et alim 24V 10A" loading="lazy" decoding="async" width="1240" height="900" style="background:#fffdf7;">
+          <figcaption>Schéma électrique complet style KiCad</figcaption>
         </figure>
       </div>
 
-      <div class="project-actions">
-        <a class="btn btn-primary" href="tipe.html">Voir la page complète (v0 → v4) →</a>
-        <a class="btn btn-outline" href="https://github.com/valentinlillie/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Voir le code sur GitHub →</a>
-      </div>
+      <a class="tipe-deepdive-banner" href="tipe.html">
+        <div>
+          <span class="tipe-deepdive-banner-eyebrow">Dossier complet · 5 étapes · 56 visuels</span>
+          <h3 class="tipe-deepdive-banner-title">Ouvrir la page dédiée au TIPE : algorithme OCaml, fabrication &amp; schéma KiCad</h3>
+          <p class="tipe-deepdive-banner-sub">Détail complet de Fridrich et du compilateur 3 passes, vision HSV annulaire, itérations CAO v0 → v4, schéma KiCad et +20 photos d’atelier.</p>
+        </div>
+        <span class="tipe-deepdive-banner-cta">Voir tout le projet →</span>
+      </a>
     </article>
 
     <div class="category-divider" data-category="7robot">
