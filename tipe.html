@@ -101,14 +101,54 @@
 
     <!-- Step 1: OCaml Algorithm -->
     <section class="card" aria-labelledby="algo-heading">
-      <span class="section-label">Step 1 · Algorithmic Core (OCaml)</span>
-      <h2 id="algo-heading" class="card-title">Cube Modeling &amp; Fridrich (CFOP) Solving Engine</h2>
+      <span class="section-label">Step 1 · Algorithmic Core (OCaml · 1,919 lines)</span>
+      <h2 id="algo-heading" class="card-title">Algebraic Modeling, Fridrich (CFOP) Engine &amp; Move Compiler</h2>
       <p class="body-text">
-        The cube state is modeled algebraically in <strong>OCaml</strong> (tracking face colors, edge/corner positions and orientations) and solved using a custom implementation of the <strong>Fridrich (CFOP) method</strong>: white Cross, First Two Layers (F2L), Orientation of the Last Layer (OLL), and Permutation of the Last Layer (PLL). The resulting sequence is automatically simplified (canceling redundant consecutive rotations) before being exported to the Python controller.
+        Written from scratch in <strong>OCaml</strong> (<code>resol_mp_2025_final.ml</code>, 1,919 lines), the solver does not just find <em>a</em> valid solution: it models the cube algebraically, explores multiple starting faces and piece-insertion permutations, and compiles human-style speedcubing notation into an optimal sequence of <strong>12 elementary face rotations</strong> executable by 6 fixed stepper motors.
       </p>
+
+      <div class="skills-grid" style="margin: 18px 0 22px;">
+        <div class="skill-group">
+          <h3>1. Pure Functional Cube Representation</h3>
+          <ul class="clean-list" style="margin: 8px 0 0;">
+            <li><strong>Algebraic types:</strong> <code>type couleur</code> (6 colors), <code>type emplacement</code> (6 faces), <code>type face = emplacement * couleur array</code> (9 stickers/face), and <code>type cube = string * face array</code>.</li>
+            <li><strong>24 elementary moves:</strong> 12 face turns (<code>R/R'…B/B'</code>), 6 whole-cube rotations (<code>X/Y/Z</code>), and 6 middle-slice turns (<code>M/E/S</code>).</li>
+            <li><strong>Immutable state transitions:</strong> <code>tourne_face</code>, <code>switch_ranges</code>, <code>tourne_complet</code>, and <code>suite_mvt</code> compute exact sticker permutations without mutating prior states — enabling safe backtracking and branch comparisons.</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>2. Complete Fridrich (CFOP) Engine</h3>
+          <ul class="clean-list" style="margin: 8px 0 0;">
+            <li><strong>Cross (<code>make_cross</code>):</strong> Builds the initial cross across all 6 faces while exploring edge-insertion permutations (<code>permut</code>, 4! = 24 orders).</li>
+            <li><strong>F2L (<code>make_F2L</code>):</strong> Inserts the 4 corner-edge pairs simultaneously (<code>set_corner_HautDevDr</code>, <code>set_edge_wcs</code>, <code>set_edge_wcns</code>) over optimal slot permutations.</li>
+            <li><strong>OLL (57 algorithms — <code>make_OLL</code>):</strong> Classifies the top-face geometry (<code>type forme = X | L | I | O</code>) and oriented sticker count via <code>give_figure_and_nbr_haut</code> to prune candidates before matching <code>oll_formula</code>.</li>
+            <li><strong>PLL (21 algorithms — <code>make_PLL</code>):</strong> Identifies and applies the exact permutation (<code>Ua, Ub, Zp, Hp, Aa…Gd</code>) followed by final layer alignment (<code>finish_cube</code>).</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>3. 3-Pass Robot Move Compiler (<code>basics_mvt_of_lst</code>)</h3>
+          <ul class="clean-list" style="margin: 8px 0 0;">
+            <li><strong>Pass 1 — Slice elimination (<code>retire_tranche</code>):</strong> Decomposes middle-slice moves into face turns + cube rotations (e.g., <code>M → [X'; R; L']</code>, <code>E → [Y'; U; D']</code>, <code>S → [Z; F'; B]</code>).</li>
+            <li><strong>Pass 2 — Frame projection (<code>lst_without_xyz</code>):</strong> Accumulates <code>X/Y/Z</code> rotations and remaps every subsequent move into the fixed 6-motor robot reference frame.</li>
+            <li><strong>Pass 3 — Commutative compaction (<code>sub_RL_FB_DU</code> &amp; <code>compact</code>):</strong> Groups consecutive moves on commuting opposite-face axes (<code>{R,L}</code>, <code>{F,B}</code>, <code>{U,D}</code>), cancels inverse pairs (<code>R + R' → ∅</code>), and replaces triples (<code>R, R, R → R'</code>).</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>4. Multi-Face Global Optimization (<code>resolution</code>)</h3>
+          <ul class="clean-list" style="margin: 8px 0 0;">
+            <li><strong>6× full solves per scramble:</strong> <code>resolution</code> runs the complete pipeline starting from <strong>each of the 6 faces</strong> (color-neutral solving).</li>
+            <li><strong>Shortest-path selection:</strong> Each candidate sequence is compiled and compacted via <code>basics_mvt_of_lst</code>, and the solver automatically keeps the sequence with the minimum number of physical motor moves.</li>
+            <li><strong>Python ↔ OCaml bridge:</strong> File-based exchange (<code>make_cube_with_txt</code> / <code>write_mvt</code>) invoked via <code>subprocess</code> from the Python GUI.</li>
+          </ul>
+        </div>
+      </div>
+
       <figure class="media-figure tipe-gui-figure" style="margin-bottom: 0;">
         <img src="assets/media/tipe/tipe-fridrich-steps.png" alt="Fridrich CFOP solving pipeline diagram: Cross, F2L, OLL, and PLL stages" loading="lazy" decoding="async" width="1400" height="836">
-        <figcaption>Fridrich (CFOP) solving stages implemented in OCaml: Cross → F2L → OLL → PLL</figcaption>
+        <figcaption>Fridrich (CFOP) solving stages implemented in OCaml: Cross → F2L → OLL (57 cases) → PLL (21 cases)</figcaption>
       </figure>
     </section>
 
